@@ -1,0 +1,6 @@
+- Stack: Next.js, TypeScript, Tailwind, Express, PostgreSQL, Prisma
+- Work on one task at a time; change only related files
+- No new packages without asking
+- Never read out, print or commit secrets
+- Never commit, push or merge without my approval
+- Run lint and build before saying a task is done
