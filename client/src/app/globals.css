@@ -18,3 +18,63 @@ body {
   color: var(--color-text);
   font-family: var(--font-sans);
 }
+
+@keyframes beltech-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes beltech-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes beltech-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-fade-up {
+  animation: beltech-fade-up 0.6s ease-out both;
+}
+
+.animate-float {
+  animation: beltech-float 7s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: beltech-float 8.5s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+.animate-marquee {
+  animation: beltech-marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-float,
+  .animate-float-delayed,
+  .animate-marquee {
+    animation: none;
+  }
+}
