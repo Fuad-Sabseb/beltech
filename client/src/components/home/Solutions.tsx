@@ -1,0 +1,66 @@
+import Link from "next/link";
+import { ArrowRight, CloudUpload, Code2, FileText, Folder } from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SOLUTIONS_CONTENT, type SolutionItem } from "@/data/home";
+
+const SOLUTION_ICONS: Record<SolutionItem["icon"], typeof Folder> = {
+  folder: Folder,
+  "cloud-upload": CloudUpload,
+  "file-text": FileText,
+  code: Code2,
+};
+
+export function Solutions() {
+  return (
+    <section
+      aria-labelledby="solutions-heading"
+      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div id="solutions-heading" className="max-w-5xl">
+          <SectionHeading
+            eyebrow={SOLUTIONS_CONTENT.eyebrow}
+            title={SOLUTIONS_CONTENT.title}
+          />
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-8">
+          {SOLUTIONS_CONTENT.items.map((item) => {
+            const Icon = SOLUTION_ICONS[item.icon];
+            return (
+              <Card
+                key={item.id}
+                className="flex h-full flex-col justify-between gap-8 border-black/5 bg-white p-6 transition-colors hover:border-primary/25"
+              >
+                <div className="flex flex-col gap-6">
+                  <div className="flex h-10 w-10 items-center justify-center text-primary">
+                    <Icon className="h-8 w-8 stroke-[1.75]" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-[24px] font-semibold leading-[1.3] tracking-[-0.5px] text-black xl:text-[28px]">
+                    {item.title}
+                  </h3>
+                </div>
+
+                <div className="flex flex-col gap-6">
+                  <p className="text-[16px] leading-[1.7] text-text">
+                    {item.description}
+                  </p>
+                  <div className="flex justify-end">
+                    <Link
+                      href={item.href}
+                      aria-label={`Learn more about ${item.title}`}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e2e8f0] text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

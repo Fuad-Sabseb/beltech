@@ -1,0 +1,185 @@
+import Image from "next/image";
+import {
+  Code2,
+  FileText,
+  Layers,
+  Link2,
+  Monitor,
+  Package,
+  ShoppingCart,
+  Users,
+} from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import {
+  ENTERPRISE_PLATFORMS_CONTENT,
+  type PlatformFeatureItem,
+} from "@/data/home";
+
+const FEATURE_ICONS: Record<PlatformFeatureItem["icon"], typeof Layers> = {
+  layers: Layers,
+  monitor: Monitor,
+  link: Link2,
+};
+
+const MODULE_ICONS = [FileText, Package, ShoppingCart, Users];
+
+export function EnterprisePlatforms() {
+  const { coreErp, odooExperts, customSoftware } = ENTERPRISE_PLATFORMS_CONTENT;
+
+  return (
+    <section
+      aria-labelledby="enterprise-platforms-heading"
+      className="w-full bg-primary/[0.03] py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div id="enterprise-platforms-heading">
+          <SectionHeading
+            eyebrow={ENTERPRISE_PLATFORMS_CONTENT.eyebrow}
+            title={ENTERPRISE_PLATFORMS_CONTENT.title}
+            subtitle={ENTERPRISE_PLATFORMS_CONTENT.subtitle}
+          />
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-7">
+          {/* Left card: Core ERP & Finance with overlapping preview cards */}
+          <Card className="relative flex flex-col justify-between overflow-hidden rounded-[20px] border-primary/20 bg-gradient-to-br from-[#2b78b5] via-primary to-[#3d87bf] p-6 text-white sm:p-8 lg:p-10">
+            <div className="relative z-10 flex flex-col gap-3">
+              <Image
+                src="/images/erpnext-logo.png"
+                alt={coreErp.brandLabel}
+                width={132}
+                height={32}
+                className="h-8 w-auto self-start object-contain brightness-0 invert"
+              />
+              <h3 className="text-[20px] font-semibold text-white">
+                {coreErp.title}
+              </h3>
+              <p className="max-w-[300px] text-[14px] leading-relaxed text-white/90">
+                {coreErp.description}
+              </p>
+            </div>
+
+            {/* Overlapping responsive preview cards */}
+            <div className="relative mt-10 flex flex-col gap-4 sm:mt-12 sm:min-h-[250px] sm:block">
+              <div className="relative z-10 w-full rounded-2xl border border-black/5 bg-white p-4 text-black shadow-lg sm:w-[78%] sm:p-5">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="text-[13px] font-semibold text-navy">
+                    {coreErp.previewTitle}
+                  </span>
+                  <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary">
+                    {coreErp.previewBadge}
+                  </span>
+                </div>
+                <ul className="flex flex-col gap-1.5">
+                  {coreErp.previewModules.map((mod, idx) => {
+                    const Icon = MODULE_ICONS[idx] ?? FileText;
+                    return (
+                      <li
+                        key={mod.label}
+                        className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium ${
+                          mod.active
+                            ? "bg-primary/10 text-navy"
+                            : "text-muted"
+                        }`}
+                      >
+                        <Icon
+                          className={`h-4 w-4 shrink-0 ${
+                            mod.active ? "text-primary" : "text-muted/70"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{mod.label}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              {/* Overlapping secondary card */}
+              <div className="relative z-20 w-full sm:absolute sm:-bottom-4 sm:-right-4 sm:w-[60%]">
+                <Image
+                  src="/images/erpnext-preview.svg"
+                  alt="ERPNext workspace preview"
+                  width={344}
+                  height={239}
+                  className="h-auto w-full object-contain"
+                />
+              </div>
+            </div>
+          </Card>
+
+          {/* Right stacked cards */}
+          <div className="flex flex-col gap-6 lg:gap-7">
+            {/* Top right: ODOO Experts */}
+            <Card className="grid grid-cols-1 overflow-hidden rounded-[20px] border-primary/15 bg-gradient-to-br from-[#eef3f8] to-[#dce7f4] p-0 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)]">
+              <div className="flex flex-col justify-center gap-3 p-6 sm:p-8">
+                <Image
+                  src="/images/odoo-logo.png"
+                  alt={odooExperts.brandLabel}
+                  width={108}
+                  height={36}
+                  className="h-9 w-auto self-start object-contain"
+                />
+                <h3 className="text-[20px] font-semibold text-navy">
+                  {odooExperts.title}
+                </h3>
+                <p className="text-[14px] leading-relaxed text-text">
+                  {odooExperts.description}
+                </p>
+              </div>
+              <div className="relative min-h-[200px] overflow-hidden sm:min-h-[240px]">
+                <Image
+                  src="/images/odoo-device.svg"
+                  alt="Odoo on mobile and desktop"
+                  width={226}
+                  height={256}
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </Card>
+
+            {/* Bottom right: Custom Software */}
+            <Card className="grid grid-cols-1 items-center gap-6 rounded-[20px] border-primary/15 bg-gradient-to-br from-white to-[#eef5fb] p-6 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] sm:p-8">
+              <div className="flex flex-col items-start gap-3">
+                <div className="flex h-10 w-10 items-center justify-center text-primary">
+                  <Code2 className="h-8 w-8 stroke-[2]" aria-hidden="true" />
+                </div>
+                <h3 className="text-[20px] font-semibold text-primary">
+                  {customSoftware.title}
+                </h3>
+                <p className="text-[14px] leading-relaxed text-muted">
+                  {customSoftware.description}
+                </p>
+              </div>
+
+              <ul className="flex flex-col gap-3">
+                {customSoftware.features.map((feature) => {
+                  const Icon = FEATURE_ICONS[feature.icon];
+                  return (
+                    <li
+                      key={feature.id}
+                      className="flex items-center gap-3 rounded-xl border border-black/5 bg-white px-4 py-3 shadow-sm"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[14px] font-semibold leading-snug text-navy">
+                          {feature.title}
+                        </p>
+                        <p className="text-[12px] leading-snug text-muted">
+                          {feature.subtitle}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

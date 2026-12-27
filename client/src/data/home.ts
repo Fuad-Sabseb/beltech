@@ -106,3 +106,195 @@ export const CLIENT_LOGOS: ClientLogo[] = [
     imgClassName: "scale-[1.2] object-center",
   },
 ];
+
+export interface SolutionItem {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  icon: "folder" | "cloud-upload" | "file-text" | "code";
+}
+
+export const SOLUTIONS_CONTENT = {
+  eyebrow: "OUR SOLUTIONS",
+  title:
+    "ERP implementation, automation, and custom software for African businesses.",
+  items: [
+    {
+      id: "erp-implementation",
+      title: "ERP Implementation",
+      description:
+        "Odoo and ERPNext set up for finance, sales, HR, and operations.",
+      href: "#",
+      icon: "folder",
+    },
+    {
+      id: "custom-software",
+      title: "Custom Software Development",
+      description:
+        "Web and mobile tools for processes standard software can't handle.",
+      href: "#",
+      icon: "cloud-upload",
+    },
+    {
+      id: "corporate-training",
+      title: "Corporate Training",
+      description:
+        "Hands-on training so your team runs the system after go-live.",
+      href: "#",
+      icon: "file-text",
+    },
+    {
+      id: "automation-integration",
+      title: "Automation & Integration",
+      description:
+        "Workflows that remove manual work and connect your tools.",
+      href: "#",
+      icon: "code",
+    },
+  ] satisfies SolutionItem[],
+};
+
+export interface WhyPlatformTile {
+  id: string;
+  label: string;
+  tone: "blue" | "white";
+  column: 1 | 2 | 3;
+  icon:
+    | "check-circle"
+    | "trending-up"
+    | "file-text"
+    | "users"
+    | "book-open"
+    | "layers"
+    | "box"
+    | "globe";
+}
+
+export const WHY_PLATFORM_CONTENT = {
+  eyebrow: "WHY ODOO & ERPNEXT?",
+  title: "The right platform for your stage.",
+  description:
+    "In today's fast-paced business environment, fragmented software leads to isolated data, inefficient workflows, and escalating operational costs. To scale successfully, modern enterprises need a unified digital core.",
+  cta: {
+    label: "Explore Services",
+    href: "/services",
+  },
+  tiles: [
+    {
+      id: "all-in-one",
+      label: "All In One",
+      tone: "blue",
+      column: 1,
+      icon: "check-circle",
+    },
+    {
+      id: "scalable-growth",
+      label: "Scalable Growth",
+      tone: "white",
+      column: 1,
+      icon: "trending-up",
+    },
+    {
+      id: "business-suite",
+      label: "Business Suite",
+      tone: "blue",
+      column: 1,
+      icon: "file-text",
+    },
+    {
+      id: "user-friendly",
+      label: "User Friendly",
+      tone: "blue",
+      column: 2,
+      icon: "users",
+    },
+    {
+      id: "free-open-source",
+      label: "Free and Open Source",
+      tone: "white",
+      column: 2,
+      icon: "book-open",
+    },
+    {
+      id: "modular-architecture",
+      label: "Modular Architecture",
+      tone: "blue",
+      column: 3,
+      icon: "layers",
+    },
+    {
+      id: "modern-flexible",
+      label: "Modern and Flexible",
+      tone: "white",
+      column: 3,
+      icon: "box",
+    },
+    {
+      id: "community",
+      label: "Community",
+      tone: "blue",
+      column: 3,
+      icon: "globe",
+    },
+  ] satisfies WhyPlatformTile[],
+};
+
+export interface PlatformFeatureItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: "layers" | "monitor" | "link";
+}
+
+export const ENTERPRISE_PLATFORMS_CONTENT = {
+  eyebrow: "ENTERPRISE PLATFORMS",
+  title: "Odoo or ERPNext — built for how you work.",
+  subtitle:
+    "We configure, deploy, and support the world's leading open-source enterprise solutions to match your scale.",
+  coreErp: {
+    brandLabel: "ERPNext",
+    title: "Core ERP & Finance",
+    description:
+      "Accounting, inventory, sales, and purchasing unified in Odoo or ERPNext.",
+    previewTitle: "Odoo & ERPNext",
+    previewBadge: "Unified Stack",
+    previewModules: [
+      { label: "Accounting & Tax", active: true },
+      { label: "Inventory & Warehouse", active: false },
+      { label: "Sales & CRM", active: false },
+      { label: "Purchasing & HR", active: false },
+    ],
+  },
+  odooExperts: {
+    brandLabel: "odoo",
+    title: "ODOO Experts",
+    description:
+      "Approvals, stock alerts, and workflows across Odoo & Frappe.",
+  },
+  customSoftware: {
+    title: "Custom Software",
+    description:
+      "Tailored apps, custom ERP modules, and seamless API integrations.",
+    features: [
+      {
+        id: "custom-erp-modules",
+        title: "Custom ERP Modules",
+        subtitle: "Built for Odoo & ERPNext",
+        icon: "layers",
+      },
+      {
+        id: "bespoke-web-mobile",
+        title: "Bespoke Web & Mobile",
+        subtitle: "Portals & standalone apps",
+        icon: "monitor",
+      },
+      {
+        id: "api-third-party-sync",
+        title: "API & Third-Party Sync",
+        subtitle: "Payments, SMS & logistics",
+        icon: "link",
+      },
+    ] satisfies PlatformFeatureItem[],
+  },
+};
