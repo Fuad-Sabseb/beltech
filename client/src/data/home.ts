@@ -298,3 +298,128 @@ export const ENTERPRISE_PLATFORMS_CONTENT = {
     ] satisfies PlatformFeatureItem[],
   },
 };
+
+export interface TrainingHighlight {
+  id: string;
+  label: string;
+  tone: "light" | "blue";
+  icon: "leaf-bolt" | "zap" | "folder";
+}
+
+export const CORPORATE_TRAINING_CONTENT = {
+  eyebrow: "CORPORATE TRAINING",
+  title: "Hands-on Training in English and Amharic for every team.",
+  description:
+    "Practical, role-based training in Odoo, ERPNext, Software Development, AI, Data Science, and Business Automation. Delivered in English and Amharic, using real business workflows and hands-on sessions.",
+  cta: {
+    label: "Explore Training",
+    href: "#",
+  },
+  image: {
+    src: "/images/corporate-training-session.webp",
+    alt: "Corporate team participating in a hands-on ERP training workshop",
+    width: 1169,
+    height: 860,
+  },
+  highlights: [
+    {
+      id: "role-based-workshops",
+      label: "Role-based workshops",
+      tone: "light",
+      icon: "leaf-bolt",
+    },
+    {
+      id: "real-business-workflows",
+      label: "Real business workflows",
+      tone: "blue",
+      icon: "zap",
+    },
+    {
+      id: "erpnext-odoo-operations",
+      label: "ERPNext and Odoo across operations",
+      tone: "light",
+      icon: "folder",
+    },
+  ] satisfies TrainingHighlight[],
+};
+
+export interface FlagshipProduct {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  href: string;
+  logo?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    className?: string;
+  };
+}
+
+export const FLAGSHIP_PRODUCTS_CONTENT = {
+  eyebrow: "OUR PRODUCTS",
+  title: "Explore our flagship products.",
+  subtitle:
+    "Enterprise-grade software solutions tailored to streamline operations, drive growth, and transform your business.",
+  cta: {
+    label: "View all products",
+    href: "#",
+  },
+  items: [
+    {
+      id: "ethiopian-hrms",
+      category: "01 • HR & PAYROLL",
+      title: "Ethiopian HRMS",
+      description:
+        "All-in-one Ethiopian HR & payroll, biometric integration, compliance, leaves, and loan management on cloud or on-premise.",
+      href: "#",
+    },
+    {
+      id: "yes-pos",
+      category: "02 • RETAIL & RESTAURANT",
+      title: "Yes POS",
+      description:
+        "Comprehensive cloud POS for modern businesses. Manage front-desk operations, orders, multi-store inventory, and payments.",
+      href: "#",
+      logo: {
+        src: "/images/product-yespos.webp",
+        alt: "Yes POS logo",
+        width: 56,
+        height: 56,
+        className: "h-14 w-14 rounded-xl object-cover",
+      },
+    },
+    {
+      id: "carecentral",
+      category: "03 • HEALTHCARE",
+      title: "CareCentral",
+      description:
+        "Integrated healthcare ERP for hospital operations, electronic patient records, pharmacy, laboratory, and medical billing.",
+      href: "#",
+      logo: {
+        src: "/images/product-carecentral.jpg",
+        alt: "CareCentral logo",
+        width: 140,
+        height: 44,
+        className: "h-11 w-auto object-contain",
+      },
+    },
+    {
+      id: "school360",
+      category: "04 • EDUCATION",
+      title: "School360",
+      description:
+        "Complete education ERP system managing student lifecycle, online admissions, fee collections, attendance, grading, and portals.",
+      href: "#",
+      logo: {
+        src: "/images/product-school360.jpg",
+        alt: "School360 logo",
+        width: 88,
+        height: 56,
+        className: "h-14 w-auto object-contain",
+      },
+    },
+  ] satisfies FlagshipProduct[],
+};
