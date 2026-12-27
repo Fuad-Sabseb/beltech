@@ -31,10 +31,9 @@ function FeatureTile({ tile }: { tile: WhyPlatformTile }) {
 
   return (
     <Card
+      variant={isBlue ? "primary" : "default"}
       className={`flex aspect-square flex-col items-center justify-center gap-3 rounded-[20px] p-4 text-center shadow-[0_12px_32px_-8px_rgba(16,31,56,0.12)] sm:p-5 ${
-        isBlue
-          ? "border-primary bg-primary text-white"
-          : "border-black/5 bg-white text-primary"
+        isBlue ? "border-primary" : "border-black/5 text-primary"
       }`}
     >
       <Icon
