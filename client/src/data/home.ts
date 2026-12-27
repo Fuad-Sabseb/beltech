@@ -570,3 +570,178 @@ export const INDUSTRIES_ITEMS: IndustryItem[] = [
     icon: "building",
   },
 ];
+
+export interface ImpactCardItem {
+  id: string;
+  title: string;
+  description: string;
+  span?: "wide" | "normal";
+  icon: "globe" | "trending-up" | "award" | "lightbulb" | "folder-cog";
+}
+
+export const BELTECH_IMPACT_CONTENT = {
+  eyebrow: "BELTECH IMPACT",
+  title:
+    "Combining ERP expertise, corporate training, and deep African market insight.",
+  topRow: [
+    {
+      id: "african-focus",
+      title: "Real-world African business focus",
+      description:
+        "We understand the unique challenges and opportunities of African markets. Infrastructure variability, regulatory diversity, skills availability, and the pace of digital adoption all shape how technology should be implemented.",
+      span: "wide",
+      icon: "globe",
+    },
+    {
+      id: "agile-scalable",
+      title: "Agile, scalable, and cost-effective",
+      description:
+        "Our implementations are structured to avoid unnecessary complexity and to support incremental improvement.",
+      span: "normal",
+      icon: "trending-up",
+    },
+  ] satisfies ImpactCardItem[],
+  bottomRow: [
+    {
+      id: "odoo-experts",
+      title: "Odoo ERP experts",
+      description:
+        "Our team has deep expertise in Odoo and extensive experience in ERP implementation.",
+      icon: "award",
+    },
+    {
+      id: "open-source-innovation",
+      title: "Open-source innovation at your service",
+      description:
+        "Open-source ERP platforms give businesses greater control over their systems, reduce dependency on proprietary licensing, and allow for tailored development where it creates real benefit.",
+      icon: "lightbulb",
+    },
+    {
+      id: "erpnext-experts",
+      title: "ERPNext experts",
+      description:
+        "ERPNext specialists delivering open-source ERP implementations at any scale.",
+      icon: "folder-cog",
+    },
+  ] satisfies ImpactCardItem[],
+};
+
+export interface AutomationPlatform {
+  id: string;
+  label: string;
+  icon: "bot" | "workflow" | "zap" | "building" | "rocket" | "receipt";
+}
+
+export const AUTOMATION_CONTENT = {
+  eyebrow: "AUTOMATION",
+  title: "Business automation and integration",
+  description:
+    "We connect ERP software to payment systems, biometric devices, e-commerce stores, banks and third-party applications.",
+  bullets: [
+    "Automated approvals",
+    "Automated reconciliations",
+    "Automated notifications",
+  ],
+  platformsIntro:
+    "We integrate and automate your workflows using the world's leading automation platforms. Tap one to learn more.",
+  platforms: [
+    { id: "ai", label: "AI", icon: "bot" },
+    { id: "n8n", label: "n8n", icon: "workflow" },
+    { id: "zapier", label: "Zapier", icon: "zap" },
+    { id: "zoho", label: "Zoho", icon: "building" },
+    { id: "make", label: "Make", icon: "rocket" },
+    { id: "xero", label: "Xero", icon: "receipt" },
+  ] satisfies AutomationPlatform[],
+  cta: {
+    label: "Explore automation",
+    href: "#",
+  },
+};
+
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+}
+
+/**
+ * Placeholder lorem ipsum from Figma — Testimonials is built but not rendered
+ * on HomePage until real client quotes are provided.
+ */
+export const TESTIMONIALS_CONTENT = {
+  eyebrow: "TESTIMONIAL",
+  title: "What our clients say.",
+  items: [
+    {
+      id: "francis-towne",
+      quote:
+        "Lorem ipsum dolor sit amet consectetur. Adipiscing ut nisi leo nibh eros in. Sed nulla quis scelerisque vitae. Fringilla massa facilisis non mattis mauris nisl. Dui ut hendrerit fames imperdiet proin nisl sit mauris.",
+      name: "Francis Towne",
+      role: "Future Response Technician",
+    },
+    {
+      id: "kathleen-fritsch",
+      quote:
+        "Lorem ipsum dolor sit amet consectetur. Adipiscing ut nisi leo nibh eros in. Sed nulla quis scelerisque vitae. Fringilla massa facilisis non mattis mauris nisl. Dui ut hendrerit fames imperdiet proin nisl sit mauris.",
+      name: "Kathleen Fritsch",
+      role: "International Integration Orchestrator",
+    },
+    {
+      id: "travis-hudson",
+      quote:
+        "Lorem ipsum dolor sit amet consectetur. Adipiscing ut nisi leo nibh eros in. Sed nulla quis scelerisque vitae. Fringilla massa facilisis non mattis mauris nisl. Dui ut hendrerit fames imperdiet proin nisl sit mauris.",
+      name: "Travis Hudson",
+      role: "Global Metrics Executive",
+    },
+  ] satisfies TestimonialItem[],
+};
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  /** null when the answer is not yet provided in the Figma design */
+  answer: string | null;
+}
+
+export const FAQ_CONTENT = {
+  title: "Frequently Asked Questions",
+  subtitle:
+    "Everything you need to know about implementing Odoo and ERPNext in Addis Ababa, compliance, and support.",
+  items: [
+    {
+      id: "erp-systems",
+      question:
+        "What ERP systems does BelTech Solutions implement in Ethiopia?",
+      answer:
+        "BelTech Solutions is an ERP implementer based in Addis Ababa specializing in Odoo and ERPNext. We configure modules for accounting, inventory, supply chain, manufacturing, and HR tailored specifically to Ethiopian business regulations and tax requirements.",
+    },
+    {
+      id: "payroll-biometrics",
+      question:
+        "Does BelTech provide support for Ethiopian payroll and biometric attendance?",
+      // TODO: Missing answer in Figma
+      answer: null,
+    },
+    {
+      id: "training-support",
+      question:
+        "Do you train non-technical staff and provide ongoing support?",
+      // TODO: Missing answer in Figma
+      answer: null,
+    },
+    {
+      id: "quotation-consultation",
+      question:
+        "How can Ethiopian businesses get a quotation or consultation?",
+      // TODO: Missing answer in Figma
+      answer: null,
+    },
+  ] satisfies FaqItem[],
+};
+
+export const DEMO_CTA_CONTENT = {
+  title: "START WITH A DEMO USING YOUR OWN PROCESSES",
+  ctaLabel: "Start Your Digital Journey",
+  ctaHref: "#",
+};

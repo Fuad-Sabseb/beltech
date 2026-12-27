@@ -1,0 +1,80 @@
+"use client";
+
+import { ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { FAQ_CONTENT } from "@/data/home";
+
+export function Faq() {
+  const [openId, setOpenId] = useState<string | null>(FAQ_CONTENT.items[0].id);
+
+  function toggleItem(id: string) {
+    setOpenId((current) => (current === id ? null : id));
+  }
+
+  return (
+    <section
+      aria-labelledby="faq-heading"
+      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-[929px] px-5 sm:px-8">
+        <div className="text-center">
+          <h2
+            id="faq-heading"
+            className="text-[28px] font-semibold leading-tight text-primary sm:text-[32px] lg:text-[36px]"
+          >
+            {FAQ_CONTENT.title}
+          </h2>
+          <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[15px]">
+            {FAQ_CONTENT.subtitle}
+          </p>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3">
+          {FAQ_CONTENT.items.map((item) => {
+            const isOpen = openId === item.id;
+            const panelId = `faq-panel-${item.id}`;
+            const buttonId = `faq-button-${item.id}`;
+
+            return (
+              <div key={item.id} className="flex flex-col">
+                <button
+                  id={buttonId}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => toggleItem(item.id)}
+                  className={`flex w-full items-center justify-between gap-4 rounded-xl px-5 py-4 text-left text-[15px] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-[16px] ${
+                    isOpen
+                      ? "bg-primary text-white"
+                      : "bg-primary/[0.06] text-primary hover:bg-primary/10"
+                  }`}
+                >
+                  <span>{item.question}</span>
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform ${
+                      isOpen
+                        ? "rotate-180 bg-white text-primary"
+                        : "bg-primary text-white"
+                    }`}
+                  >
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </button>
+
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  hidden={!isOpen || !item.answer}
+                  className="px-6 py-4 text-[14px] leading-[1.7] text-text sm:text-[15px]"
+                >
+                  {item.answer}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
