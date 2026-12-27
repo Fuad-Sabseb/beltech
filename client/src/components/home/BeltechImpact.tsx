@@ -1,0 +1,89 @@
+import {
+  Award,
+  FolderCog,
+  Globe,
+  Lightbulb,
+  TrendingUp,
+} from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { BELTECH_IMPACT_CONTENT, type ImpactCardItem } from "@/data/home";
+
+const IMPACT_ICONS: Record<ImpactCardItem["icon"], typeof Globe> = {
+  globe: Globe,
+  "trending-up": TrendingUp,
+  award: Award,
+  lightbulb: Lightbulb,
+  "folder-cog": FolderCog,
+};
+
+export function BeltechImpact() {
+  const { eyebrow, title, topRow, bottomRow } = BELTECH_IMPACT_CONTENT;
+
+  return (
+    <section
+      aria-labelledby="beltech-impact-heading"
+      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div id="beltech-impact-heading" className="max-w-4xl">
+          <SectionHeading eyebrow={eyebrow} title={title} />
+        </div>
+
+        <div className="mt-10 flex flex-col gap-6 lg:mt-12">
+          {/* Top row: 2/3 + 1/3 */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            {topRow.map((item) => {
+              const Icon = IMPACT_ICONS[item.icon];
+              const isWide = item.span === "wide";
+              return (
+                <Card
+                  key={item.id}
+                  className="relative flex min-h-[220px] flex-col justify-center overflow-hidden rounded-2xl border-primary/35 p-6 sm:p-8 lg:min-h-[250px]"
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -bottom-4 right-4 text-primary/10 ${
+                      isWide ? "h-44 w-44" : "h-32 w-32"
+                    }`}
+                  />
+                  <div className="relative z-10 max-w-[520px]">
+                    <h3 className="text-[20px] font-semibold leading-snug text-primary sm:text-[22px]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-[14px] leading-relaxed text-text sm:text-[15px]">
+                      {item.description}
+                    </p>
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+
+          {/* Bottom row: 3 equal cards */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {bottomRow.map((item) => {
+              const Icon = IMPACT_ICONS[item.icon];
+              return (
+                <Card
+                  key={item.id}
+                  className="flex flex-col gap-4 rounded-2xl border-primary/35 p-6 sm:p-8"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-[20px] font-semibold leading-snug text-primary sm:text-[22px]">
+                    {item.title}
+                  </h3>
+                  <p className="text-[14px] leading-relaxed text-text sm:text-[15px]">
+                    {item.description}
+                  </p>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
