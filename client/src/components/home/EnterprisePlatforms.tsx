@@ -130,10 +130,10 @@ export function EnterprisePlatforms() {
               </div>
               <div className="relative min-h-[200px] overflow-hidden sm:min-h-[240px]">
                 <Image
-                  src="/images/odoo-device.svg"
+                  src="/images/odoo-device.webp"
                   alt="Odoo on mobile and desktop"
-                  width={226}
-                  height={256}
+                  width={1200}
+                  height={896}
                   className="h-full w-full object-cover object-center"
                 />
               </div>
