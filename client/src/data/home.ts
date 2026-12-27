@@ -423,3 +423,150 @@ export const FLAGSHIP_PRODUCTS_CONTENT = {
     },
   ] satisfies FlagshipProduct[],
 };
+
+export interface IndustryItem {
+  id: "import" | "manufacturing" | "retail" | "logistics" | "construction";
+  tabLabel: string;
+  eyebrow: string;
+  headline: string;
+  description: string;
+  bullets: string[];
+  ctaLabel: string;
+  ctaHref: string;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  icon: "globe" | "factory" | "shopping-cart" | "truck" | "building";
+}
+
+export const INDUSTRIES_CONTENT = {
+  eyebrow: "INDUSTRIES WE SERVE",
+  title: "Built around how your sector works.",
+  subtitle:
+    "Pick your industry to see how we set up the system. Every setup is adapted to your local operations and compliance needs.",
+  moreLink: {
+    label: "More.....",
+    href: "#",
+  },
+};
+
+export const INDUSTRIES_ITEMS: IndustryItem[] = [
+  {
+    id: "import",
+    tabLabel: "Import, Export & Distribution",
+    eyebrow: "IMPORT, EXPORT & DISTRIBUTION",
+    headline: "Know where every shipment and every unit is.",
+    description:
+      "Track purchasing, stock, and shipments in one system, with landed costs and sales invoicing connected from order to delivery.",
+    bullets: [
+      "Purchasing, LC & supplier management",
+      "Multi-warehouse & stock tracking",
+      "Shipments, customs & landed cost calculation",
+      "Batch/expiry tracking & wholesale invoicing",
+    ],
+    ctaLabel: "Explore Projects",
+    ctaHref: "#",
+    image: {
+      src: "/images/industries/industry-import.webp",
+      alt: "Container ship and global trade network for import, export, and distribution",
+      width: 1200,
+      height: 524,
+    },
+    icon: "globe",
+  },
+  {
+    id: "manufacturing",
+    tabLabel: "Manufacturing",
+    eyebrow: "MANUFACTURING",
+    headline: "Turn raw materials into finished goods with zero guesswork.",
+    description:
+      "Plan production schedules, monitor shop-floor progress, and calculate exact unit costs by linking inventory, BOMs, and accounting.",
+    bullets: [
+      "Bill of Materials (BOM) & recipe management",
+      "Work orders, routing & production planning",
+      "Raw material consumption & scrap tracking",
+      "Automated cost-of-goods-sold (COGS) calculation",
+    ],
+    ctaLabel: "Explore Projects",
+    ctaHref: "#",
+    image: {
+      src: "/images/industries/industry-manufacturing.webp",
+      alt: "Modern industrial manufacturing facility floor",
+      width: 1200,
+      height: 725,
+    },
+    icon: "factory",
+  },
+  {
+    id: "retail",
+    tabLabel: "Retail & Supermarkets",
+    eyebrow: "RETAIL & SUPERMARKETS",
+    headline: "Keep shelves stocked and queues moving across every branch.",
+    description:
+      "Unify your cashiers, back-office inventory, and supplier reorders in real time—with fast checkout and accurate daily sales reports.",
+    bullets: [
+      "Fast POS checkout with barcode & receipt support",
+      "Real-time multi-branch stock synchronization",
+      "Automated reorder alerts & expiry date tracking",
+      "Shift closing, cash control & VAT-ready reporting",
+    ],
+    ctaLabel: "Explore Projects",
+    ctaHref: "#",
+    image: {
+      src: "/images/industries/industry-retail.webp",
+      alt: "Stocked supermarket aisles",
+      width: 1200,
+      height: 676,
+    },
+    icon: "shopping-cart",
+  },
+  {
+    id: "logistics",
+    tabLabel: "Logistics & Transportation",
+    eyebrow: "LOGISTICS & TRANSPORTATION",
+    headline: "Move every fleet, load, and route on schedule.",
+    description:
+      "Connect dispatch, fleet maintenance, fuel tracking, and client billing in one system so you know the exact cost and status of every trip.",
+    bullets: [
+      "Fleet, driver & route dispatch scheduling",
+      "Fuel consumption, maintenance & odometer tracking",
+      "Shipment tracking, waybills & proof of delivery (POD)",
+      "Automated freight invoicing & per-trip profitability",
+    ],
+    ctaLabel: "Explore Projects",
+    ctaHref: "#",
+    image: {
+      src: "/images/industries/industry-logistics.webp",
+      alt: "Commercial freight trucks parked at a logistics yard",
+      width: 1200,
+      height: 744,
+    },
+    icon: "truck",
+  },
+  {
+    id: "construction",
+    tabLabel: "Construction & Real Estate",
+    eyebrow: "CONSTRUCTION & REAL ESTATE",
+    headline: "Control project budgets before they go over cost.",
+    description:
+      "Connect BOQs, site material requests, subcontractor billing, and unit sales into one real-time financial view.",
+    bullets: [
+      "BOQ management & project cost tracking",
+      "Site material requests & equipment tracking",
+      "Subcontractor milestones & progress billing",
+      "Property unit inventory, leases & installment schedules",
+    ],
+    ctaLabel: "Explore Projects",
+    ctaHref: "#",
+    image: {
+      src: "/images/industries/industry-construction.webp",
+      alt: "Multi-story construction site with tower cranes",
+      width: 1200,
+      height: 725,
+    },
+    icon: "building",
+  },
+];
