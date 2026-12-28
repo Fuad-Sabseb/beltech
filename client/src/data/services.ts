@@ -80,6 +80,177 @@ export const SERVICES_INTRO_CONTENT = {
   ] satisfies ServiceIntroItem[],
 };
 
+export type ServiceValueIcon =
+  | "chart"
+  | "grid"
+  | "code"
+  | "graduation"
+  | "zap";
+
+export interface ServiceValueItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: ServiceValueIcon;
+  layout: "wide" | "compact";
+  tags?: string[];
+}
+
+export const SERVICES_VALUE_CONTENT = {
+  eyebrow: "HOW BELTECH DELIVERS VALUE",
+  title: "From process clarity to supported systems.",
+  items: [
+    {
+      id: "erpnext",
+      title: "ERPNext Implementation",
+      description:
+        "Unified accounting, inventory, HR, payroll, and manufacturing deployed on open-source ERPNext.",
+      icon: "chart",
+      layout: "wide",
+      tags: ["Accounting", "Inventory", "HR & payroll", "Manufacturing"],
+    },
+    {
+      id: "odoo",
+      title: "Odoo Implementation",
+      description:
+        "Modular CRM, approvals, stock alerts, and multi-company workflows tailored around your teams.",
+      icon: "grid",
+      layout: "wide",
+      tags: ["CRM", "Approvals", "Stock alerts", "Multi-company"],
+    },
+    {
+      id: "custom-software",
+      title: "Custom Software",
+      description: "Bespoke ERP modules, web portals, and mobile apps.",
+      icon: "code",
+      layout: "compact",
+    },
+    {
+      id: "corporate-training",
+      title: "Corporate Training",
+      description: "Role-based ERP and workflow coaching for staff.",
+      icon: "graduation",
+      layout: "compact",
+    },
+    {
+      id: "automation",
+      title: "Automation & APIs",
+      description: "Connect Telebirr, SMS, biometrics, and REST APIs.",
+      icon: "zap",
+      layout: "compact",
+    },
+  ] satisfies ServiceValueItem[],
+};
+
+export const SERVICES_ENGINES_INTRO = {
+  eyebrow: "BelTech Solutions",
+  title: "Six specialized engines for African enterprise.",
+  description:
+    "Scroll through our complete delivery specification—from localized ERPNext and Odoo deployments to custom engineering, hospital EMR systems, and bilingual corporate training.",
+};
+
+export interface ServiceSequenceSpec {
+  number: string;
+  text: string;
+}
+
+export interface ServiceSequenceItem {
+  id: string;
+  position: number;
+  serviceLabel: string;
+  title: string;
+  description: string;
+  specs: ServiceSequenceSpec[];
+  image: {
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
+  cta: {
+    label: string;
+    href: string;
+  };
+}
+
+export const SERVICES_SEQUENCE = {
+  total: 6,
+  items: [
+    {
+      id: "odoo",
+      position: 1,
+      serviceLabel: "SERVICE 1",
+      title: "Odoo Implementation",
+      description:
+        "Modular Odoo deployments built around how your departments actually collaborate—combining approvals, localized payroll, vertical products, and clean data migration.",
+      specs: [
+        {
+          number: "1.1",
+          text: "Approvals, Stock Alerts & Operational Workflows",
+        },
+        {
+          number: "1.2",
+          text: "Ethiopian HRMS & Localized Payroll Setup",
+        },
+        {
+          number: "1.3",
+          text: "CareCentral, School360 & Yes POS Deployments",
+        },
+        {
+          number: "1.4",
+          text: "Data Migration, User Roles & Ongoing Support",
+        },
+      ],
+      image: {
+        src: "/images/services/odoo-implementation.webp",
+        width: 1040,
+        height: 964,
+        alt: "Odoo modules for sales, purchase orders, HRMS, and approvals connected to one another.",
+      },
+      cta: {
+        label: "Request Demo",
+        href: "#",
+      },
+    },
+    {
+      id: "erpnext",
+      position: 2,
+      serviceLabel: "SERVICE 2",
+      title: "ERPNext Implementation",
+      description:
+        "We configure, migrate, and deploy open-source ERPNext so accounting, inventory, purchasing, and HR operate on one unified data model tailored to Ethiopian regulations.",
+      specs: [
+        {
+          number: "2.1",
+          text: "Accounting, Tax & Ethiopian Payroll (7%/11% pension)",
+        },
+        {
+          number: "2.2",
+          text: "Inventory, Warehouse & Multi-Branch Stock",
+        },
+        {
+          number: "2.3",
+          text: "Sales, CRM & Purchasing Workflows",
+        },
+        {
+          number: "2.4",
+          text: "End-to-End Implementation & Go-Live Support",
+        },
+      ],
+      image: {
+        src: "/images/services/erpnext-implementation.webp",
+        width: 1072,
+        height: 940,
+        alt: "ERPNext connecting accounts, stock, CRM, and HR and payroll around one central system.",
+      },
+      cta: {
+        label: "Request Demo",
+        href: "#",
+      },
+    },
+  ] satisfies ServiceSequenceItem[],
+};
+
 export interface PlatformLogo {
   id: string;
   name: string;

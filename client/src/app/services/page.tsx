@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { PlatformLogos } from "@/components/services/PlatformLogos";
+import { DeliveryValue } from "@/components/services/DeliveryValue";
+import { ServiceSequence } from "@/components/services/ServiceSequence";
 import { ServicesHero } from "@/components/services/ServicesHero";
 import { ServicesIntro } from "@/components/services/ServicesIntro";
 import { SERVICES_META } from "@/data/services";
@@ -15,6 +17,8 @@ export default function ServicesPage() {
       <ServicesHero />
       <ServicesIntro />
       <PlatformLogos />
+      <DeliveryValue />
+      <ServiceSequence />
     </>
   );
 }
