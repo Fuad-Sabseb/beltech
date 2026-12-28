@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CloudUpload, Code2, FileText, Folder } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SOLUTIONS_CONTENT, type SolutionItem } from "@/data/home";
 
@@ -18,21 +19,21 @@ export function Solutions() {
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div id="solutions-heading" className="max-w-5xl">
+        <Reveal id="solutions-heading" className="max-w-5xl">
           <SectionHeading
             eyebrow={SOLUTIONS_CONTENT.eyebrow}
             title={SOLUTIONS_CONTENT.title}
           />
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-8">
-          {SOLUTIONS_CONTENT.items.map((item) => {
+          {SOLUTIONS_CONTENT.items.map((item, index) => {
             const Icon = SOLUTION_ICONS[item.icon];
             return (
-              <Card
-                key={item.id}
-                className="flex h-full flex-col justify-between gap-8 border-black/5 bg-white p-6 transition-colors hover:border-primary/25"
-              >
+              <Reveal key={item.id} delay={index * 80} className="h-full">
+                <Card
+                  className="flex h-full flex-col justify-between gap-8 border-black/5 bg-white p-6 transition-colors hover:border-primary/25"
+                >
                 <div className="flex flex-col gap-6">
                   <div className="flex h-10 w-10 items-center justify-center text-primary">
                     <Icon className="h-8 w-8 stroke-[1.75]" aria-hidden="true" />
@@ -56,7 +57,8 @@ export function Solutions() {
                     </Link>
                   </div>
                 </div>
-              </Card>
+                </Card>
+              </Reveal>
             );
           })}
         </div>

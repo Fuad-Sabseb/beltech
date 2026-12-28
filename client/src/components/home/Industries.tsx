@@ -14,6 +14,7 @@ import {
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   INDUSTRIES_CONTENT,
@@ -71,15 +72,15 @@ export function Industries() {
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div id="industries-heading">
+        <Reveal id="industries-heading">
           <SectionHeading
             eyebrow={INDUSTRIES_CONTENT.eyebrow}
             title={INDUSTRIES_CONTENT.title}
             subtitle={INDUSTRIES_CONTENT.subtitle}
           />
-        </div>
+        </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 items-start gap-6 lg:mt-12 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-8">
+        <Reveal className="mt-10 grid grid-cols-1 items-start gap-6 lg:mt-12 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-8">
           {/* Left column: Tabs + separate More link */}
           <div className="flex min-w-0 flex-col gap-3">
             <div
@@ -205,7 +206,7 @@ export function Industries() {
               );
             })}
           </Card>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

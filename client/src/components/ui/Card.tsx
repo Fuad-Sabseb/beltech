@@ -19,7 +19,7 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`rounded-2xl border p-6 ${CARD_VARIANTS[variant]} ${className}`.trim()}
+      className={`motion-card rounded-2xl border p-6 ${CARD_VARIANTS[variant]} ${className}`.trim()}
       {...rest}
     >
       {children}

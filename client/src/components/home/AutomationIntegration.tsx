@@ -17,6 +17,7 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AUTOMATION_CONTENT, type AutomationPlatform } from "@/data/home";
 
@@ -150,9 +151,11 @@ export function AutomationIntegration() {
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:px-12">
-        <AutomationDiagram />
+        <Reveal>
+          <AutomationDiagram />
+        </Reveal>
 
-        <div className="flex flex-col items-start gap-5">
+        <Reveal className="flex flex-col items-start gap-5" delay={80}>
           <div id="automation-heading">
             <SectionHeading
               eyebrow={AUTOMATION_CONTENT.eyebrow}
@@ -201,7 +204,7 @@ export function AutomationIntegration() {
             <span>{AUTOMATION_CONTENT.cta.label}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

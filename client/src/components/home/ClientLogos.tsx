@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { useState } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import { CLIENT_LOGOS } from "@/data/home";
 
 function LogoTrack({ decorative = false }: { decorative?: boolean }) {
@@ -43,7 +44,7 @@ export function ClientLogos() {
       aria-label="Client logos"
       className="relative w-full overflow-hidden border-b border-black/5 bg-white py-10 sm:py-12"
     >
-      <div className="relative mx-auto max-w-[1440px]">
+      <Reveal className="relative mx-auto max-w-[1440px]">
         {/* Edge fades */}
         <div
           aria-hidden="true"
@@ -76,7 +77,7 @@ export function ClientLogos() {
             <Pause className="h-3.5 w-3.5" aria-hidden="true" />
           )}
         </button>
-      </div>
+      </Reveal>
     </section>
   );
 }

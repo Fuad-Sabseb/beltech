@@ -7,6 +7,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BELTECH_IMPACT_CONTENT, type ImpactCardItem } from "@/data/home";
 
@@ -27,20 +28,20 @@ export function BeltechImpact() {
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div id="beltech-impact-heading" className="max-w-4xl">
+        <Reveal id="beltech-impact-heading" className="max-w-4xl">
           <SectionHeading eyebrow={eyebrow} title={title} />
-        </div>
+        </Reveal>
 
         <div className="mt-10 flex flex-col gap-6 lg:mt-12">
           {/* Top row: 2/3 + 1/3 */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            {topRow.map((item) => {
+            {topRow.map((item, index) => {
               const isWide = item.span === "wide";
               return (
-                <Card
-                  key={item.id}
-                  className="relative flex min-h-[220px] flex-col justify-center overflow-hidden rounded-2xl border-primary/35 p-6 sm:p-8 lg:min-h-[250px]"
-                >
+                <Reveal key={item.id} delay={index * 80} className="h-full">
+                  <Card
+                    className="relative flex h-full min-h-[220px] flex-col justify-center overflow-hidden rounded-2xl border-primary/35 p-6 sm:p-8 lg:min-h-[250px]"
+                  >
                   {isWide ? (
                     <Image
                       src="/images/impact-africa.png"
@@ -68,20 +69,25 @@ export function BeltechImpact() {
                       {item.description}
                     </p>
                   </div>
-                </Card>
+                  </Card>
+                </Reveal>
               );
             })}
           </div>
 
           {/* Bottom row: 3 equal cards */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {bottomRow.map((item) => {
+            {bottomRow.map((item, index) => {
               const Icon = IMPACT_ICONS[item.icon];
               return (
-                <Card
+                <Reveal
                   key={item.id}
-                  className="flex flex-col gap-4 rounded-2xl border-primary/35 p-6 sm:p-8"
+                  delay={(topRow.length + index) * 80}
+                  className="h-full"
                 >
+                  <Card
+                    className="flex h-full flex-col gap-4 rounded-2xl border-primary/35 p-6 sm:p-8"
+                  >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
@@ -91,7 +97,8 @@ export function BeltechImpact() {
                   <p className="text-[14px] leading-relaxed text-text sm:text-[15px]">
                     {item.description}
                   </p>
-                </Card>
+                  </Card>
+                </Reveal>
               );
             })}
           </div>
