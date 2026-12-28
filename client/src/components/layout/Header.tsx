@@ -56,16 +56,21 @@ export function Header() {
           aria-label="Primary navigation"
           className="hidden lg:flex items-center gap-5 xl:gap-[36px]"
         >
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
-              className="text-[16px] font-medium leading-[1.7] text-black transition-colors hover:text-primary whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isCurrent = isCurrentPath(pathname, item.href);
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                aria-current={isCurrent ? "page" : undefined}
+                className={`text-[16px] font-medium leading-[1.7] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm ${
+                  isCurrent ? "text-primary" : "text-black hover:text-primary"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="hidden lg:block shrink-0">
@@ -94,18 +99,25 @@ export function Header() {
           className="lg:hidden border-t border-black/5 bg-white px-5 pb-6 pt-4 sm:px-8"
         >
           <ul className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.label}>
-                <Link
-                  href={item.href}
-                  aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-[16px] font-medium leading-[1.5] text-black transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isCurrent = isCurrentPath(pathname, item.href);
+              return (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    aria-current={isCurrent ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={`block rounded-lg px-3 py-2.5 text-[16px] font-medium leading-[1.5] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      isCurrent
+                        ? "bg-primary/5 text-primary"
+                        : "text-black hover:bg-primary/5 hover:text-primary"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <div className="mt-4 pt-4 border-t border-black/5">
             <Button
