@@ -22,7 +22,7 @@ import {
 } from "@/data/home";
 
 const INDUSTRY_ICONS: Record<IndustryItem["icon"], typeof Box> = {
-  globe: Box,
+  box: Box,
   factory: Factory,
   "shopping-cart": ShoppingCart,
   truck: Truck,

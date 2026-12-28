@@ -2,13 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NAV_ITEMS } from "@/data/site";
 
+function isCurrentPath(pathname: string, href: string) {
+  if (!href.startsWith("/")) return false;
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
   const menuId = useId();
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -52,6 +60,7 @@ export function Header() {
             <Link
               key={item.label}
               href={item.href}
+              aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
               className="text-[16px] font-medium leading-[1.7] text-black transition-colors hover:text-primary whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
             >
               {item.label}
@@ -89,6 +98,7 @@ export function Header() {
               <li key={item.label}>
                 <Link
                   href={item.href}
+                  aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
                   className="block rounded-lg px-3 py-2.5 text-[16px] font-medium leading-[1.5] text-black transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >

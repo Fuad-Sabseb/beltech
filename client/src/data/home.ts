@@ -26,7 +26,7 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   {
     id: "yassin-mohammed",
     name: "Yassin Mohammed Import and Export",
-    src: "/images/clients/client-1.png",
+    src: "/images/clients/client-1.webp",
     width: 209,
     height: 74,
     imgClassName: "scale-[1.35] object-center",
@@ -34,7 +34,7 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   {
     id: "client-2",
     name: "Client partner",
-    src: "/images/clients/client-2.png",
+    src: "/images/clients/client-2.webp",
     width: 182,
     height: 65,
     imgClassName: "scale-[1.15] object-center",
@@ -42,14 +42,14 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   {
     id: "wildan-transit",
     name: "Wildan Transit",
-    src: "/images/clients/client-3.png",
+    src: "/images/clients/client-3.webp",
     width: 77,
     height: 77,
   },
   {
     id: "g4-delivery",
     name: "G4 Delivery",
-    src: "/images/clients/client-4.png",
+    src: "/images/clients/client-4.webp",
     width: 109,
     height: 75,
     imgClassName: "scale-[1.25] object-center",
@@ -57,28 +57,28 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   {
     id: "mm",
     name: "M&M",
-    src: "/images/clients/client-5.png",
+    src: "/images/clients/client-5.webp",
     width: 114,
     height: 55,
   },
   {
     id: "firma",
     name: "FIRMA",
-    src: "/images/clients/client-6.png",
+    src: "/images/clients/client-6.webp",
     width: 136,
     height: 49,
   },
   {
     id: "waliya-games",
     name: "Waliya Games",
-    src: "/images/clients/client-7.png",
+    src: "/images/clients/client-7.webp",
     width: 62,
     height: 57,
   },
   {
     id: "client-8",
     name: "Client partner",
-    src: "/images/clients/client-8.png",
+    src: "/images/clients/client-8.webp",
     width: 142,
     height: 34,
     imgClassName: "scale-[1.15] object-center",
@@ -86,21 +86,21 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   {
     id: "client-9",
     name: "Client partner",
-    src: "/images/clients/client-9.png",
+    src: "/images/clients/client-9.webp",
     width: 67,
     height: 67,
   },
   {
     id: "client-10",
     name: "Client partner",
-    src: "/images/clients/client-10.png",
+    src: "/images/clients/client-10.webp",
     width: 64,
     height: 64,
   },
   {
     id: "client-11",
     name: "Client partner",
-    src: "/images/clients/client-11.png",
+    src: "/images/clients/client-11.webp",
     width: 84,
     height: 43,
     imgClassName: "scale-[1.2] object-center",
@@ -401,9 +401,9 @@ export const FLAGSHIP_PRODUCTS_CONTENT = {
       logo: {
         src: "/images/product-carecentral.jpg",
         alt: "CareCentral logo",
-        width: 140,
-        height: 44,
-        className: "h-11 w-auto object-contain",
+        width: 593,
+        height: 146,
+        className: "h-11 w-auto max-w-[140px] object-contain",
       },
     },
     {
@@ -416,8 +416,8 @@ export const FLAGSHIP_PRODUCTS_CONTENT = {
       logo: {
         src: "/images/product-school360.jpg",
         alt: "School360 logo",
-        width: 88,
-        height: 56,
+        width: 307,
+        height: 259,
         className: "h-14 w-auto object-contain",
       },
     },
@@ -439,7 +439,7 @@ export interface IndustryItem {
     width: number;
     height: number;
   };
-  icon: "globe" | "factory" | "shopping-cart" | "truck" | "building";
+  icon: "box" | "factory" | "shopping-cart" | "truck" | "building";
 }
 
 export const INDUSTRIES_CONTENT = {
@@ -475,7 +475,7 @@ export const INDUSTRIES_ITEMS: IndustryItem[] = [
       width: 1200,
       height: 524,
     },
-    icon: "globe",
+    icon: "box",
   },
   {
     id: "manufacturing",

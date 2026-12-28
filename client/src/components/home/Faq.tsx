@@ -2,10 +2,18 @@
 
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { FAQ_CONTENT } from "@/data/home";
+import { FAQ_CONTENT, type FaqItem } from "@/data/home";
+
+type AnsweredFaqItem = FaqItem & { answer: string };
+
+const ANSWERED_FAQ_ITEMS = FAQ_CONTENT.items.filter(
+  (item): item is AnsweredFaqItem => item.answer !== null
+);
 
 export function Faq() {
-  const [openId, setOpenId] = useState<string | null>(FAQ_CONTENT.items[0].id);
+  const [openId, setOpenId] = useState<string | null>(
+    ANSWERED_FAQ_ITEMS[0]?.id ?? null
+  );
 
   function toggleItem(id: string) {
     setOpenId((current) => (current === id ? null : id));
@@ -30,7 +38,7 @@ export function Faq() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3">
-          {FAQ_CONTENT.items.map((item) => {
+          {ANSWERED_FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             const buttonId = `faq-button-${item.id}`;
@@ -46,7 +54,7 @@ export function Faq() {
                   className={`flex w-full items-center justify-between gap-4 rounded-xl px-5 py-4 text-left text-[15px] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-[16px] ${
                     isOpen
                       ? "bg-primary text-white"
-                      : "bg-primary/[0.06] text-primary hover:bg-primary/10"
+                      : "bg-primary/[0.06] text-primary-dark hover:bg-primary/10"
                   }`}
                 >
                   <span>{item.question}</span>
@@ -65,7 +73,7 @@ export function Faq() {
                   id={panelId}
                   role="region"
                   aria-labelledby={buttonId}
-                  hidden={!isOpen || !item.answer}
+                  hidden={!isOpen}
                   className="px-6 py-4 text-[14px] leading-[1.7] text-text sm:text-[15px]"
                 >
                   {item.answer}
