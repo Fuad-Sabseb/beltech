@@ -20,24 +20,32 @@ body {
   font-family: var(--font-sans);
 }
 
-@keyframes beltech-fade-up {
+.hero-motion {
+  --hero-tile-height: 110px;
+}
+
+@media (min-width: 1024px) {
+  .hero-motion {
+    --hero-tile-height: 131px;
+  }
+}
+
+@keyframes beltech-hero-drop {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(calc(var(--hero-drop-distance, 110px) * -1));
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes beltech-float {
+@keyframes beltech-hero-float {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(calc(var(--hero-tile-height, 110px) * -2));
   }
 }
 
@@ -50,17 +58,23 @@ body {
   }
 }
 
-.animate-fade-up {
-  animation: beltech-fade-up 0.6s ease-out both;
+.animate-hero-drop {
+  --hero-drop-distance: var(--hero-tile-height);
+  animation: beltech-hero-drop 1s ease-out both;
 }
 
-.animate-float {
-  animation: beltech-float 7s ease-in-out infinite;
+.animate-hero-drop-buttons {
+  --hero-drop-distance: calc(var(--hero-tile-height) / 2);
+  animation: beltech-hero-drop 1s ease-out both;
 }
 
-.animate-float-delayed {
-  animation: beltech-float 8.5s ease-in-out infinite;
-  animation-delay: 1.5s;
+.animate-hero-float {
+  animation: beltech-hero-float 4s ease-in-out infinite;
+}
+
+.animate-hero-float-delayed {
+  animation: beltech-hero-float 4s ease-in-out infinite;
+  animation-delay: -1s;
 }
 
 .animate-marquee {
@@ -113,9 +127,10 @@ main .motion-button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-float,
-  .animate-float-delayed,
+  .animate-hero-drop,
+  .animate-hero-drop-buttons,
+  .animate-hero-float,
+  .animate-hero-float-delayed,
   .animate-marquee {
     animation: none;
   }
