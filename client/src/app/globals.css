@@ -71,11 +71,71 @@ body {
   animation-play-state: paused;
 }
 
+.reveal[data-state="pending"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal[data-state="shown"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+main .motion-card {
+  transition: border-color 200ms ease-out, filter 200ms ease-out;
+}
+
+main .motion-card:hover {
+  filter: drop-shadow(0 6px 10px rgba(16, 31, 56, 0.08));
+}
+
+main .motion-card:focus-within {
+  outline: 2px solid rgba(0, 120, 183, 0.28);
+  outline-offset: 2px;
+}
+
+main .motion-button {
+  transition:
+    color 200ms ease-out,
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out,
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+main .motion-button:hover,
+main .motion-button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px rgba(0, 120, 183, 0.35);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-float,
   .animate-float-delayed,
   .animate-marquee {
     animation: none;
+  }
+
+  .reveal[data-state="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal[data-state="shown"] {
+    transition: none;
+  }
+
+  main .motion-card,
+  main .motion-button {
+    transition: none;
+  }
+
+  main .motion-button:hover,
+  main .motion-button:focus-visible {
+    transform: none;
   }
 }

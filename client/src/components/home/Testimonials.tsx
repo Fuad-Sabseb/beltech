@@ -1,5 +1,6 @@
 import { Quote, User } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TESTIMONIALS_CONTENT, type TestimonialItem } from "@/data/home";
 
@@ -51,9 +52,9 @@ export function Testimonials() {
       className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div id="testimonials-heading">
+        <Reveal id="testimonials-heading">
           <SectionHeading eyebrow={eyebrow} title={title} />
-        </div>
+        </Reveal>
       </div>
 
       <div className="relative mx-auto mt-10 max-w-[1440px] overflow-hidden lg:mt-12">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { DEMO_CTA_CONTENT } from "@/data/home";
 
 export function DemoCta() {
@@ -10,7 +11,7 @@ export function DemoCta() {
       className="w-full bg-white pb-16 pt-4 sm:pb-20 lg:pb-24"
     >
       <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <div className="relative flex flex-col items-center justify-center gap-6 overflow-hidden rounded-2xl bg-primary px-6 py-16 text-center text-white sm:px-12 sm:py-20 lg:py-24">
+        <Reveal className="relative flex flex-col items-center justify-center gap-6 overflow-hidden rounded-2xl bg-primary px-6 py-16 text-center text-white sm:px-12 sm:py-20 lg:py-24">
           {/* Decorative watermarked logos */}
           <Image
             src="/images/beltech-logo.png"
@@ -46,7 +47,7 @@ export function DemoCta() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

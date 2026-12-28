@@ -10,6 +10,7 @@ import {
   Users,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   ENTERPRISE_PLATFORMS_CONTENT,
@@ -33,17 +34,18 @@ export function EnterprisePlatforms() {
       className="w-full bg-primary/[0.03] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div id="enterprise-platforms-heading">
+        <Reveal id="enterprise-platforms-heading">
           <SectionHeading
             eyebrow={ENTERPRISE_PLATFORMS_CONTENT.eyebrow}
             title={ENTERPRISE_PLATFORMS_CONTENT.title}
             subtitle={ENTERPRISE_PLATFORMS_CONTENT.subtitle}
           />
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-7">
           {/* Left card: Core ERP & Finance with overlapping preview cards */}
-          <Card className="relative flex flex-col justify-between overflow-hidden rounded-[20px] border-primary/20 bg-gradient-to-br from-[#2b78b5] via-primary to-[#2f7ab4] p-6 text-white sm:p-8 lg:p-10">
+          <Reveal className="h-full">
+            <Card className="relative flex h-full flex-col justify-between overflow-hidden rounded-[20px] border-primary/20 bg-gradient-to-br from-[#2b78b5] via-primary to-[#2f7ab4] p-6 text-white sm:p-8 lg:p-10">
             <div className="relative z-10 flex flex-col gap-3">
               <Image
                 src="/images/erpnext-logo.png"
@@ -107,12 +109,14 @@ export function EnterprisePlatforms() {
                 />
               </div>
             </div>
-          </Card>
+            </Card>
+          </Reveal>
 
           {/* Right stacked cards */}
           <div className="flex flex-col gap-6 lg:gap-7">
             {/* Top right: ODOO Experts */}
-            <Card className="grid grid-cols-1 overflow-hidden rounded-[20px] border-primary/15 bg-gradient-to-br from-[#eef3f8] to-[#dce7f4] p-0 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)]">
+            <Reveal delay={80}>
+              <Card className="grid grid-cols-1 overflow-hidden rounded-[20px] border-primary/15 bg-gradient-to-br from-[#eef3f8] to-[#dce7f4] p-0 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)]">
               <div className="flex flex-col justify-center gap-3 p-6 sm:p-8">
                 <Image
                   src="/images/odoo-logo.png"
@@ -137,10 +141,12 @@ export function EnterprisePlatforms() {
                   className="h-full w-full object-cover object-center"
                 />
               </div>
-            </Card>
+              </Card>
+            </Reveal>
 
             {/* Bottom right: Custom Software */}
-            <Card className="grid grid-cols-1 items-center gap-6 rounded-[20px] border-primary/15 bg-gradient-to-br from-white to-[#eef5fb] p-6 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] sm:p-8">
+            <Reveal delay={160}>
+              <Card className="grid grid-cols-1 items-center gap-6 rounded-[20px] border-primary/15 bg-gradient-to-br from-white to-[#eef5fb] p-6 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] sm:p-8">
               <div className="flex flex-col items-start gap-3">
                 <div className="flex h-10 w-10 items-center justify-center text-primary">
                   <Code2 className="h-8 w-8 stroke-[2]" aria-hidden="true" />
@@ -176,7 +182,8 @@ export function EnterprisePlatforms() {
                   );
                 })}
               </ul>
-            </Card>
+              </Card>
+            </Reveal>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Users } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FLAGSHIP_PRODUCTS_CONTENT } from "@/data/home";
 
@@ -15,7 +16,7 @@ export function FlagshipProducts() {
     >
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14 lg:px-12">
         {/* Left heading + CTA */}
-        <div className="flex flex-col items-start gap-6">
+        <Reveal className="flex flex-col items-start gap-6">
           <div id="flagship-products-heading">
             <SectionHeading
               eyebrow={eyebrow}
@@ -30,15 +31,15 @@ export function FlagshipProducts() {
             <span>{cta.label}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
 
         {/* Right 2x2 product grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {items.map((product) => (
-            <Card
-              key={product.id}
-              className="flex h-full flex-col justify-between gap-6 rounded-2xl border-primary/15 bg-white p-6 transition-colors hover:border-primary/40"
-            >
+          {items.map((product, index) => (
+            <Reveal key={product.id} delay={index * 80} className="h-full">
+              <Card
+                className="flex h-full flex-col justify-between gap-6 rounded-2xl border-primary/15 bg-white p-6 transition-colors hover:border-primary/40"
+              >
               <div className="flex flex-col gap-4">
                 <p className="text-[11px] font-semibold uppercase tracking-[1.2px] text-primary">
                   {product.category}
@@ -76,8 +77,9 @@ export function FlagshipProducts() {
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-              </div>
-            </Card>
+                </div>
+              </Card>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WHY_PLATFORM_CONTENT, type WhyPlatformTile } from "@/data/home";
 
@@ -25,38 +26,49 @@ const TILE_ICONS: Record<WhyPlatformTile["icon"], typeof Globe> = {
   globe: Globe,
 };
 
-function FeatureTile({ tile }: { tile: WhyPlatformTile }) {
+function FeatureTile({
+  tile,
+  delay = 0,
+}: {
+  tile: WhyPlatformTile;
+  delay?: number;
+}) {
   const Icon = TILE_ICONS[tile.icon];
   const isBlue = tile.tone === "blue";
 
   return (
-    <Card
-      variant={isBlue ? "primary" : "default"}
-      className={`flex aspect-square flex-col items-center justify-center gap-3 rounded-[20px] p-4 text-center shadow-[0_12px_32px_-8px_rgba(16,31,56,0.12)] sm:p-5 ${
-        isBlue ? "border-primary" : "border-black/5 text-primary"
-      }`}
-    >
-      <Icon
-        className={`h-7 w-7 shrink-0 stroke-[1.75] ${
-          isBlue ? "text-white" : "text-primary"
-        }`}
-        aria-hidden="true"
-      />
-      <span
-        className={`text-[13px] font-medium leading-snug sm:text-[14px] ${
-          isBlue ? "text-white" : "text-primary"
+    <Reveal delay={delay}>
+      <Card
+        variant={isBlue ? "primary" : "default"}
+        className={`flex aspect-square flex-col items-center justify-center gap-3 rounded-[20px] p-4 text-center shadow-[0_12px_32px_-8px_rgba(16,31,56,0.12)] sm:p-5 ${
+          isBlue ? "border-primary" : "border-black/5 text-primary"
         }`}
       >
-        {tile.label}
-      </span>
-    </Card>
+        <Icon
+          className={`h-7 w-7 shrink-0 stroke-[1.75] ${
+            isBlue ? "text-white" : "text-primary"
+          }`}
+          aria-hidden="true"
+        />
+        <span
+          className={`text-[13px] font-medium leading-snug sm:text-[14px] ${
+            isBlue ? "text-white" : "text-primary"
+          }`}
+        >
+          {tile.label}
+        </span>
+      </Card>
+    </Reveal>
   );
 }
 
 export function WhyPlatform() {
-  const col1 = WHY_PLATFORM_CONTENT.tiles.filter((tile) => tile.column === 1);
-  const col2 = WHY_PLATFORM_CONTENT.tiles.filter((tile) => tile.column === 2);
-  const col3 = WHY_PLATFORM_CONTENT.tiles.filter((tile) => tile.column === 3);
+  const tiles = WHY_PLATFORM_CONTENT.tiles;
+  const col1 = tiles.filter((tile) => tile.column === 1);
+  const col2 = tiles.filter((tile) => tile.column === 2);
+  const col3 = tiles.filter((tile) => tile.column === 3);
+  const tileDelay = (tile: WhyPlatformTile) =>
+    tiles.findIndex((item) => item.id === tile.id) * 80;
 
   return (
     <section
@@ -65,7 +77,7 @@ export function WhyPlatform() {
     >
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:px-12">
         {/* Left copy */}
-        <div className="flex flex-col items-start gap-6">
+        <Reveal className="flex flex-col items-start gap-6">
           <div id="why-platform-heading">
             <SectionHeading
               eyebrow={WHY_PLATFORM_CONTENT.eyebrow}
@@ -82,29 +94,29 @@ export function WhyPlatform() {
             <span>{WHY_PLATFORM_CONTENT.cta.label}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
 
         {/* Right tiles: 2-col stacked grid on small screens, staggered 3-col on sm+ */}
         <div className="grid grid-cols-2 gap-4 sm:hidden">
-          {WHY_PLATFORM_CONTENT.tiles.map((tile) => (
-            <FeatureTile key={tile.id} tile={tile} />
+          {tiles.map((tile, index) => (
+            <FeatureTile key={tile.id} tile={tile} delay={index * 80} />
           ))}
         </div>
 
         <div className="hidden sm:grid sm:grid-cols-3 sm:items-center sm:gap-5 lg:gap-6">
           <div className="flex flex-col gap-5 lg:gap-6">
             {col1.map((tile) => (
-              <FeatureTile key={tile.id} tile={tile} />
+              <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
             ))}
           </div>
           <div className="flex flex-col gap-5 pt-12 lg:gap-6 lg:pt-16">
             {col2.map((tile) => (
-              <FeatureTile key={tile.id} tile={tile} />
+              <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
             ))}
           </div>
           <div className="flex flex-col gap-5 lg:gap-6">
             {col3.map((tile) => (
-              <FeatureTile key={tile.id} tile={tile} />
+              <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
             ))}
           </div>
         </div>

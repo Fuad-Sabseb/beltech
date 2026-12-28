@@ -2,6 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import { FAQ_CONTENT, type FaqItem } from "@/data/home";
 
 type AnsweredFaqItem = FaqItem & { answer: string };
@@ -25,7 +26,7 @@ export function Faq() {
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[929px] px-5 sm:px-8">
-        <div className="text-center">
+        <Reveal className="text-center">
           <h2
             id="faq-heading"
             className="text-[28px] font-semibold leading-tight text-primary sm:text-[32px] lg:text-[36px]"
@@ -35,16 +36,17 @@ export function Faq() {
           <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[15px]">
             {FAQ_CONTENT.subtitle}
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 flex flex-col gap-3">
-          {ANSWERED_FAQ_ITEMS.map((item) => {
+          {ANSWERED_FAQ_ITEMS.map((item, index) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             const buttonId = `faq-button-${item.id}`;
 
             return (
-              <div key={item.id} className="flex flex-col">
+              <Reveal key={item.id} delay={index * 80}>
+                <div className="flex flex-col">
                 <button
                   id={buttonId}
                   type="button"
@@ -78,7 +80,8 @@ export function Faq() {
                 >
                   {item.answer}
                 </div>
-              </div>
+                </div>
+              </Reveal>
             );
           })}
         </div>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Folder, Sparkles, Zap } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   CORPORATE_TRAINING_CONTENT,
@@ -61,7 +62,7 @@ export function CorporateTraining() {
     >
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:px-12">
         {/* Left copy */}
-        <div className="flex flex-col items-start gap-6">
+        <Reveal className="flex flex-col items-start gap-6">
           <div id="corporate-training-heading">
             <SectionHeading eyebrow={eyebrow} title={title} />
           </div>
@@ -75,11 +76,11 @@ export function CorporateTraining() {
             <span>{cta.label}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
 
         {/* Right visual: classroom photo + overlapping HTML/Tailwind cards */}
         <div className="relative lg:py-12 lg:pr-10">
-          <div className="overflow-hidden rounded-[15px] shadow-sm lg:w-[86%]">
+          <Reveal className="overflow-hidden rounded-[15px] shadow-sm lg:w-[86%]">
             <Image
               src={image.src}
               alt={image.alt}
@@ -87,29 +88,34 @@ export function CorporateTraining() {
               height={image.height}
               className="h-auto w-full object-cover"
             />
-          </div>
+          </Reveal>
 
           {/* Mobile/tablet stacked cards */}
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:hidden">
-            {highlights.map((item) => (
-              <HighlightCard key={item.id} item={item} />
+            {highlights.map((item, index) => (
+              <Reveal key={item.id} delay={index * 80}>
+                <HighlightCard item={item} />
+              </Reveal>
             ))}
           </div>
 
           {/* Desktop overlapping cards matching Figma */}
           <div className="hidden lg:block">
-            <HighlightCard
-              item={topCard}
-              className="absolute right-20 top-0 z-10 w-[190px] min-h-[168px]"
-            />
-            <HighlightCard
-              item={rightCard}
-              className="absolute right-0 top-1/2 z-20 w-[190px] min-h-[168px] -translate-y-1/2"
-            />
-            <HighlightCard
-              item={bottomCard}
-              className="absolute bottom-0 right-20 z-10 w-[190px] min-h-[168px]"
-            />
+            <div className="absolute right-20 top-0 z-10 w-[190px]">
+              <Reveal delay={0}>
+                <HighlightCard item={topCard} className="min-h-[168px]" />
+              </Reveal>
+            </div>
+            <div className="absolute right-0 top-1/2 z-20 w-[190px] -translate-y-1/2">
+              <Reveal delay={80}>
+                <HighlightCard item={rightCard} className="min-h-[168px]" />
+              </Reveal>
+            </div>
+            <div className="absolute bottom-0 right-20 z-10 w-[190px]">
+              <Reveal delay={160}>
+                <HighlightCard item={bottomCard} className="min-h-[168px]" />
+              </Reveal>
+            </div>
           </div>
         </div>
       </div>
