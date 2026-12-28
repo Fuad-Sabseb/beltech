@@ -43,7 +43,7 @@ export function EnterprisePlatforms() {
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-7">
           {/* Left card: Core ERP & Finance with overlapping preview cards */}
-          <Card className="relative flex flex-col justify-between overflow-hidden rounded-[20px] border-primary/20 bg-gradient-to-br from-[#2b78b5] via-primary to-[#3d87bf] p-6 text-white sm:p-8 lg:p-10">
+          <Card className="relative flex flex-col justify-between overflow-hidden rounded-[20px] border-primary/20 bg-gradient-to-br from-[#2b78b5] via-primary to-[#2f7ab4] p-6 text-white sm:p-8 lg:p-10">
             <div className="relative z-10 flex flex-col gap-3">
               <Image
                 src="/images/erpnext-logo.png"
@@ -55,7 +55,7 @@ export function EnterprisePlatforms() {
               <h3 className="text-[20px] font-semibold text-white">
                 {coreErp.title}
               </h3>
-              <p className="max-w-[300px] text-[14px] leading-relaxed text-white/90">
+              <p className="max-w-[300px] text-[14px] leading-relaxed text-white">
                 {coreErp.description}
               </p>
             </div>
@@ -67,7 +67,7 @@ export function EnterprisePlatforms() {
                   <span className="text-[13px] font-semibold text-navy">
                     {coreErp.previewTitle}
                   </span>
-                  <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary">
+                  <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary-dark">
                     {coreErp.previewBadge}
                   </span>
                 </div>

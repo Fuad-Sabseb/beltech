@@ -47,6 +47,7 @@ function DiagramNode({
 function AutomationDiagram() {
   return (
     <div
+      role="img"
       aria-label="Business automation and ERP integration diagram"
       className="relative rounded-2xl border border-primary/10 bg-primary/[0.02] p-5 sm:p-8"
     >

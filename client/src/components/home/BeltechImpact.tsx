@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Award,
   FolderCog,
@@ -34,19 +35,31 @@ export function BeltechImpact() {
           {/* Top row: 2/3 + 1/3 */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             {topRow.map((item) => {
-              const Icon = IMPACT_ICONS[item.icon];
               const isWide = item.span === "wide";
               return (
                 <Card
                   key={item.id}
                   className="relative flex min-h-[220px] flex-col justify-center overflow-hidden rounded-2xl border-primary/35 p-6 sm:p-8 lg:min-h-[250px]"
                 >
-                  <Icon
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute -bottom-4 right-4 text-primary/10 ${
-                      isWide ? "h-44 w-44" : "h-32 w-32"
-                    }`}
-                  />
+                  {isWide ? (
+                    <Image
+                      src="/images/impact-africa.png"
+                      alt=""
+                      aria-hidden="true"
+                      width={756}
+                      height={747}
+                      className="pointer-events-none absolute right-3 top-1/2 h-auto w-[32%] min-w-[140px] max-w-[235px] -translate-y-1/2 object-contain sm:right-6 lg:right-8"
+                    />
+                  ) : (
+                    <Image
+                      src="/images/impact-stock.png"
+                      alt=""
+                      aria-hidden="true"
+                      width={450}
+                      height={336}
+                      className="pointer-events-none absolute bottom-2 right-2 h-auto w-[36%] min-w-[110px] max-w-[140px] object-contain sm:right-3"
+                    />
+                  )}
                   <div className="relative z-10 max-w-[520px]">
                     <h3 className="text-[20px] font-semibold leading-snug text-primary sm:text-[22px]">
                       {item.title}
