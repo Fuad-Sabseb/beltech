@@ -73,7 +73,7 @@ export function ServiceSequence() {
           >
             {items.map((item) => {
               const isActive = activeId === item.id;
-              const stepLabel = `${formatStep(item.position)} / ${formatStep(total)} — ${item.title}`;
+              const stepLabel = `${formatStep(item.position)} / ${formatStep(total)} — ${item.captionTitle ?? item.title}`;
 
               return (
                 <li key={item.id} data-service-id={item.id}>
