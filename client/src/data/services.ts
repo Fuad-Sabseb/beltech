@@ -399,6 +399,63 @@ export const SERVICES_SEQUENCE = {
   ] satisfies ServiceSequenceItem[],
 };
 
+export interface ServicesFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const SERVICES_FAQ_CONTENT = {
+  title: "Frequently asked questions",
+  items: [
+    {
+      id: "erp-systems",
+      question: "What ERP systems does BelTech implement?",
+      answer:
+        "BelTech implements and customizes Odoo and ERPNext for finance, sales, inventory, HR, manufacturing, and related operations.",
+    },
+    {
+      id: "training",
+      question: "Do you train the company team after go-live?",
+      answer:
+        "Yes. Corporate ERP training is part of how BelTech works. Sessions are organised by role for the people who will use the system every day, not only for IT.",
+    },
+    {
+      id: "location",
+      question: "Where is BelTech based, and who do you work with?",
+      answer:
+        "BelTech Solutions is based in Addis Ababa, Ethiopia, and supports businesses across Africa that need ERP, automation, training, or custom software.",
+    },
+    {
+      id: "products",
+      question: "What products does BelTech offer besides implementation?",
+      answer:
+        "Products include Ethiopian HRMS for payroll and attendance, CareCentral for hospitals and clinics, and School360 for school management, all built around Odoo where relevant.",
+    },
+  ] satisfies ServicesFaqItem[],
+};
+
+export interface ServicesContactAction {
+  label: string;
+  href: string;
+}
+
+export const SERVICES_CONTACT_CONTENT = {
+  heading: "Let’s discuss your project.",
+  description:
+    "Based in Addis Ababa, serving businesses in Ethiopia and across Africa.",
+  actions: [
+    {
+      label: "Request a consultation",
+      href: "#",
+    },
+    {
+      label: "View Our Portfolio",
+      href: "#",
+    },
+  ] satisfies ServicesContactAction[],
+};
+
 export interface PlatformLogo {
   id: string;
   name: string;
