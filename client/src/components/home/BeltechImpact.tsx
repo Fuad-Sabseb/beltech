@@ -7,6 +7,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BELTECH_IMPACT_CONTENT, type ImpactCardItem } from "@/data/home";
@@ -27,20 +28,20 @@ export function BeltechImpact() {
       aria-labelledby="beltech-impact-heading"
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <Reveal id="beltech-impact-heading" className="max-w-4xl">
+      <Container>
+        <Reveal id="beltech-impact-heading" className="max-w-3xl">
           <SectionHeading eyebrow={eyebrow} title={title} />
         </Reveal>
 
-        <div className="mt-10 flex flex-col gap-6 lg:mt-12">
+        <div className="mt-8 flex flex-col gap-4 lg:mt-10 lg:gap-5">
           {/* Top row: 2/3 + 1/3 */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-5">
             {topRow.map((item, index) => {
               const isWide = item.span === "wide";
               return (
                 <Reveal key={item.id} delay={index * 80} className="h-full">
                   <Card
-                    className="relative flex h-full min-h-[220px] flex-col justify-center overflow-hidden rounded-2xl border-primary/35 p-6 sm:p-8 lg:min-h-[250px]"
+                    className="relative flex h-full min-h-[170px] flex-col justify-center overflow-hidden rounded-2xl border-primary/35 p-5 sm:p-6 lg:min-h-[190px]"
                   >
                   {isWide ? (
                     <Image
@@ -65,8 +66,8 @@ export function BeltechImpact() {
                     <h3
                       className={
                         item.id === "african-focus"
-                          ? "text-[20px] font-semibold leading-[1.86] text-primary sm:text-[22px] font-roboto"
-                          : "text-[20px] font-semibold leading-[1.21] text-primary sm:text-[22px]"
+                          ? "text-[18px] font-semibold leading-[1.6] text-primary sm:text-[20px] font-roboto"
+                          : "text-[18px] font-semibold leading-[1.25] text-primary sm:text-[20px]"
                       }
                     >
                       {item.title}
@@ -82,7 +83,7 @@ export function BeltechImpact() {
           </div>
 
           {/* Bottom row: 3 equal cards */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
             {bottomRow.map((item, index) => {
               const Icon = IMPACT_ICONS[item.icon];
               return (
@@ -92,12 +93,12 @@ export function BeltechImpact() {
                   className="h-full"
                 >
                   <Card
-                    className="flex h-full flex-col gap-4 rounded-2xl border-primary/35 p-6 sm:p-8"
+                    className="flex h-full flex-col gap-3 rounded-2xl border-primary/35 p-5 sm:p-6"
                   >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-[20px] font-semibold leading-[1.21] text-primary sm:text-[22px]">
+                  <h3 className="text-[18px] font-semibold leading-[1.25] text-primary sm:text-[20px]">
                     {item.title}
                   </h3>
                   <p className="text-[14px] leading-relaxed text-text sm:text-[15px]">
@@ -109,7 +110,7 @@ export function BeltechImpact() {
             })}
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

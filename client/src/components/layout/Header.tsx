@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { NAV_ITEMS } from "@/data/site";
 
 function isCurrentPath(pathname: string, href: string) {
@@ -36,7 +37,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-black/5">
-      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <Container className="flex h-[76px] items-center justify-between gap-4">
         <Link
           href="/"
           className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-md"
@@ -90,14 +91,15 @@ export function Header() {
         >
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
-      </div>
+      </Container>
 
       {menuOpen ? (
         <nav
           id={menuId}
           aria-label="Mobile navigation"
-          className="lg:hidden border-t border-black/5 bg-white px-5 pb-6 pt-4 sm:px-8"
+          className="lg:hidden border-t border-black/5 bg-white"
         >
+          <Container className="pb-6 pt-4">
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isCurrent = isCurrentPath(pathname, item.href);
@@ -128,6 +130,7 @@ export function Header() {
               Book a Call
             </Button>
           </div>
+          </Container>
         </nav>
       ) : null}
     </header>

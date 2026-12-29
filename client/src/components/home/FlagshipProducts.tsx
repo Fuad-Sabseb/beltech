@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Users } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FLAGSHIP_PRODUCTS_CONTENT } from "@/data/home";
@@ -14,7 +15,7 @@ export function FlagshipProducts() {
       aria-labelledby="flagship-products-heading"
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14 lg:px-12">
+      <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12">
         {/* Left heading + CTA */}
         <Reveal className="flex flex-col items-start gap-6">
           <div id="flagship-products-heading">
@@ -62,7 +63,7 @@ export function FlagshipProducts() {
                   )}
                 </div>
 
-                <h3 className="text-[20px] font-semibold text-navy">
+                <h3 className="text-[18px] font-semibold text-navy">
                   {product.title}
                 </h3>
                 <p className="text-[14px] leading-[1.625] text-muted">
@@ -83,7 +84,7 @@ export function FlagshipProducts() {
             </Reveal>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

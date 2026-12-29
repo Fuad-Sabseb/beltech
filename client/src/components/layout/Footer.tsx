@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { NAV_ITEMS, SITE_CONTACT, SOCIAL_LINKS } from "@/data/site";
 
 export function Footer() {
   return (
     <footer className="w-full bg-primary text-white">
-      <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <Container className="py-12 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_auto_minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-12 xl:gap-20">
           {/* Brand */}
           <div className="flex flex-col items-start gap-5">
@@ -118,7 +119,7 @@ export function Footer() {
             </Button>
           </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

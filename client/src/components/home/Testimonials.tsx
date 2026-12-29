@@ -1,5 +1,6 @@
 import { Quote, User } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TESTIMONIALS_CONTENT, type TestimonialItem } from "@/data/home";
@@ -20,7 +21,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
       <div className="flex items-center justify-between gap-4 pl-11">
         <div>
           <p className="text-[15px] font-semibold text-primary">{item.name}</p>
-          <p className="text-[12px] text-muted">{item.role}</p>
+          <p className="text-[14px] text-muted">{item.role}</p>
         </div>
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
           <User className="h-5 w-5" aria-hidden="true" />
@@ -51,13 +52,13 @@ export function Testimonials() {
       aria-labelledby="testimonials-heading"
       className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <Container>
         <Reveal id="testimonials-heading">
           <SectionHeading eyebrow={eyebrow} title={title} />
         </Reveal>
-      </div>
+      </Container>
 
-      <div className="relative mx-auto mt-10 max-w-[1440px] overflow-hidden lg:mt-12">
+      <div className="relative mx-auto mt-10 w-full max-w-[1200px] overflow-hidden lg:mt-12">
         {/* Edge fades */}
         <div
           aria-hidden="true"
