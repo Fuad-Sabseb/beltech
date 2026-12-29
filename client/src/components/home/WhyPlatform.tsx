@@ -62,6 +62,19 @@ function FeatureTile({
   );
 }
 
+function GhostTile({ position }: { position: "top" | "bottom" }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`aspect-square rounded-[20px] border border-primary/[0.05] ${
+        position === "top"
+          ? "bg-gradient-to-b from-transparent to-primary/[0.03]"
+          : "bg-gradient-to-t from-transparent to-primary/[0.03]"
+      }`}
+    />
+  );
+}
+
 export function WhyPlatform() {
   const tiles = WHY_PLATFORM_CONTENT.tiles;
   const col1 = tiles.filter((tile) => tile.column === 1);
@@ -105,16 +118,20 @@ export function WhyPlatform() {
 
         <div className="hidden sm:grid sm:grid-cols-3 sm:items-center sm:gap-5 lg:gap-6">
           <div className="flex flex-col gap-5 lg:gap-6">
+            <GhostTile position="top" />
             {col1.map((tile) => (
               <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
             ))}
           </div>
-          <div className="flex flex-col gap-5 pt-12 lg:gap-6 lg:pt-16">
+          <div className="flex flex-col gap-5 lg:gap-6">
+            <GhostTile position="top" />
             {col2.map((tile) => (
               <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
             ))}
+            <GhostTile position="bottom" />
           </div>
           <div className="flex flex-col gap-5 lg:gap-6">
+            <GhostTile position="top" />
             {col3.map((tile) => (
               <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
             ))}

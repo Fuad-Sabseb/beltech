@@ -12,22 +12,22 @@ export function DemoCta() {
     >
       <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
         <Reveal className="relative flex flex-col items-center justify-center gap-6 overflow-hidden rounded-2xl bg-primary px-6 py-16 text-center text-white sm:px-12 sm:py-20 lg:py-24">
-          {/* Decorative watermarked logos */}
+          {/* Decorative hexagon watermarks */}
           <Image
             src="/images/beltech-logo.png"
             alt=""
-            width={300}
-            height={300}
+            width={360}
+            height={360}
             aria-hidden="true"
-            className="pointer-events-none absolute -left-16 top-1/2 hidden h-64 w-64 -translate-y-1/2 object-contain opacity-15 brightness-0 invert md:block"
+            className="pointer-events-none absolute -left-12 top-1/2 hidden h-80 w-80 -translate-y-1/2 object-contain opacity-[0.14] brightness-0 invert md:block lg:h-[360px] lg:w-[360px]"
           />
           <Image
             src="/images/beltech-logo.png"
             alt=""
-            width={300}
-            height={300}
+            width={360}
+            height={360}
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 top-1/2 hidden h-64 w-64 -translate-y-1/2 object-contain opacity-15 brightness-0 invert md:block"
+            className="pointer-events-none absolute -right-12 top-1/2 hidden h-80 w-80 -translate-y-1/2 object-contain opacity-[0.14] brightness-0 invert md:block lg:h-[360px] lg:w-[360px]"
           />
 
           <h2
