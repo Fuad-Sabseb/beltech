@@ -62,7 +62,13 @@ export function BeltechImpact() {
                     />
                   )}
                   <div className="relative z-10 max-w-[520px]">
-                    <h3 className="text-[20px] font-semibold leading-snug text-primary sm:text-[22px]">
+                    <h3
+                      className={
+                        item.id === "african-focus"
+                          ? "text-[20px] font-semibold leading-[1.86] text-primary sm:text-[22px] font-roboto"
+                          : "text-[20px] font-semibold leading-[1.21] text-primary sm:text-[22px]"
+                      }
+                    >
                       {item.title}
                     </h3>
                     <p className="mt-3 text-[14px] leading-relaxed text-text sm:text-[15px]">
@@ -91,7 +97,7 @@ export function BeltechImpact() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
-                  <h3 className="text-[20px] font-semibold leading-snug text-primary sm:text-[22px]">
+                  <h3 className="text-[20px] font-semibold leading-[1.21] text-primary sm:text-[22px]">
                     {item.title}
                   </h3>
                   <p className="text-[14px] leading-relaxed text-text sm:text-[15px]">

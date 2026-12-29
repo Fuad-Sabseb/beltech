@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+.font-open-sans {
+  font-family: var(--font-open-sans);
+}
+
+.font-poppins {
+  font-family: var(--font-poppins);
+}
+
+.font-roboto {
+  font-family: var(--font-roboto);
+}
+
+.font-jetbrains-mono {
+  font-family: var(--font-jetbrains-mono);
+}
+
+.font-plus-jakarta-sans {
+  font-family: var(--font-plus-jakarta-sans);
+}
+
 @theme inline {
   --color-primary: #0078b7;
   --color-primary-hover: #00669d;

@@ -106,7 +106,7 @@ export function Industries() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveId(item.id)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`relative flex shrink-0 items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-[14px] font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-full ${
+                    className={`relative flex shrink-0 items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-[17px] font-bold leading-[1.33] transition-colors cursor-pointer font-open-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-full ${
                       isSelected
                         ? "border-primary bg-primary text-white shadow-sm lg:after:absolute lg:after:-right-1.5 lg:after:top-1/2 lg:after:h-3 lg:after:w-3 lg:after:-translate-y-1/2 lg:after:rotate-45 lg:after:rounded-[2px] lg:after:bg-primary"
                         : "border-black/10 bg-white text-navy hover:border-primary/40 hover:bg-primary/[0.03]"
@@ -131,7 +131,7 @@ export function Industries() {
 
             <Link
               href={INDUSTRIES_CONTENT.moreLink.href}
-              className="flex items-center gap-3.5 rounded-xl border border-black/10 bg-white px-4 py-3.5 text-[14px] font-medium text-navy transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="flex items-center gap-3.5 rounded-xl border border-black/10 bg-white px-4 py-3.5 text-[17px] font-bold leading-[1.33] text-navy transition-colors hover:border-primary/40 font-open-sans hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <Building2 className="h-4 w-4" aria-hidden="true" />
@@ -166,13 +166,13 @@ export function Industries() {
 
                   <div className="flex min-h-[300px] flex-col justify-between gap-6 p-6 sm:p-8">
                     <div className="flex flex-col gap-3">
-                      <p className="text-[11px] font-semibold uppercase tracking-[1.2px] text-primary">
+                      <p className="text-[13px] font-semibold uppercase tracking-[1.56px] text-primary leading-[1.33] font-open-sans">
                         {item.eyebrow}
                       </p>
-                      <h3 className="text-[22px] font-semibold leading-snug text-navy sm:text-[26px]">
+                      <h3 className="text-[28px] font-semibold leading-[1.33] text-navy sm:text-[30px] font-open-sans">
                         {item.headline}
                       </h3>
-                      <p className="max-w-2xl text-[14px] leading-relaxed text-muted sm:text-[15px]">
+                      <p className="max-w-2xl text-[17px] leading-[1.65] text-muted sm:text-[17px] font-open-sans">
                         {item.description}
                       </p>
 
@@ -180,7 +180,7 @@ export function Industries() {
                         {item.bullets.map((bullet) => (
                           <li
                             key={bullet}
-                            className="flex items-start gap-2.5 text-[14px] text-text"
+                            className="flex items-start gap-2.5 text-[16px] leading-[1.33] text-text font-open-sans"
                           >
                             <Check
                               className="mt-0.5 h-4 w-4 shrink-0 text-primary"

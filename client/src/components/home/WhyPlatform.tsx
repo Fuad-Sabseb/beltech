@@ -51,7 +51,7 @@ function FeatureTile({
           aria-hidden="true"
         />
         <span
-          className={`text-[13px] font-medium leading-snug sm:text-[14px] ${
+          className={`text-[13px] font-medium leading-[1.5] sm:text-[14px] font-poppins ${
             isBlue ? "text-white" : "text-primary"
           }`}
         >
@@ -84,7 +84,7 @@ export function WhyPlatform() {
               title={WHY_PLATFORM_CONTENT.title}
             />
           </div>
-          <p className="max-w-[513px] text-[16px] leading-[1.7] text-text sm:text-[18px]">
+          <p className="max-w-[513px] text-[20px] leading-[1.5] text-text font-poppins font-light">
             {WHY_PLATFORM_CONTENT.description}
           </p>
           <Link

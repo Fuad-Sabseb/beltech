@@ -43,14 +43,14 @@ export function ServicesHero() {
         <div className="max-w-[700px]">
           <h1
             id="services-hero-heading"
-            className="text-[34px] font-semibold leading-[1.12] tracking-[-0.8px] text-navy sm:text-[48px] sm:tracking-[-1.2px] lg:text-[72px] lg:leading-[1.08] lg:tracking-[-2px]"
+            className="text-[34px] font-semibold leading-[1.12] tracking-[-0.8px] text-navy sm:text-[48px] sm:tracking-[-1.2px] lg:text-[72px] lg:leading-[1.08] lg:tracking-[-2.52px] font-poppins"
           >
             {titleLead}
             <br />
             <span className="text-primary">{titleAccent}</span>
           </h1>
 
-          <p className="mt-6 max-w-[500px] text-[16px] leading-[1.7] text-muted sm:text-[18px]">
+          <p className="mt-6 max-w-[500px] text-[16px] leading-[1.7] text-muted sm:text-[18px] font-poppins">
             {subtitle}
           </p>
 
@@ -86,7 +86,7 @@ export function ServicesHero() {
                 }`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />
-                <span className="text-[16px] font-semibold">{tile.label}</span>
+                <span className="text-[16px] font-semibold leading-[1.5] font-poppins">{tile.label}</span>
               </Card>
             );
           })}

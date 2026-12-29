@@ -37,10 +37,10 @@ export function ServicesIntro() {
                     <p className="text-[18px] font-medium uppercase tracking-[0.6px] text-primary sm:text-[20px]">
                       {item.eyebrow}
                     </p>
-                    <h3 className="text-[22px] font-semibold leading-snug text-black sm:text-[24px]">
+                    <h3 className="text-[28px] font-semibold leading-[1.36] text-black font-open-sans">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-[14px] leading-relaxed text-text sm:text-[15px]">
+                    <p className="mt-1 text-[17px] leading-[1.6] text-text font-roboto">
                       {item.description}
                     </p>
                   </div>

@@ -38,7 +38,7 @@ export function Solutions() {
                   <div className="flex h-10 w-10 items-center justify-center text-primary">
                     <Icon className="h-8 w-8 stroke-[1.75]" aria-hidden="true" />
                   </div>
-                  <h3 className="text-[24px] font-semibold leading-[1.3] tracking-[-0.5px] text-black xl:text-[28px]">
+                  <h3 className="text-[24px] font-semibold leading-[1.36] tracking-0 text-black font-open-sans xl:text-[28px]">
                     {item.title}
                   </h3>
                 </div>

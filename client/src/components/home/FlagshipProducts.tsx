@@ -22,6 +22,7 @@ export function FlagshipProducts() {
               eyebrow={eyebrow}
               title={title}
               subtitle={subtitle}
+              titleClassName="leading-[1.125]"
             />
           </div>
           <Link
@@ -41,7 +42,7 @@ export function FlagshipProducts() {
                 className="flex h-full flex-col justify-between gap-6 rounded-2xl border-primary/15 bg-white p-6 transition-colors hover:border-primary/40"
               >
               <div className="flex flex-col gap-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[1.2px] text-primary">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.55px] text-primary leading-[1.5]">
                   {product.category}
                 </p>
 
@@ -64,7 +65,7 @@ export function FlagshipProducts() {
                 <h3 className="text-[20px] font-semibold text-navy">
                   {product.title}
                 </h3>
-                <p className="text-[14px] leading-[1.65] text-muted">
+                <p className="text-[14px] leading-[1.625] text-muted">
                   {product.description}
                 </p>
               </div>

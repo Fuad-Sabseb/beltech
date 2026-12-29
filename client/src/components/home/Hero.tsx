@@ -46,7 +46,7 @@ export function Hero() {
         <div className="animate-hero-drop flex flex-col items-center gap-[14px]">
           <h1
             id="hero-heading"
-            className="max-w-[1100px] text-[36px] font-medium leading-[1.15] tracking-[-1px] text-black sm:text-[48px] lg:text-[60px] lg:tracking-[-2px]"
+            className="max-w-[1100px] text-[36px] font-medium leading-[1.15] tracking-[-1px] text-black sm:text-[48px] lg:text-[60px] lg:tracking-[-2px] font-poppins"
           >
             {HERO_CONTENT.title}
           </h1>
