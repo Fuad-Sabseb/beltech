@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+.font-open-sans {
+  font-family: var(--font-open-sans);
+}
+
+.font-poppins {
+  font-family: var(--font-poppins);
+}
+
+.font-roboto {
+  font-family: var(--font-roboto);
+}
+
+.font-jetbrains-mono {
+  font-family: var(--font-jetbrains-mono);
+}
+
+.font-plus-jakarta-sans {
+  font-family: var(--font-plus-jakarta-sans);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-primary: #0078b7;
+  --color-primary-hover: #00669d;
+  --color-primary-dark: #005c8c;
+  --color-navy: #101f38;
+  --color-text: #3b3b3b;
+  --color-muted: #4a5567;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-footer-button: #dadada;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter), "Inter", Arial, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.hero-motion {
+  --hero-tile-height: 110px;
+}
+
+@media (min-width: 1024px) {
+  .hero-motion {
+    --hero-tile-height: 131px;
+  }
+}
+
+@keyframes beltech-hero-drop {
+  from {
+    transform: translateY(calc(var(--hero-drop-distance, 110px) * -1));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes beltech-hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--hero-tile-height, 110px) * -2));
+  }
+}
+
+@keyframes beltech-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-hero-drop {
+  --hero-drop-distance: var(--hero-tile-height);
+  animation: beltech-hero-drop 1s ease-out both;
+}
+
+.animate-hero-drop-buttons {
+  --hero-drop-distance: calc(var(--hero-tile-height) / 2);
+  animation: beltech-hero-drop 1s ease-out both;
+}
+
+.animate-hero-float {
+  animation: beltech-hero-float 4s ease-in-out infinite;
+}
+
+.animate-hero-float-delayed {
+  animation: beltech-hero-float 4s ease-in-out infinite;
+  animation-delay: -1s;
+}
+
+.animate-marquee {
+  animation: beltech-marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.reveal[data-state="pending"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal[data-state="shown"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+main .motion-card {
+  transition: border-color 200ms ease-out, filter 200ms ease-out;
+}
+
+main .motion-card:hover {
+  filter: drop-shadow(0 6px 10px rgba(16, 31, 56, 0.08));
+}
+
+main .motion-card:focus-within {
+  outline: 2px solid rgba(0, 120, 183, 0.28);
+  outline-offset: 2px;
+}
+
+main .motion-button {
+  transition:
+    color 200ms ease-out,
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out,
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+main .motion-button:hover,
+main .motion-button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px rgba(0, 120, 183, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-drop,
+  .animate-hero-drop-buttons,
+  .animate-hero-float,
+  .animate-hero-float-delayed,
+  .animate-marquee {
+    animation: none;
+  }
+
+  .reveal[data-state="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal[data-state="shown"] {
+    transition: none;
+  }
+
+  main .motion-card,
+  main .motion-button {
+    transition: none;
+  }
+
+  main .motion-button:hover,
+  main .motion-button:focus-visible {
+    transform: none;
+  }
 }

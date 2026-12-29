@@ -1,0 +1,127 @@
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpen,
+  Box,
+  CheckCircle2,
+  FileText,
+  Globe,
+  Layers,
+  TrendingUp,
+  Users,
+} from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { WHY_PLATFORM_CONTENT, type WhyPlatformTile } from "@/data/home";
+
+const TILE_ICONS: Record<WhyPlatformTile["icon"], typeof Globe> = {
+  "check-circle": CheckCircle2,
+  "trending-up": TrendingUp,
+  "file-text": FileText,
+  users: Users,
+  "book-open": BookOpen,
+  layers: Layers,
+  box: Box,
+  globe: Globe,
+};
+
+function FeatureTile({
+  tile,
+  delay = 0,
+}: {
+  tile: WhyPlatformTile;
+  delay?: number;
+}) {
+  const Icon = TILE_ICONS[tile.icon];
+  const isBlue = tile.tone === "blue";
+
+  return (
+    <Reveal delay={delay}>
+      <Card
+        variant={isBlue ? "primary" : "default"}
+        className={`flex aspect-square flex-col items-center justify-center gap-3 rounded-[20px] p-4 text-center shadow-[0_12px_32px_-8px_rgba(16,31,56,0.12)] sm:p-5 ${
+          isBlue ? "border-primary" : "border-black/5 text-primary"
+        }`}
+      >
+        <Icon
+          className={`h-7 w-7 shrink-0 stroke-[1.75] ${
+            isBlue ? "text-white" : "text-primary"
+          }`}
+          aria-hidden="true"
+        />
+        <span
+          className={`text-[13px] font-medium leading-[1.5] sm:text-[14px] font-poppins ${
+            isBlue ? "text-white" : "text-primary"
+          }`}
+        >
+          {tile.label}
+        </span>
+      </Card>
+    </Reveal>
+  );
+}
+
+export function WhyPlatform() {
+  const tiles = WHY_PLATFORM_CONTENT.tiles;
+  const col1 = tiles.filter((tile) => tile.column === 1);
+  const col2 = tiles.filter((tile) => tile.column === 2);
+  const col3 = tiles.filter((tile) => tile.column === 3);
+  const tileDelay = (tile: WhyPlatformTile) =>
+    tiles.findIndex((item) => item.id === tile.id) * 80;
+
+  return (
+    <section
+      aria-labelledby="why-platform-heading"
+      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+    >
+      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
+        {/* Left copy */}
+        <Reveal className="flex flex-col items-start gap-6">
+          <div id="why-platform-heading">
+            <SectionHeading
+              eyebrow={WHY_PLATFORM_CONTENT.eyebrow}
+              title={WHY_PLATFORM_CONTENT.title}
+            />
+          </div>
+          <p className="max-w-[513px] text-[17px] leading-[1.55] text-text font-poppins font-light sm:text-[18px]">
+            {WHY_PLATFORM_CONTENT.description}
+          </p>
+          <Link
+            href={WHY_PLATFORM_CONTENT.cta.href}
+            className="inline-flex items-center gap-2 text-[14px] font-semibold text-primary transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
+          >
+            <span>{WHY_PLATFORM_CONTENT.cta.label}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
+
+        {/* Right tiles: 2-col stacked grid on small screens, staggered 3-col on sm+ */}
+        <div className="grid grid-cols-2 gap-4 sm:hidden">
+          {tiles.map((tile, index) => (
+            <FeatureTile key={tile.id} tile={tile} delay={index * 80} />
+          ))}
+        </div>
+
+        <div className="hidden sm:grid sm:grid-cols-3 sm:items-center sm:gap-5 lg:gap-6">
+          <div className="flex flex-col gap-5 lg:gap-6">
+            {col1.map((tile) => (
+              <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
+            ))}
+          </div>
+          <div className="flex flex-col gap-5 pt-12 lg:gap-6 lg:pt-16">
+            {col2.map((tile) => (
+              <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
+            ))}
+          </div>
+          <div className="flex flex-col gap-5 lg:gap-6">
+            {col3.map((tile) => (
+              <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
