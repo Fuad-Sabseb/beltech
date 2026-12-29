@@ -33,31 +33,31 @@ export function Solutions() {
             return (
               <Reveal key={item.id} delay={index * 80} className="h-full">
                 <Card
-                  className="flex h-full flex-col justify-between gap-8 border-black/5 bg-white p-6 transition-colors hover:border-primary/25"
+                  className="flex h-full flex-col justify-between gap-12 border-0 bg-transparent p-0"
                 >
-                <div className="flex flex-col gap-6">
-                  <div className="flex h-10 w-10 items-center justify-center text-primary">
-                    <Icon className="h-8 w-8 stroke-[1.75]" aria-hidden="true" />
+                  <div className="flex flex-col gap-6">
+                    <div className="flex h-10 w-10 items-center justify-center text-primary">
+                      <Icon className="h-8 w-8 stroke-[1.75]" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-[20px] font-semibold leading-[1.36] tracking-0 text-black font-open-sans xl:text-[22px]">
+                      {item.title}
+                    </h3>
                   </div>
-                  <h3 className="text-[20px] font-semibold leading-[1.36] tracking-0 text-black font-open-sans xl:text-[22px]">
-                    {item.title}
-                  </h3>
-                </div>
 
-                <div className="flex flex-col gap-6">
-                  <p className="text-[16px] leading-[1.7] text-text">
-                    {item.description}
-                  </p>
-                  <div className="flex justify-end">
-                    <Link
-                      href={item.href}
-                      aria-label={`Learn more about ${item.title}`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e2e8f0] text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                  <div className="flex flex-col gap-5">
+                    <p className="text-[16px] leading-[1.7] text-text">
+                      {item.description}
+                    </p>
+                    <div className="flex justify-end">
+                      <Link
+                        href={item.href}
+                        aria-label={`Learn more about ${item.title}`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e2e8f0] text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
                 </Card>
               </Reveal>
             );

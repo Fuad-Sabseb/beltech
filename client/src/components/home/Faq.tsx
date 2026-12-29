@@ -4,17 +4,11 @@ import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { FAQ_CONTENT, type FaqItem } from "@/data/home";
-
-type AnsweredFaqItem = FaqItem & { answer: string };
-
-const ANSWERED_FAQ_ITEMS = FAQ_CONTENT.items.filter(
-  (item): item is AnsweredFaqItem => item.answer !== null
-);
+import { FAQ_CONTENT } from "@/data/home";
 
 export function Faq() {
   const [openId, setOpenId] = useState<string | null>(
-    ANSWERED_FAQ_ITEMS[0]?.id ?? null
+    FAQ_CONTENT.items[0]?.id ?? null
   );
 
   function toggleItem(id: string) {
@@ -40,8 +34,9 @@ export function Faq() {
         </Reveal>
 
         <div className="mt-10 flex flex-col gap-3">
-          {ANSWERED_FAQ_ITEMS.map((item, index) => {
-            const isOpen = openId === item.id;
+          {FAQ_CONTENT.items.map((item, index) => {
+            const hasAnswer = item.answer !== null;
+            const isOpen = hasAnswer && openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             const buttonId = `faq-button-${item.id}`;
 
@@ -52,8 +47,10 @@ export function Faq() {
                   id={buttonId}
                   type="button"
                   aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => toggleItem(item.id)}
+                  aria-controls={hasAnswer ? panelId : undefined}
+                  onClick={() => {
+                    if (hasAnswer) toggleItem(item.id);
+                  }}
                   className={`flex w-full items-center justify-between gap-4 rounded-xl px-5 py-4 text-left text-[15px] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-[16px] ${
                     isOpen
                       ? "bg-primary text-white"
@@ -72,15 +69,17 @@ export function Faq() {
                   </span>
                 </button>
 
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  hidden={!isOpen}
-                  className="px-6 py-4 text-[14px] leading-[1.7] text-text sm:text-[15px]"
-                >
-                  {item.answer}
-                </div>
+                {hasAnswer ? (
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    hidden={!isOpen}
+                    className="px-6 py-4 text-[14px] leading-[1.7] text-text sm:text-[15px]"
+                  >
+                    {item.answer}
+                  </div>
+                ) : null}
                 </div>
               </Reveal>
             );
