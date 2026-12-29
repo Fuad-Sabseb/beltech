@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
@@ -71,7 +71,7 @@ export function Industries() {
       aria-labelledby="industries-heading"
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <Container>
         <Reveal id="industries-heading">
           <SectionHeading
             eyebrow={INDUSTRIES_CONTENT.eyebrow}
@@ -106,7 +106,7 @@ export function Industries() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveId(item.id)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`relative flex shrink-0 items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-[17px] font-bold leading-[1.33] transition-colors cursor-pointer font-open-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-full ${
+                    className={`relative flex shrink-0 items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-[15px] font-bold leading-[1.33] transition-colors cursor-pointer font-open-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-full ${
                       isSelected
                         ? "border-primary bg-primary text-white shadow-sm lg:after:absolute lg:after:-right-1.5 lg:after:top-1/2 lg:after:h-3 lg:after:w-3 lg:after:-translate-y-1/2 lg:after:rotate-45 lg:after:rounded-[2px] lg:after:bg-primary"
                         : "border-black/10 bg-white text-navy hover:border-primary/40 hover:bg-primary/[0.03]"
@@ -131,7 +131,7 @@ export function Industries() {
 
             <Link
               href={INDUSTRIES_CONTENT.moreLink.href}
-              className="flex items-center gap-3.5 rounded-xl border border-black/10 bg-white px-4 py-3.5 text-[17px] font-bold leading-[1.33] text-navy transition-colors hover:border-primary/40 font-open-sans hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="flex items-center gap-3.5 rounded-xl border border-black/10 bg-white px-4 py-3.5 text-[15px] font-bold leading-[1.33] text-navy transition-colors hover:border-primary/40 font-open-sans hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <Building2 className="h-4 w-4" aria-hidden="true" />
@@ -141,7 +141,7 @@ export function Industries() {
           </div>
 
           {/* Right column: All 5 tabpanels in DOM, inactive hidden */}
-          <Card className="min-w-0 overflow-hidden rounded-2xl border-black/10 p-0 shadow-sm">
+          <div className="motion-card min-w-0 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
             {INDUSTRIES_ITEMS.map((item) => {
               const isSelected = item.id === activeId;
               return (
@@ -154,25 +154,26 @@ export function Industries() {
                   hidden={!isSelected}
                   className="focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
                 >
-                  <div className="relative h-[200px] w-full overflow-hidden sm:h-[260px] lg:h-[300px]">
+                  <div className="w-full overflow-hidden">
                     <Image
                       src={item.image.src}
                       alt={item.image.alt}
                       width={item.image.width}
                       height={item.image.height}
-                      className="h-full w-full object-cover"
+                      sizes="(min-width: 1024px) 820px, 100vw"
+                      className="block h-auto w-full object-cover"
                     />
                   </div>
 
-                  <div className="flex min-h-[300px] flex-col justify-between gap-6 p-6 sm:p-8">
+                  <div className="flex min-h-[240px] flex-col justify-between gap-6 p-5 sm:p-6">
                     <div className="flex flex-col gap-3">
                       <p className="text-[13px] font-semibold uppercase tracking-[1.56px] text-primary leading-[1.33] font-open-sans">
                         {item.eyebrow}
                       </p>
-                      <h3 className="text-[28px] font-semibold leading-[1.33] text-navy sm:text-[30px] font-open-sans">
+                      <h3 className="text-[22px] font-semibold leading-[1.3] text-navy sm:text-[24px] font-open-sans">
                         {item.headline}
                       </h3>
-                      <p className="max-w-2xl text-[17px] leading-[1.65] text-muted sm:text-[17px] font-open-sans">
+                      <p className="max-w-2xl text-[15px] leading-[1.65] text-muted font-open-sans sm:text-[16px]">
                         {item.description}
                       </p>
 
@@ -180,7 +181,7 @@ export function Industries() {
                         {item.bullets.map((bullet) => (
                           <li
                             key={bullet}
-                            className="flex items-start gap-2.5 text-[16px] leading-[1.33] text-text font-open-sans"
+                            className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-text font-open-sans sm:text-[15px]"
                           >
                             <Check
                               className="mt-0.5 h-4 w-4 shrink-0 text-primary"
@@ -205,9 +206,9 @@ export function Industries() {
                 </div>
               );
             })}
-          </Card>
+          </div>
         </Reveal>
-      </div>
+      </Container>
     </section>
   );
 }

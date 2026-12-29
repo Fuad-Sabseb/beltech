@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CloudUpload, Code2, FileText, Folder } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SOLUTIONS_CONTENT, type SolutionItem } from "@/data/home";
@@ -18,8 +19,8 @@ export function Solutions() {
       aria-labelledby="solutions-heading"
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <Reveal id="solutions-heading" className="max-w-5xl">
+      <Container>
+        <Reveal id="solutions-heading" className="max-w-4xl">
           <SectionHeading
             eyebrow={SOLUTIONS_CONTENT.eyebrow}
             title={SOLUTIONS_CONTENT.title}
@@ -38,7 +39,7 @@ export function Solutions() {
                   <div className="flex h-10 w-10 items-center justify-center text-primary">
                     <Icon className="h-8 w-8 stroke-[1.75]" aria-hidden="true" />
                   </div>
-                  <h3 className="text-[24px] font-semibold leading-[1.36] tracking-0 text-black font-open-sans xl:text-[28px]">
+                  <h3 className="text-[20px] font-semibold leading-[1.36] tracking-0 text-black font-open-sans xl:text-[22px]">
                     {item.title}
                   </h3>
                 </div>
@@ -62,7 +63,7 @@ export function Solutions() {
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

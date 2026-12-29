@@ -2,6 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { FAQ_CONTENT, type FaqItem } from "@/data/home";
 
@@ -25,11 +26,11 @@ export function Faq() {
       aria-labelledby="faq-heading"
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[929px] px-5 sm:px-8">
+      <Container className="max-w-[929px]">
         <Reveal className="text-center">
           <h2
             id="faq-heading"
-            className="text-[28px] font-semibold leading-tight text-primary sm:text-[32px] lg:text-[36px]"
+            className="text-[26px] font-semibold leading-tight text-primary sm:text-[30px] lg:text-[36px]"
           >
             {FAQ_CONTENT.title}
           </h2>
@@ -85,7 +86,7 @@ export function Faq() {
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

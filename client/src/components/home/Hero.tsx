@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { HERO_CONTENT } from "@/data/home";
 
 const GLASS_TILE_STYLE = {
@@ -42,15 +43,15 @@ export function Hero() {
         />
       </div>
 
-      <div className="relative mx-auto flex min-h-[460px] sm:min-h-[520px] lg:min-h-[600px] max-w-[1440px] flex-col items-center justify-center px-5 py-20 text-center sm:px-8 lg:px-12 lg:py-28">
+      <Container className="relative flex min-h-[460px] flex-col items-center justify-center py-20 text-center sm:min-h-[520px] lg:min-h-[560px] lg:py-24">
         <div className="animate-hero-drop flex flex-col items-center gap-[14px]">
           <h1
             id="hero-heading"
-            className="max-w-[1100px] text-[36px] font-medium leading-[1.15] tracking-[-1px] text-black sm:text-[48px] lg:text-[60px] lg:tracking-[-2px] font-poppins"
+            className="max-w-[1000px] text-[32px] font-medium leading-[1.15] tracking-[-0.8px] text-black sm:text-[42px] sm:tracking-[-1.2px] lg:text-[52px] lg:tracking-[-1.6px] font-poppins"
           >
             {HERO_CONTENT.title}
           </h1>
-          <p className="max-w-[777px] text-[16px] font-normal leading-[1.7] text-text sm:text-[18px]">
+          <p className="max-w-[700px] text-[16px] font-normal leading-[1.7] text-text sm:text-[17px]">
             {HERO_CONTENT.subtitle}
           </p>
         </div>
@@ -70,7 +71,7 @@ export function Hero() {
             {HERO_CONTENT.secondaryCta.label}
           </Button>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -20,11 +20,11 @@ export function SectionHeading({
   return (
     <div className={`flex flex-col gap-3 md:gap-[15px] ${alignClasses} ${className}`.trim()}>
       {eyebrow ? (
-        <p className="text-[18px] sm:text-[22px] lg:text-[30px] font-semibold uppercase tracking-[1.56px] text-primary leading-[1.21]">
+        <p className="text-[14px] font-semibold uppercase tracking-[0.1em] text-primary leading-[1.4]">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className={["text-[28px] sm:text-[36px] lg:text-[48px] font-semibold text-black leading-[1.21]", titleClassName].filter(Boolean).join(" ")}>
+      <h2 className={["text-[26px] sm:text-[32px] lg:text-[42px] font-semibold text-black leading-[1.2]", titleClassName].filter(Boolean).join(" ")}>
         {title}
       </h2>
       {subtitle ? (

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SERVICES_PLATFORMS_CONTENT } from "@/data/services";
 
@@ -10,11 +11,11 @@ export function PlatformLogos() {
       aria-labelledby="platforms-heading"
       className="w-full bg-white pb-16 sm:pb-20 lg:pb-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <Container>
         <Reveal className="flex flex-col items-center">
           <h2
             id="platforms-heading"
-            className="text-center text-[18px] font-semibold uppercase tracking-[1.56px] text-primary sm:text-[20px]"
+            className="text-center text-[14px] font-semibold uppercase tracking-[0.1em] text-primary"
           >
             {heading}
           </h2>
@@ -32,7 +33,7 @@ export function PlatformLogos() {
             ))}
           </div>
         </Reveal>
-      </div>
+      </Container>
     </section>
   );
 }

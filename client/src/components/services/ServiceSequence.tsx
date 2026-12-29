@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Container } from "@/components/ui/Container";
 import {
   SERVICES_ENGINES_INTRO,
   SERVICES_SEQUENCE,
@@ -51,18 +52,18 @@ export function ServiceSequence() {
       aria-labelledby="engines-heading"
       className="w-full bg-white pb-16 sm:pb-20 lg:pb-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1280px]">
-          <p className="text-[18px] font-semibold uppercase leading-tight tracking-[0.052em] text-primary sm:text-[22px] lg:text-[30px]">
+      <Container>
+        <div>
+          <p className="text-[14px] font-semibold uppercase leading-tight tracking-[0.1em] text-primary">
             {eyebrow}
           </p>
           <h2
             id="engines-heading"
-            className="mt-3 max-w-[1200px] text-[30px] font-semibold leading-[1.08] text-black sm:text-[38px] lg:mt-4 lg:text-[48px]"
+            className="mt-3 max-w-[1000px] text-[26px] font-semibold leading-[1.12] text-black sm:text-[32px] lg:mt-4 lg:text-[42px]"
           >
             {title}
           </h2>
-          <p className="mt-4 max-w-[1076px] text-[16px] leading-[1.65] text-[#52525B] sm:text-[18px] lg:mt-5">
+          <p className="mt-4 max-w-[900px] text-[16px] leading-[1.65] text-[#52525B] lg:mt-5">
             {description}
           </p>
 
@@ -148,7 +149,7 @@ export function ServiceSequence() {
                         </p>
                       </div>
 
-                      <h3 className="mt-5 text-[28px] sm:text-[32px] lg:text-[34px] font-bold leading-[1.12] tracking-[-0.85px] text-primary font-plus-jakarta-sans">
+                      <h3 className="mt-5 text-[24px] sm:text-[28px] lg:text-[30px] font-bold leading-[1.12] tracking-[-0.7px] text-primary font-plus-jakarta-sans">
                         {item.title}
                       </h3>
 
@@ -196,7 +197,7 @@ export function ServiceSequence() {
             })}
           </ol>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
