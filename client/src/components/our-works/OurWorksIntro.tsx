@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { OUR_WORKS_INTRO_CONTENT } from "@/data/our-works";
 
@@ -11,13 +12,13 @@ export function OurWorksIntro() {
       className="w-full bg-white py-10 sm:py-14"
     >
       <Container>
-        <div id="our-works-intro-heading">
+        <Reveal id="our-works-intro-heading" variant="zoom-in">
           <SectionHeading
             eyebrow={eyebrow}
             title={title}
             subtitle={subtitle}
           />
-        </div>
+        </Reveal>
       </Container>
     </section>
   );
