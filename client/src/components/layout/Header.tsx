@@ -55,7 +55,7 @@ export function Header() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-[36px]"
+          className="hidden lg:flex items-center gap-4 xl:gap-[36px]"
         >
           {NAV_ITEMS.map((item) => {
             const isCurrent = isCurrentPath(pathname, item.href);
