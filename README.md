@@ -1,4 +1,4 @@
-# BelTech Website
+# BelTech Website FS
 
 Full-stack scaffold for the BelTech website using Next.js (App Router, TypeScript, Tailwind CSS) and Express (TypeScript).
 

@@ -10,6 +10,7 @@ import {
   Users,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
@@ -33,7 +34,7 @@ export function EnterprisePlatforms() {
       aria-labelledby="enterprise-platforms-heading"
       className="w-full bg-primary/[0.03] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <Container>
         <Reveal id="enterprise-platforms-heading">
           <SectionHeading
             eyebrow={ENTERPRISE_PLATFORMS_CONTENT.eyebrow}
@@ -55,7 +56,7 @@ export function EnterprisePlatforms() {
                 height={32}
                 className="h-8 w-auto self-start object-contain brightness-0 invert"
               />
-              <h3 className="text-[20px] font-semibold text-white">
+              <h3 className="text-[18px] font-semibold text-white">
                 {coreErp.title}
               </h3>
               <p className="max-w-[300px] text-[14px] leading-relaxed text-white">
@@ -126,7 +127,7 @@ export function EnterprisePlatforms() {
                   height={36}
                   className="h-9 w-auto self-start object-contain"
                 />
-                <h3 className="text-[20px] font-semibold text-navy">
+                <h3 className="text-[18px] font-semibold text-navy">
                   {odooExperts.title}
                 </h3>
                 <p className="text-[14px] leading-relaxed text-text">
@@ -152,7 +153,7 @@ export function EnterprisePlatforms() {
                 <div className="flex h-10 w-10 items-center justify-center text-primary">
                   <Code2 className="h-8 w-8 stroke-[2]" aria-hidden="true" />
                 </div>
-                <h3 className="text-[20px] font-semibold text-primary">
+                <h3 className="text-[18px] font-semibold text-primary">
                   {customSoftware.title}
                 </h3>
                 <p className="text-[14px] leading-relaxed text-muted">
@@ -175,7 +176,7 @@ export function EnterprisePlatforms() {
                         <p className="text-[14px] font-semibold leading-snug text-navy">
                           {feature.title}
                         </p>
-                        <p className="text-[12px] leading-snug text-muted">
+                        <p className="text-[14px] leading-snug text-muted">
                           {feature.subtitle}
                         </p>
                       </div>
@@ -187,7 +188,7 @@ export function EnterprisePlatforms() {
             </Reveal>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

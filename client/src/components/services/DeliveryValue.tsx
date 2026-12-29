@@ -5,6 +5,7 @@ import {
   LayoutGrid,
   Zap,
 } from "lucide-react";
+import { Container } from "@/components/ui/Container";
 import {
   SERVICES_VALUE_CONTENT,
   type ServiceValueIcon,
@@ -26,13 +27,13 @@ export function DeliveryValue() {
       aria-labelledby="delivery-value-heading"
       className="w-full bg-white pb-16 sm:pb-20 lg:pb-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <p className="text-[18px] font-semibold uppercase leading-tight tracking-[0.052em] text-primary sm:text-[22px] lg:text-[30px]">
+      <Container>
+        <p className="text-[14px] font-semibold uppercase leading-tight tracking-[0.1em] text-primary">
           {eyebrow}
         </p>
         <h2
           id="delivery-value-heading"
-          className="mt-3 max-w-[1124px] text-[30px] font-semibold leading-tight text-black sm:text-[38px] lg:mt-4 lg:text-[48px]"
+          className="mt-3 max-w-[1000px] text-[26px] font-semibold leading-tight text-black sm:text-[32px] lg:mt-4 lg:text-[42px]"
         >
           {title}
         </h2>
@@ -86,7 +87,7 @@ export function DeliveryValue() {
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

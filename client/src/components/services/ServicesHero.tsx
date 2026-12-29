@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
 import {
   SERVICES_HERO_CONTENT,
   type ServicesHeroTileIcon,
@@ -39,18 +40,18 @@ export function ServicesHero() {
 
   return (
     <section aria-labelledby="services-hero-heading" className="w-full bg-white">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,430px)] lg:gap-16 lg:px-12 lg:py-24">
-        <div className="max-w-[700px]">
+      <Container className="grid grid-cols-1 items-center gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-12 lg:py-24">
+        <div className="max-w-[640px]">
           <h1
             id="services-hero-heading"
-            className="text-[34px] font-semibold leading-[1.12] tracking-[-0.8px] text-navy sm:text-[48px] sm:tracking-[-1.2px] lg:text-[72px] lg:leading-[1.08] lg:tracking-[-2.52px] font-poppins"
+            className="text-[30px] font-semibold leading-[1.12] tracking-[-0.6px] text-navy sm:text-[42px] sm:tracking-[-1.2px] lg:text-[62px] lg:leading-[1.08] lg:tracking-[-2px] font-poppins"
           >
             {titleLead}
             <br />
             <span className="text-primary">{titleAccent}</span>
           </h1>
 
-          <p className="mt-6 max-w-[500px] text-[16px] leading-[1.7] text-muted sm:text-[18px] font-poppins">
+          <p className="mt-6 max-w-[500px] text-[16px] leading-[1.7] text-muted sm:text-[17px] font-poppins">
             {subtitle}
           </p>
 
@@ -91,7 +92,7 @@ export function ServicesHero() {
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

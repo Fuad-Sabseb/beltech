@@ -1,3 +1,4 @@
+import { Container } from "@/components/ui/Container";
 import { SERVICES_FAQ_CONTENT } from "@/data/services";
 
 export function ServicesFaq() {
@@ -8,11 +9,11 @@ export function ServicesFaq() {
       aria-labelledby="services-faq-heading"
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1280px]">
+      <Container>
+        <div>
           <h2
             id="services-faq-heading"
-            className="text-[44px] sm:text-[48px] lg:text-[52px] font-bold leading-[1.1] tracking-[-1.56px] text-primary"
+            className="text-[26px] sm:text-[32px] lg:text-[42px] font-bold leading-[1.1] tracking-[-1px] text-primary"
           >
             {title}
           </h2>
@@ -23,17 +24,17 @@ export function ServicesFaq() {
                 key={item.id}
                 className="border-t border-primary pt-5 sm:pt-6"
               >
-                <h3 className="text-[22px] font-bold leading-[1.3] text-primary font-roboto">
+                <h3 className="text-[20px] font-bold leading-[1.3] text-primary font-roboto">
                   {item.question}
                 </h3>
-                <p className="mt-4 text-[17px] leading-[1.6] text-[#3B3B3B] font-roboto">
+                <p className="mt-4 text-[15px] leading-[1.6] text-[#3B3B3B] font-roboto sm:text-[16px]">
                   {item.answer}
                 </p>
               </article>
             ))}
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

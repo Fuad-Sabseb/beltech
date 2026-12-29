@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WHY_PLATFORM_CONTENT, type WhyPlatformTile } from "@/data/home";
@@ -88,7 +89,7 @@ export function WhyPlatform() {
       aria-labelledby="why-platform-heading"
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:px-12">
+      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
         {/* Left copy */}
         <Reveal className="flex flex-col items-start gap-6">
           <div id="why-platform-heading">
@@ -97,7 +98,7 @@ export function WhyPlatform() {
               title={WHY_PLATFORM_CONTENT.title}
             />
           </div>
-          <p className="max-w-[513px] text-[20px] leading-[1.5] text-text font-poppins font-light">
+          <p className="max-w-[513px] text-[17px] leading-[1.55] text-text font-poppins font-light sm:text-[18px]">
             {WHY_PLATFORM_CONTENT.description}
           </p>
           <Link
@@ -137,7 +138,7 @@ export function WhyPlatform() {
             ))}
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { useState } from "react";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { CLIENT_LOGOS } from "@/data/home";
 
@@ -44,7 +45,8 @@ export function ClientLogos() {
       aria-label="Client logos"
       className="relative w-full overflow-hidden border-b border-black/5 bg-white py-10 sm:py-12"
     >
-      <Reveal className="relative mx-auto max-w-[1440px]">
+      <Container className="relative">
+        <Reveal className="relative">
         {/* Edge fades */}
         <div
           aria-hidden="true"
@@ -77,7 +79,8 @@ export function ClientLogos() {
             <Pause className="h-3.5 w-3.5" aria-hidden="true" />
           )}
         </button>
-      </Reveal>
+        </Reveal>
+      </Container>
     </section>
   );
 }
