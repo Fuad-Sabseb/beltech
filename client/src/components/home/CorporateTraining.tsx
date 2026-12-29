@@ -79,9 +79,9 @@ export function CorporateTraining() {
           </Link>
         </Reveal>
 
-        {/* Right visual: classroom photo + evenly aligned overlay cards */}
-        <div className="relative">
-          <Reveal className="overflow-hidden rounded-[15px] shadow-sm lg:w-[82%]">
+        {/* Right visual: classroom photo + staggered overlapping cards matching home-training.png */}
+        <div className="relative lg:py-14 lg:pr-12">
+          <Reveal className="overflow-hidden rounded-[15px] shadow-sm lg:w-[85%]">
             <Image
               src={image.src}
               alt={image.alt}
@@ -100,13 +100,17 @@ export function CorporateTraining() {
             ))}
           </div>
 
-          {/* Desktop: three equal cards aligned along the right edge */}
-          <div className="absolute right-0 top-1/2 z-10 hidden w-[196px] -translate-y-1/2 lg:flex lg:flex-col lg:gap-4">
-            {[topCard, rightCard, bottomCard].map((item, index) => (
-              <Reveal key={item.id} delay={index * 80}>
-                <HighlightCard item={item} className="h-[116px]" />
-              </Reveal>
-            ))}
+          {/* Desktop: staggered C-shape overlapping cards matching home-training.png */}
+          <div className="hidden lg:block">
+            <Reveal delay={80} className="absolute right-[132px] top-0 z-10 w-[196px]">
+              <HighlightCard item={topCard} className="min-h-[172px]" />
+            </Reveal>
+            <Reveal delay={160} className="absolute right-0 top-1/2 z-20 w-[196px] -translate-y-1/2">
+              <HighlightCard item={rightCard} className="min-h-[172px]" />
+            </Reveal>
+            <Reveal delay={240} className="absolute bottom-0 right-[132px] z-10 w-[196px]">
+              <HighlightCard item={bottomCard} className="min-h-[172px]" />
+            </Reveal>
           </div>
         </div>
       </Container>
