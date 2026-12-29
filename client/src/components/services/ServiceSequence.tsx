@@ -89,7 +89,7 @@ export function ServiceSequence() {
                           className="h-auto w-full"
                         />
                         <figcaption className="mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2 border border-[#E5E5E2] bg-white px-3 py-2 sm:gap-x-4 sm:px-5">
-                          <span className="whitespace-nowrap font-mono text-[10px] font-medium tracking-[0.02em] text-[#111827] sm:text-[11px]">
+                          <span className="whitespace-nowrap font-jetbrains-mono text-[10px] font-medium leading-[1.32] tracking-[0] text-[#111827] sm:text-[11px]">
                             {stepLabel}
                           </span>
                           <span
@@ -143,12 +143,12 @@ export function ServiceSequence() {
                           className="h-2 w-2 shrink-0 bg-primary"
                           aria-hidden="true"
                         />
-                        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#3B3B3B]">
+                        <p className="font-jetbrains-mono text-[11px] font-medium leading-[1.32] uppercase tracking-0 text-[#3B3B3B]">
                           {item.serviceLabel}
                         </p>
                       </div>
 
-                      <h3 className="mt-5 text-[28px] font-bold leading-[1.1] tracking-[-0.025em] text-primary sm:text-[32px] lg:text-[34px]">
+                      <h3 className="mt-5 text-[28px] sm:text-[32px] lg:text-[34px] font-bold leading-[1.12] tracking-[-0.85px] text-primary font-plus-jakarta-sans">
                         {item.title}
                       </h3>
 
@@ -157,7 +157,7 @@ export function ServiceSequence() {
                       </p>
 
                       <div className="mt-7">
-                        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-primary">
+                        <p className="font-jetbrains-mono text-[10px] font-medium leading-[1.32] uppercase tracking-0 text-primary">
                           Specification
                         </p>
                         <dl className="mt-4 flex flex-col gap-4">
@@ -166,7 +166,7 @@ export function ServiceSequence() {
                               key={spec.number}
                               className="grid grid-cols-[28px_1fr] gap-x-3 sm:grid-cols-[32px_1fr] sm:gap-x-4"
                             >
-                              <dt className="font-mono text-[12px] leading-[1.5] text-[#71717A]">
+                              <dt className="font-jetbrains-mono text-[12px] leading-[1.32] text-[#71717A]">
                                 {spec.number}
                               </dt>
                               <dd className="text-[14px] font-medium leading-[1.45] text-black sm:text-[15px]">
@@ -180,7 +180,7 @@ export function ServiceSequence() {
                       <div className="mt-8 lg:mt-auto lg:pt-10">
                         <Link
                           href={item.cta.href}
-                          className="inline-flex w-fit items-center gap-1.5 rounded-sm text-[14px] font-medium leading-[21px] text-primary underline decoration-1 underline-offset-[6px] transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
+                          className="inline-flex w-fit items-center gap-1.5 rounded-sm text-[14px] font-medium leading-[1.5] text-primary underline decoration-1 underline-offset-[6px] transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
                         >
                           {item.cta.label}
                           <ArrowRight

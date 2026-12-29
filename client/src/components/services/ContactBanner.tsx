@@ -22,11 +22,11 @@ export function ContactBanner() {
           <div className="mx-auto max-w-[1120px]">
             <h2
               id="contact-banner-heading"
-              className="max-w-[680px] text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-navy sm:text-[38px] lg:text-[44px]"
+              className="max-w-[680px] text-[44px] sm:text-[48px] lg:text-[52px] font-medium leading-[1.1] tracking-[-1.56px] text-navy"
             >
               {heading}
             </h2>
-            <p className="mt-4 max-w-[640px] text-[16px] leading-[1.65] text-navy/80 sm:text-[18px]">
+            <p className="mt-4 max-w-[640px] text-[21px] leading-[1.6] text-navy/80 font-roboto">
               {description}
             </p>
 
@@ -35,7 +35,7 @@ export function ContactBanner() {
                 <Button
                   key={action.label}
                   href={action.href}
-                  className="w-full sm:w-auto"
+                  className="w-full sm:w-auto font-roboto"
                 >
                   {action.label}
                 </Button>

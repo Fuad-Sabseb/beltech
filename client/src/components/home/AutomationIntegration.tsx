@@ -38,7 +38,7 @@ function DiagramNode({
   label: string;
 }) {
   return (
-    <div className="inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-white px-3.5 py-2.5 text-[13px] font-semibold text-navy shadow-sm">
+    <div className="inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-white px-3.5 py-2.5 text-[18px] font-bold leading-[1.21] text-navy shadow-sm">
       <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
       <span>{label}</span>
     </div>
@@ -184,7 +184,7 @@ export function AutomationIntegration() {
               return (
                 <li
                   key={platform.id}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[13px] font-semibold ${
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[14px] font-bold leading-[1.36] ${
                     isHighlighted
                       ? "border-primary bg-primary text-white"
                       : "border-black/15 bg-white text-navy"

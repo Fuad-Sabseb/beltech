@@ -12,7 +12,7 @@ export function ServicesFaq() {
         <div className="mx-auto max-w-[1280px]">
           <h2
             id="services-faq-heading"
-            className="text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-primary sm:text-[38px] lg:text-[48px]"
+            className="text-[44px] sm:text-[48px] lg:text-[52px] font-bold leading-[1.1] tracking-[-1.56px] text-primary"
           >
             {title}
           </h2>
@@ -23,10 +23,10 @@ export function ServicesFaq() {
                 key={item.id}
                 className="border-t border-primary pt-5 sm:pt-6"
               >
-                <h3 className="text-[18px] font-semibold leading-[1.35] text-primary sm:text-[20px]">
+                <h3 className="text-[22px] font-bold leading-[1.3] text-primary font-roboto">
                   {item.question}
                 </h3>
-                <p className="mt-4 text-[15px] leading-[1.65] text-[#3B3B3B] sm:text-[16px]">
+                <p className="mt-4 text-[17px] leading-[1.6] text-[#3B3B3B] font-roboto">
                   {item.answer}
                 </p>
               </article>

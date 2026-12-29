@@ -39,6 +39,7 @@ export function EnterprisePlatforms() {
             eyebrow={ENTERPRISE_PLATFORMS_CONTENT.eyebrow}
             title={ENTERPRISE_PLATFORMS_CONTENT.title}
             subtitle={ENTERPRISE_PLATFORMS_CONTENT.subtitle}
+            titleClassName="font-open-sans leading-[1.156]"
           />
         </Reveal>
 

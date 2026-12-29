@@ -40,7 +40,7 @@ function HighlightCard({
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <p
-        className={`text-[15px] font-medium leading-snug ${
+        className={`text-[24px] font-semibold leading-[1.33] font-open-sans ${
           isBlue ? "text-white" : "text-navy"
         }`}
       >

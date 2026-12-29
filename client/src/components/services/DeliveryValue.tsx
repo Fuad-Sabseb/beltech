@@ -57,15 +57,15 @@ export function DeliveryValue() {
 
                 <div className={isWide ? "mt-4" : ""}>
                   <h3
-                    className={`font-bold text-navy ${
+                    className={`font-bold text-navy font-plus-jakarta-sans ${
                       isWide
-                        ? "text-[18px] leading-[28px]"
-                        : "text-[16px] leading-6"
+                        ? "text-[18px] leading-[1.56]"
+                        : "text-[16px] leading-[1.5]"
                     }`}
                   >
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-[14px] leading-[20px] text-[#4A5567]">
+                  <p className="mt-1 text-[14px] leading-[1.43] text-[#4A5567]">
                     {item.description}
                   </p>
 
@@ -74,7 +74,7 @@ export function DeliveryValue() {
                       {item.tags.map((tag) => (
                         <li
                           key={tag}
-                          className="rounded-full border border-[rgba(156,196,221,0.4)] px-[13px] py-[5px] text-[13px] leading-[20px] text-[#081C2B]"
+                          className="rounded-full border border-[rgba(156,196,221,0.4)] px-[13px] py-[5px] text-[13px] leading-[1.5] text-[#081C2B] font-poppins"
                         >
                           {tag}
                         </li>
