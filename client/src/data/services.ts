@@ -157,17 +157,11 @@ export interface ServiceSequenceSpec {
 export interface ServiceSequenceItem {
   id: string;
   position: number;
-  serviceLabel: string;
+  phaseLabel: string;
   title: string;
-  captionTitle?: string;
+  poweredBy: string;
   description: string;
   specs: ServiceSequenceSpec[];
-  image: {
-    src: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
   cta: {
     label: string;
     href: string;
@@ -178,219 +172,186 @@ export const SERVICES_SEQUENCE = {
   total: 6,
   items: [
     {
-      id: "odoo",
-      position: 1,
-      serviceLabel: "SERVICE 1",
-      title: "Odoo Implementation",
-      description:
-        "Modular Odoo deployments built around how your departments actually collaborate—combining approvals, localized payroll, vertical products, and clean data migration.",
-      specs: [
-        {
-          number: "1.1",
-          text: "Approvals, Stock Alerts & Operational Workflows",
-        },
-        {
-          number: "1.2",
-          text: "Ethiopian HRMS & Localized Payroll Setup",
-        },
-        {
-          number: "1.3",
-          text: "CareCentral, School360 & Yes POS Deployments",
-        },
-        {
-          number: "1.4",
-          text: "Data Migration, User Roles & Ongoing Support",
-        },
-      ],
-      image: {
-        src: "/images/services/odoo-implementation.webp",
-        width: 1040,
-        height: 964,
-        alt: "Odoo modules for sales, purchase orders, HRMS, and approvals connected to one another.",
-      },
-      cta: {
-        label: "Request Demo",
-        href: "#",
-      },
-    },
-    {
       id: "erpnext",
-      position: 2,
-      serviceLabel: "SERVICE 2",
+      position: 1,
+      phaseLabel: "PHASE 1",
       title: "ERPNext Implementation",
+      poweredBy: "Powered by Frappe & ERPNext",
       description:
         "We configure, migrate, and deploy open-source ERPNext so accounting, inventory, purchasing, and HR operate on one unified data model tailored to Ethiopian regulations.",
       specs: [
         {
-          number: "2.1",
+          number: "1.1",
           text: "Accounting, Tax & Ethiopian Payroll (7%/11% pension)",
         },
         {
-          number: "2.2",
+          number: "1.2",
           text: "Inventory, Warehouse & Multi-Branch Stock",
         },
         {
-          number: "2.3",
+          number: "1.3",
           text: "Sales, CRM & Purchasing Workflows",
         },
         {
-          number: "2.4",
+          number: "1.4",
           text: "End-to-End Implementation & Go-Live Support",
         },
       ],
-      image: {
-        src: "/images/services/erpnext-implementation.webp",
-        width: 1072,
-        height: 940,
-        alt: "ERPNext connecting accounts, stock, CRM, and HR and payroll around one central system.",
-      },
       cta: {
-        label: "Request Demo",
+        label: "Request quote",
         href: "#",
       },
     },
     {
-      id: "custom-software",
-      position: 3,
-      serviceLabel: "SERVICE 3",
-      title: "Custom Software Development",
-      captionTitle: "Custom Software",
+      id: "odoo",
+      position: 2,
+      phaseLabel: "PHASE 2",
+      title: "Odoo Implementation",
+      poweredBy: "Powered by Odoo & Frappe",
       description:
-        "When off-the-shelf modules stop short, our engineering team designs and builds bespoke ERP extensions, web portals, and mobile apps engineered for long-term stability.",
+        "Modular Odoo deployments built around how your departments actually collaborate—combining approvals, localized payroll, vertical products, and clean data migration.",
       specs: [
         {
-          number: "3.1",
-          text: "Custom ERP Modules Built for Odoo & ERPNext",
+          number: "2.1",
+          text: "Approvals, Stock Alerts & Operational Workflows",
         },
         {
-          number: "3.2",
-          text: "Bespoke Web Portals & Standalone Applications",
+          number: "2.2",
+          text: "Ethiopian HRMS & Localized Payroll Setup",
         },
         {
-          number: "3.3",
-          text: "Mobile Companion Apps for Field Operations",
+          number: "2.3",
+          text: "CareCentral, School360 & Yes POS Deployments",
         },
         {
-          number: "3.4",
-          text: "Architecture Design, Testing & Long-Term Maintenance",
+          number: "2.4",
+          text: "Data Migration, User Roles & Ongoing Support",
         },
       ],
-      image: {
-        src: "/images/services/custom-software-development.webp",
-        width: 1042,
-        height: 1040,
-        alt: "Custom software illustration showing a web interface, mobile app, code layer, and database connected from bottom to top.",
-      },
       cta: {
-        label: "Request Demo",
-        href: "#",
-      },
-    },
-    {
-      id: "bahmni",
-      position: 4,
-      serviceLabel: "SERVICE 4",
-      title: "Bahmni EMR Implementation",
-      captionTitle: "Bahmni EMR",
-      description:
-        "Structured clinical and hospital digitization connecting patient registration, diagnostics, pharmacy, and ERP-backed billing into one reliable care pathway.",
-      specs: [
-        {
-          number: "4.1",
-          text: "Patient Registration, Triage & Clinical Records",
-        },
-        {
-          number: "4.2",
-          text: "Lab, Pharmacy & Radiology Workflow Integration",
-        },
-        {
-          number: "4.3",
-          text: "Billing Sync with ERP & Inventory Control",
-        },
-        {
-          number: "4.4",
-          text: "Hospital Staff Onboarding & Technical Support",
-        },
-      ],
-      image: {
-        src: "/images/services/bahmni-emr-implementation.webp",
-        width: 1042,
-        height: 1002,
-        alt: "Hospital EMR illustration showing a patient record, vitals monitor, lab sample, and prescription connected.",
-      },
-      cta: {
-        label: "Request Demo",
-        href: "#",
-      },
-    },
-    {
-      id: "corporate-training",
-      position: 5,
-      serviceLabel: "SERVICE 5",
-      title: "Corporate Training",
-      description:
-        "Practical, role-based enablement in English and Amharic that turns new ERP deployments into confident daily operations across finance, HR, IT, and management.",
-      specs: [
-        {
-          number: "5.1",
-          text: "Role-Based Sessions in English & Amharic",
-        },
-        {
-          number: "5.2",
-          text: "Hands-On ERPNext & Odoo Operational Labs",
-        },
-        {
-          number: "5.3",
-          text: "Admin, Finance & IT Team Enablement Tracks",
-        },
-        {
-          number: "5.4",
-          text: "Post-Training Documentation & Adoption Support",
-        },
-      ],
-      image: {
-        src: "/images/services/corporate-training.webp",
-        width: 1040,
-        height: 990,
-        alt: "Corporate training illustration showing an analytics dashboard above team modules and certification badges.",
-      },
-      cta: {
-        label: "Request Demo",
+        label: "Request quote",
         href: "#",
       },
     },
     {
       id: "business-automation",
-      position: 6,
-      serviceLabel: "SERVICE 6",
+      position: 3,
+      phaseLabel: "PHASE 3",
       title: "Business Automation & Integration",
-      captionTitle: "Business Automation",
+      poweredBy: "Powered by REST APIs & Webhooks",
       description:
         "Eliminate manual re-entry by wiring your ERP directly to local payment rails, SMS notifications, biometric attendance hardware, and external software APIs.",
       specs: [
         {
-          number: "6.1",
+          number: "3.1",
           text: "Telebirr & Chapa Payment Gateway Sync",
         },
         {
-          number: "6.2",
+          number: "3.2",
           text: "SMS Alerts & Automated Customer Notifications",
         },
         {
-          number: "6.3",
+          number: "3.3",
           text: "ZKTeco Biometric Attendance Integration",
         },
         {
-          number: "6.4",
+          number: "3.4",
           text: "Custom ERP-to-Third-Party API Pipelines",
         },
       ],
-      image: {
-        src: "/images/services/business-automation-integration.webp",
-        width: 1040,
-        height: 984,
-        alt: "Business automation diagram connecting an ERP and external systems around a central integration hub.",
+      cta: {
+        label: "Request quote",
+        href: "#",
       },
+    },
+    {
+      id: "custom-software",
+      position: 4,
+      phaseLabel: "PHASE 4",
+      title: "Custom Software Development",
+      poweredBy: "Powered by Bespoke Full-Stack",
+      description:
+        "When off-the-shelf modules stop short, our engineering team designs and builds bespoke ERP extensions, web portals, and mobile apps engineered for long-term stability.",
+      specs: [
+        {
+          number: "4.1",
+          text: "Custom ERP Modules Built for Odoo & ERPNext",
+        },
+        {
+          number: "4.2",
+          text: "Bespoke Web Portals & Standalone Applications",
+        },
+        {
+          number: "4.3",
+          text: "Mobile Companion Apps for Field Operations",
+        },
+        {
+          number: "4.4",
+          text: "Architecture Design, Testing & Long-Term Maintenance",
+        },
+      ],
+      cta: {
+        label: "Request quote",
+        href: "#",
+      },
+    },
+    {
+      id: "bahmni",
+      position: 5,
+      phaseLabel: "PHASE 5",
+      title: "Bahmni EMR Implementation",
+      poweredBy: "Powered by Bahmni & OpenMRS",
+      description:
+        "Structured clinical and hospital digitization connecting patient registration, diagnostics, pharmacy, and ERP-backed billing into one reliable care pathway.",
+      specs: [
+        {
+          number: "5.1",
+          text: "Patient Registration, Triage & Clinical Records",
+        },
+        {
+          number: "5.2",
+          text: "Lab, Pharmacy & Radiology Workflow Integration",
+        },
+        {
+          number: "5.3",
+          text: "Billing Sync with ERP & Inventory Control",
+        },
+        {
+          number: "5.4",
+          text: "Hospital Staff Onboarding & Technical Support",
+        },
+      ],
+      cta: {
+        label: "Request quote",
+        href: "#",
+      },
+    },
+    {
+      id: "corporate-training",
+      position: 6,
+      phaseLabel: "PHASE 6",
+      title: "Corporate Training",
+      poweredBy: "Powered by Bilingual Instructors",
+      description:
+        "Practical, role-based enablement in English and Amharic that turns new ERP deployments into confident daily operations across finance, HR, IT, and management.",
+      specs: [
+        {
+          number: "6.1",
+          text: "Role-Based Sessions in English & Amharic",
+        },
+        {
+          number: "6.2",
+          text: "Hands-On ERPNext & Odoo Operational Labs",
+        },
+        {
+          number: "6.3",
+          text: "Admin, Finance & IT Team Enablement Tracks",
+        },
+        {
+          number: "6.4",
+          text: "Post-Training Documentation & Adoption Support",
+        },
+      ],
       cta: {
         label: "Request quote",
         href: "#",
