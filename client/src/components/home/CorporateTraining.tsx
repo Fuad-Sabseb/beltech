@@ -59,15 +59,20 @@ export function CorporateTraining() {
   return (
     <section
       aria-labelledby="corporate-training-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 sm:py-20 lg:py-[clamp(22px,4dvh,64px)]"
     >
-      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-[clamp(24px,4dvh,48px)]">
         {/* Left copy */}
-        <Reveal className="flex flex-col items-start gap-6">
+        <Reveal className="flex flex-col items-start gap-6 lg:gap-[clamp(14px,2.2dvh,24px)]">
           <div id="corporate-training-heading">
-            <SectionHeading eyebrow={eyebrow} title={title} />
+            <SectionHeading
+              eyebrow={eyebrow}
+              title={title}
+              className="lg:gap-[clamp(8px,1.3dvh,15px)]"
+              titleClassName="lg:text-[clamp(28px,4.2dvh,42px)]"
+            />
           </div>
-          <p className="max-w-[460px] text-[15px] leading-[1.7] text-muted sm:text-[16px]">
+          <p className="max-w-[460px] text-[15px] leading-[1.7] text-muted sm:text-[16px] lg:text-[clamp(14px,1.9dvh,16px)]">
             {description}
           </p>
           <Link
@@ -80,14 +85,14 @@ export function CorporateTraining() {
         </Reveal>
 
         {/* Right visual: classroom photo + staggered overlapping cards matching home-training.png */}
-        <div className="relative lg:py-14 lg:pr-12">
+        <div className="relative lg:py-[clamp(20px,4dvh,56px)] lg:pr-12">
           <Reveal className="overflow-hidden rounded-[15px] shadow-sm lg:w-[85%]">
             <Image
               src={image.src}
               alt={image.alt}
               width={image.width}
               height={image.height}
-              className="h-auto w-full object-cover"
+              className="h-auto w-full object-cover lg:max-h-[clamp(260px,44dvh,440px)]"
             />
           </Reveal>
 
@@ -103,13 +108,13 @@ export function CorporateTraining() {
           {/* Desktop: staggered C-shape overlapping cards matching home-training.png */}
           <div className="hidden lg:block">
             <Reveal delay={80} className="absolute right-[132px] top-0 z-10 w-[196px]">
-              <HighlightCard item={topCard} className="min-h-[172px]" />
+              <HighlightCard item={topCard} className="min-h-[clamp(112px,18dvh,168px)]" />
             </Reveal>
             <Reveal delay={160} className="absolute right-0 top-1/2 z-20 w-[196px] -translate-y-1/2">
-              <HighlightCard item={rightCard} className="min-h-[172px]" />
+              <HighlightCard item={rightCard} className="min-h-[clamp(112px,18dvh,168px)]" />
             </Reveal>
             <Reveal delay={240} className="absolute bottom-0 right-[132px] z-10 w-[196px]">
-              <HighlightCard item={bottomCard} className="min-h-[172px]" />
+              <HighlightCard item={bottomCard} className="min-h-[clamp(112px,18dvh,168px)]" />
             </Reveal>
           </div>
         </div>

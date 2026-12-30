@@ -43,20 +43,20 @@ export function Hero() {
         />
       </div>
 
-      <Container className="relative flex min-h-[460px] flex-col items-center justify-center py-20 text-center sm:min-h-[520px] lg:min-h-[560px] lg:py-24">
+      <Container className="relative flex min-h-[460px] flex-col items-center justify-center py-20 text-center sm:min-h-[520px] lg:min-h-[clamp(420px,74dvh,560px)] lg:py-[clamp(28px,6dvh,96px)]">
         <div className="animate-hero-drop flex flex-col items-center gap-[14px]">
           <h1
             id="hero-heading"
-            className="max-w-[1000px] text-[32px] font-medium leading-[1.15] tracking-[-0.8px] text-black sm:text-[42px] sm:tracking-[-1.2px] lg:text-[52px] lg:tracking-[-1.6px] font-poppins"
+            className="max-w-[1000px] text-[32px] font-medium leading-[1.15] tracking-[-0.8px] text-black sm:text-[42px] sm:tracking-[-1.2px] lg:text-[clamp(36px,6.2dvh,52px)] lg:tracking-[-1.6px] font-poppins"
           >
             {HERO_CONTENT.title}
           </h1>
-          <p className="max-w-[700px] text-[16px] font-normal leading-[1.7] text-text sm:text-[17px]">
+          <p className="max-w-[700px] text-[16px] font-normal leading-[1.7] text-text sm:text-[17px] lg:text-[clamp(14px,2.2dvh,17px)]">
             {HERO_CONTENT.subtitle}
           </p>
         </div>
 
-        <div className="animate-hero-drop-buttons mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+        <div className="animate-hero-drop-buttons mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4 lg:mt-[clamp(18px,3.5dvh,32px)]">
           <Button
             href={HERO_CONTENT.primaryCta.href}
             className="w-full sm:w-auto"

@@ -18,13 +18,13 @@ export function Faq() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 sm:py-20 lg:py-[clamp(24px,4.5dvh,64px)]"
     >
       <Container className="max-w-[929px]">
         <Reveal className="text-center">
           <h2
             id="faq-heading"
-            className="text-[26px] font-semibold leading-tight text-primary sm:text-[30px] lg:text-[36px]"
+            className="text-[26px] font-semibold leading-tight text-primary sm:text-[30px] lg:text-[clamp(26px,4dvh,36px)]"
           >
             {FAQ_CONTENT.title}
           </h2>
@@ -33,7 +33,7 @@ export function Faq() {
           </p>
         </Reveal>
 
-        <div className="mt-10 flex flex-col gap-3">
+        <div className="mt-10 flex flex-col gap-3 lg:mt-[clamp(18px,3dvh,40px)]">
           {FAQ_CONTENT.items.map((item, index) => {
             const hasAnswer = item.answer !== null;
             const isOpen = hasAnswer && openId === item.id;
@@ -51,7 +51,7 @@ export function Faq() {
                   onClick={() => {
                     if (hasAnswer) toggleItem(item.id);
                   }}
-                  className={`flex w-full items-center justify-between gap-4 rounded-xl px-5 py-4 text-left text-[15px] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-[16px] ${
+                  className={`flex w-full items-center justify-between gap-4 rounded-xl px-5 py-4 lg:py-[clamp(10px,1.6dvh,16px)] text-left text-[15px] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-[16px] ${
                     isOpen
                       ? "bg-primary text-white"
                       : "bg-primary/[0.06] text-primary-dark hover:bg-primary/10"

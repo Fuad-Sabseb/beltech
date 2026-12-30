@@ -32,7 +32,7 @@ export function EnterprisePlatforms() {
   return (
     <section
       aria-labelledby="enterprise-platforms-heading"
-      className="w-full bg-primary/[0.03] py-16 sm:py-20 lg:py-24"
+      className="w-full bg-primary/[0.03] py-16 sm:py-20 lg:py-[clamp(20px,3.4dvh,56px)]"
     >
       <Container>
         <Reveal id="enterprise-platforms-heading">
@@ -40,23 +40,24 @@ export function EnterprisePlatforms() {
             eyebrow={ENTERPRISE_PLATFORMS_CONTENT.eyebrow}
             title={ENTERPRISE_PLATFORMS_CONTENT.title}
             subtitle={ENTERPRISE_PLATFORMS_CONTENT.subtitle}
-            titleClassName="font-open-sans leading-[1.156]"
+            className="lg:gap-[clamp(6px,1.1dvh,14px)]"
+            titleClassName="font-open-sans leading-[1.156] lg:text-[clamp(26px,4dvh,42px)]"
           />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-7">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-[clamp(14px,2.5dvh,40px)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-[clamp(14px,2.2dvh,28px)]">
           {/* Left card: Core ERP & Finance with overlapping preview cards */}
           <Reveal className="h-full">
-            <Card className="relative flex h-full flex-col justify-between overflow-hidden rounded-[20px] border-primary/20 bg-gradient-to-br from-[#2b78b5] via-primary to-[#2f7ab4] p-6 text-white sm:p-8 lg:p-10">
-            <div className="relative z-10 flex flex-col gap-3">
+            <Card className="relative flex h-full flex-col justify-between overflow-hidden rounded-[20px] border-primary/20 bg-gradient-to-br from-[#2b78b5] via-primary to-[#2f7ab4] p-6 text-white sm:p-8 lg:p-[clamp(16px,2.8dvh,36px)]">
+            <div className="relative z-10 flex flex-col gap-3 lg:gap-[clamp(6px,1dvh,12px)]">
               <Image
                 src="/images/erpnext-logo.png"
                 alt={coreErp.brandLabel}
                 width={132}
                 height={32}
-                className="h-8 w-auto self-start object-contain brightness-0 invert"
+                className="h-8 w-auto self-start object-contain brightness-0 invert lg:h-[clamp(22px,3.2dvh,32px)]"
               />
-              <h3 className="text-[18px] font-semibold text-white">
+              <h3 className="text-[18px] font-semibold text-white lg:text-[clamp(16px,2.2dvh,18px)]">
                 {coreErp.title}
               </h3>
               <p className="max-w-[300px] text-[14px] leading-relaxed text-white">
@@ -65,9 +66,9 @@ export function EnterprisePlatforms() {
             </div>
 
             {/* Overlapping responsive preview cards */}
-            <div className="relative mt-10 flex flex-col gap-4 sm:mt-12 sm:min-h-[250px] sm:block">
-              <div className="relative z-10 w-full rounded-2xl border border-black/5 bg-white p-4 text-black shadow-lg sm:w-[78%] sm:p-5">
-                <div className="mb-3 flex flex-wrap items-center gap-2">
+            <div className="relative mt-10 flex flex-col gap-4 sm:mt-12 sm:min-h-[250px] sm:block lg:mt-[clamp(12px,2.2dvh,36px)] lg:min-h-[clamp(165px,24dvh,250px)]">
+              <div className="relative z-10 w-full rounded-2xl border border-black/5 bg-white p-4 text-black shadow-lg sm:w-[78%] sm:p-5 lg:p-[clamp(10px,1.8dvh,20px)]">
+                <div className="mb-3 flex flex-wrap items-center gap-2 lg:mb-[clamp(6px,1dvh,12px)]">
                   <span className="text-[13px] font-semibold text-navy">
                     {coreErp.previewTitle}
                   </span>
@@ -75,13 +76,13 @@ export function EnterprisePlatforms() {
                     {coreErp.previewBadge}
                   </span>
                 </div>
-                <ul className="flex flex-col gap-1.5">
+                <ul className="flex flex-col gap-1.5 lg:gap-1">
                   {coreErp.previewModules.map((mod, idx) => {
                     const Icon = MODULE_ICONS[idx] ?? FileText;
                     return (
                       <li
                         key={mod.label}
-                        className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium ${
+                        className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium lg:py-[clamp(4px,0.7dvh,8px)] ${
                           mod.active
                             ? "bg-primary/10 text-navy"
                             : "text-muted"
@@ -115,26 +116,26 @@ export function EnterprisePlatforms() {
           </Reveal>
 
           {/* Right stacked cards */}
-          <div className="flex flex-col gap-6 lg:gap-7">
+          <div className="flex flex-col gap-6 lg:gap-[clamp(12px,2dvh,28px)]">
             {/* Top right: ODOO Experts */}
             <Reveal delay={80}>
               <Card className="grid grid-cols-1 overflow-hidden rounded-[20px] border-primary/15 bg-gradient-to-br from-[#eef3f8] to-[#dce7f4] p-0 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)]">
-              <div className="flex flex-col justify-center gap-3 p-6 sm:p-8">
+              <div className="flex flex-col justify-center gap-3 p-6 sm:p-8 lg:gap-[clamp(6px,1dvh,12px)] lg:p-[clamp(14px,2.2dvh,28px)]">
                 <Image
                   src="/images/odoo-logo.png"
                   alt={odooExperts.brandLabel}
                   width={108}
                   height={36}
-                  className="h-9 w-auto self-start object-contain"
+                  className="h-9 w-auto self-start object-contain lg:h-[clamp(24px,3.6dvh,36px)]"
                 />
-                <h3 className="text-[18px] font-semibold text-navy">
+                <h3 className="text-[18px] font-semibold text-navy lg:text-[clamp(16px,2.2dvh,18px)]">
                   {odooExperts.title}
                 </h3>
                 <p className="text-[14px] leading-relaxed text-text">
                   {odooExperts.description}
                 </p>
               </div>
-              <div className="relative min-h-[200px] overflow-hidden sm:min-h-[240px]">
+              <div className="relative min-h-[200px] overflow-hidden sm:min-h-[240px] lg:min-h-[clamp(140px,20dvh,220px)]">
                 <Image
                   src="/images/odoo-device.webp"
                   alt="Odoo on mobile and desktop"
@@ -148,12 +149,12 @@ export function EnterprisePlatforms() {
 
             {/* Bottom right: Custom Software */}
             <Reveal delay={160}>
-              <Card className="grid grid-cols-1 items-center gap-6 rounded-[20px] border-primary/15 bg-gradient-to-br from-white to-[#eef5fb] p-6 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] sm:p-8">
-              <div className="flex flex-col items-start gap-3">
+              <Card className="grid grid-cols-1 items-center gap-6 rounded-[20px] border-primary/15 bg-gradient-to-br from-white to-[#eef5fb] p-6 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] sm:p-8 lg:gap-[clamp(12px,2dvh,24px)] lg:p-[clamp(14px,2.2dvh,28px)]">
+              <div className="flex flex-col items-start gap-3 lg:gap-[clamp(6px,1dvh,12px)]">
                 <div className="flex h-10 w-10 items-center justify-center text-primary">
                   <Code2 className="h-8 w-8 stroke-[2]" aria-hidden="true" />
                 </div>
-                <h3 className="text-[18px] font-semibold text-primary">
+                <h3 className="text-[18px] font-semibold text-primary lg:text-[clamp(16px,2.2dvh,18px)]">
                   {customSoftware.title}
                 </h3>
                 <p className="text-[14px] leading-relaxed text-muted">
@@ -161,13 +162,13 @@ export function EnterprisePlatforms() {
                 </p>
               </div>
 
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-3 lg:gap-[clamp(6px,1dvh,12px)]">
                 {customSoftware.features.map((feature) => {
                   const Icon = FEATURE_ICONS[feature.icon];
                   return (
                     <li
                       key={feature.id}
-                      className="flex items-center gap-3 rounded-xl border border-black/5 bg-white px-4 py-3 shadow-sm"
+                      className="flex items-center gap-3 rounded-xl border border-black/5 bg-white px-4 py-3 shadow-sm lg:px-3.5 lg:py-[clamp(6px,1dvh,12px)]"
                     >
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-white">
                         <Icon className="h-4 w-4" aria-hidden="true" />
