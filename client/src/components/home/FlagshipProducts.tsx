@@ -13,17 +13,18 @@ export function FlagshipProducts() {
   return (
     <section
       aria-labelledby="flagship-products-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 sm:py-20 lg:py-[clamp(20px,3.6dvh,56px)]"
     >
-      <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12">
+      <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-[clamp(24px,3.5dvh,48px)]">
         {/* Left heading + CTA */}
-        <Reveal className="flex flex-col items-start gap-6">
+        <Reveal className="flex flex-col items-start gap-6 lg:gap-[clamp(14px,2.2dvh,24px)]">
           <div id="flagship-products-heading">
             <SectionHeading
               eyebrow={eyebrow}
               title={title}
               subtitle={subtitle}
-              titleClassName="leading-[1.125]"
+              className="lg:gap-[clamp(8px,1.2dvh,15px)]"
+              titleClassName="leading-[1.125] lg:text-[clamp(28px,4.2dvh,42px)]"
             />
           </div>
           <Link
@@ -36,18 +37,18 @@ export function FlagshipProducts() {
         </Reveal>
 
         {/* Right 2x2 product grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-[clamp(12px,2dvh,24px)]">
           {items.map((product, index) => (
             <Reveal key={product.id} delay={index * 80} className="h-full">
               <Card
-                className="flex h-full flex-col justify-between gap-6 rounded-2xl border-primary/15 bg-white p-6 transition-colors hover:border-primary/40"
+                className="flex h-full flex-col justify-between gap-6 rounded-2xl border-primary/15 bg-white p-6 transition-colors hover:border-primary/40 lg:gap-[clamp(10px,1.8dvh,20px)] lg:p-[clamp(14px,2.2dvh,24px)]"
               >
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-4 lg:gap-[clamp(6px,1.2dvh,14px)]">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.55px] text-primary leading-[1.5]">
                   {product.category}
                 </p>
 
-                <div className="flex min-h-[56px] items-center">
+                <div className="flex min-h-[56px] items-center lg:min-h-[clamp(38px,5.5dvh,56px)]">
                   {product.logo ? (
                     <Image
                       src={product.logo.src}
@@ -63,7 +64,7 @@ export function FlagshipProducts() {
                   )}
                 </div>
 
-                <h3 className="text-[18px] font-semibold text-navy">
+                <h3 className="text-[18px] font-semibold text-navy lg:text-[clamp(16px,2.2dvh,18px)]">
                   {product.title}
                 </h3>
                 <p className="text-[14px] leading-[1.625] text-muted">

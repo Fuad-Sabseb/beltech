@@ -69,7 +69,7 @@ export function Industries() {
   return (
     <section
       aria-labelledby="industries-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 sm:py-20 lg:py-[clamp(20px,3.2dvh,48px)]"
     >
       <Container>
         <Reveal id="industries-heading">
@@ -77,12 +77,14 @@ export function Industries() {
             eyebrow={INDUSTRIES_CONTENT.eyebrow}
             title={INDUSTRIES_CONTENT.title}
             subtitle={INDUSTRIES_CONTENT.subtitle}
+            className="lg:gap-[clamp(6px,1dvh,14px)]"
+            titleClassName="lg:text-[clamp(26px,4dvh,42px)]"
           />
         </Reveal>
 
-        <Reveal className="mt-10 grid grid-cols-1 items-start gap-6 lg:mt-12 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-8">
+        <Reveal className="mt-10 grid grid-cols-1 items-start gap-6 lg:mt-[clamp(14px,2.2dvh,36px)] lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-[clamp(16px,2.5dvh,32px)]">
           {/* Left column: Tabs + separate More link */}
-          <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3 lg:gap-[clamp(8px,1.2dvh,12px)]">
             <div
               role="tablist"
               aria-label="Industries"
@@ -161,27 +163,27 @@ export function Industries() {
                       width={item.image.width}
                       height={item.image.height}
                       sizes="(min-width: 1024px) 820px, 100vw"
-                      className="block h-auto w-full object-cover"
+                      className="block h-auto w-full object-cover lg:h-[clamp(150px,24dvh,280px)]"
                     />
                   </div>
 
-                  <div className="flex min-h-[240px] flex-col justify-between gap-6 p-5 sm:p-6">
-                    <div className="flex flex-col gap-3">
+                  <div className="flex min-h-[240px] flex-col justify-between gap-6 p-5 sm:p-6 lg:min-h-0 lg:gap-[clamp(10px,1.8dvh,20px)] lg:p-[clamp(14px,2.2dvh,24px)]">
+                    <div className="flex flex-col gap-3 lg:gap-[clamp(6px,1dvh,12px)]">
                       <p className="text-[13px] font-semibold uppercase tracking-[1.56px] text-primary leading-[1.33] font-open-sans">
                         {item.eyebrow}
                       </p>
-                      <h3 className="text-[22px] font-semibold leading-[1.3] text-navy sm:text-[24px] font-open-sans">
+                      <h3 className="text-[22px] font-semibold leading-[1.3] text-navy sm:text-[24px] lg:text-[clamp(18px,2.6dvh,24px)] font-open-sans">
                         {item.headline}
                       </h3>
-                      <p className="max-w-2xl text-[15px] leading-[1.65] text-muted font-open-sans sm:text-[16px]">
+                      <p className="max-w-2xl text-[15px] leading-[1.65] text-muted font-open-sans sm:text-[16px] lg:text-[clamp(14px,1.8dvh,15px)]">
                         {item.description}
                       </p>
 
-                      <ul className="mt-2 flex flex-col gap-2.5">
+                      <ul className="mt-2 flex flex-col gap-2.5 lg:mt-1 lg:gap-[clamp(4px,0.8dvh,10px)]">
                         {item.bullets.map((bullet) => (
                           <li
                             key={bullet}
-                            className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-text font-open-sans sm:text-[15px]"
+                            className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-text font-open-sans sm:text-[15px] lg:text-[14px]"
                           >
                             <Check
                               className="mt-0.5 h-4 w-4 shrink-0 text-primary"

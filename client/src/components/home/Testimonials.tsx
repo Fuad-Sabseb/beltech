@@ -50,15 +50,20 @@ export function Testimonials() {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-[clamp(24px,4.5dvh,64px)]"
     >
       <Container>
         <Reveal id="testimonials-heading">
-          <SectionHeading eyebrow={eyebrow} title={title} />
+          <SectionHeading
+            eyebrow={eyebrow}
+            title={title}
+            className="lg:gap-[clamp(6px,1.2dvh,15px)]"
+            titleClassName="lg:text-[clamp(28px,4.2dvh,42px)]"
+          />
         </Reveal>
       </Container>
 
-      <div className="relative mx-auto mt-10 w-full max-w-[1200px] overflow-hidden lg:mt-12">
+      <div className="relative mx-auto mt-10 w-full max-w-[1200px] overflow-hidden lg:mt-[clamp(18px,3.2dvh,44px)]">
         {/* Edge fades */}
         <div
           aria-hidden="true"

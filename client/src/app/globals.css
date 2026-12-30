@@ -55,6 +55,16 @@ body {
   }
 }
 
+@media (min-width: 1024px) and (max-height: 780px) {
+  .why-ghost-tile {
+    display: none;
+  }
+
+  .why-col-offset {
+    padding-top: clamp(20px, 4dvh, 40px);
+  }
+}
+
 @keyframes beltech-hero-drop {
   from {
     transform: translateY(calc(var(--hero-drop-distance, 110px) * -1));

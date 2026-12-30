@@ -149,32 +149,34 @@ export function AutomationIntegration() {
   return (
     <section
       aria-labelledby="automation-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 sm:py-20 lg:py-[clamp(24px,4.5dvh,64px)]"
     >
-      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
+      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-[clamp(24px,4dvh,48px)]">
         <Reveal>
           <AutomationDiagram />
         </Reveal>
 
-        <Reveal className="flex flex-col items-start gap-5" delay={80}>
+        <Reveal className="flex flex-col items-start gap-5 lg:gap-[clamp(10px,1.8dvh,20px)]" delay={80}>
           <div id="automation-heading">
             <SectionHeading
               eyebrow={AUTOMATION_CONTENT.eyebrow}
               title={AUTOMATION_CONTENT.title}
+              className="lg:gap-[clamp(6px,1.2dvh,15px)]"
+              titleClassName="lg:text-[clamp(26px,4.2dvh,42px)]"
             />
           </div>
 
-          <p className="text-[15px] leading-relaxed text-muted sm:text-[16px]">
+          <p className="text-[15px] leading-relaxed text-muted sm:text-[16px] lg:text-[clamp(14px,1.9dvh,16px)]">
             {AUTOMATION_CONTENT.description}
           </p>
 
-          <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] text-muted">
+          <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] text-muted lg:text-[clamp(14px,1.9dvh,15px)]">
             {AUTOMATION_CONTENT.bullets.map((bullet) => (
               <li key={bullet}>{bullet}</li>
             ))}
           </ul>
 
-          <p className="text-[15px] leading-relaxed text-muted sm:text-[16px]">
+          <p className="text-[15px] leading-relaxed text-muted sm:text-[16px] lg:text-[clamp(14px,1.9dvh,16px)]">
             {AUTOMATION_CONTENT.platformsIntro}
           </p>
 

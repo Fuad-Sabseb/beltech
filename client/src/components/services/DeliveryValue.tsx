@@ -25,7 +25,7 @@ export function DeliveryValue() {
   return (
     <section
       aria-labelledby="delivery-value-heading"
-      className="w-full bg-white pb-16 sm:pb-20 lg:pb-24"
+      className="w-full bg-white pb-16 sm:pb-20 lg:pb-[clamp(24px,4.5dvh,64px)]"
     >
       <Container>
         <p className="text-[14px] font-semibold uppercase leading-tight tracking-[0.1em] text-primary">
@@ -33,12 +33,12 @@ export function DeliveryValue() {
         </p>
         <h2
           id="delivery-value-heading"
-          className="mt-3 max-w-[1000px] text-[26px] font-semibold leading-tight text-black sm:text-[32px] lg:mt-4 lg:text-[42px]"
+          className="mt-3 max-w-[1000px] text-[26px] font-semibold leading-tight text-black sm:text-[32px] lg:mt-[clamp(8px,1.4dvh,16px)] lg:text-[clamp(26px,4dvh,42px)]"
         >
           {title}
         </h2>
 
-        <div className="mx-auto mt-10 grid max-w-[1088px] grid-cols-1 gap-4 md:grid-cols-2 lg:mt-12 lg:grid-cols-6">
+        <div className="mx-auto mt-10 grid max-w-[1088px] grid-cols-1 gap-4 md:grid-cols-2 lg:mt-[clamp(16px,2.8dvh,44px)] lg:grid-cols-6 lg:gap-[clamp(10px,1.6dvh,16px)]">
           {items.map((item) => {
             const Icon = VALUE_ICONS[item.icon];
             const isWide = item.layout === "wide";
@@ -48,8 +48,8 @@ export function DeliveryValue() {
                 key={item.id}
                 className={`flex flex-col rounded-2xl border border-primary/40 bg-white ${
                   isWide
-                    ? "px-6 pb-6 pt-4 md:col-span-1 lg:col-span-3 lg:min-h-[209px]"
-                    : "min-h-[186px] justify-between p-6 md:col-span-1 lg:col-span-2"
+                    ? "px-6 pb-6 pt-4 md:col-span-1 lg:col-span-3 lg:min-h-[clamp(140px,21dvh,209px)] lg:px-5 lg:pb-[clamp(12px,2dvh,24px)] lg:pt-[clamp(10px,1.6dvh,16px)]"
+                    : "min-h-[186px] justify-between p-6 md:col-span-1 lg:col-span-2 lg:min-h-[clamp(125px,19dvh,186px)] lg:p-[clamp(12px,2dvh,24px)]"
                 }`}
               >
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/5 bg-[linear-gradient(135deg,#ffffff_0%,#f3f8fc_100%)] shadow-[0_8px_18px_-12px_rgba(16,31,56,0.25)]">

@@ -78,9 +78,9 @@ export function ServiceSequence() {
 
               return (
                 <li key={item.id} data-service-id={item.id}>
-                  <article className="grid grid-cols-1 gap-8 lg:min-h-[calc(100svh+8rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,584px)] lg:items-start lg:gap-8">
-                    <div className="lg:sticky lg:top-[108px] lg:self-start">
-                      <figure className="mx-auto w-full max-w-[536px]">
+                  <article className="grid grid-cols-1 gap-8 lg:min-h-[calc(100svh+4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,584px)] lg:items-start lg:gap-8">
+                    <div className="lg:sticky lg:top-[88px] lg:self-start">
+                      <figure className="mx-auto w-full max-w-[536px] lg:max-w-[clamp(340px,54dvh,536px)]">
                         <Image
                           src={item.image.src}
                           alt={item.image.alt}
@@ -116,7 +116,7 @@ export function ServiceSequence() {
                     </div>
 
                     <div
-                      className={`relative flex flex-col border bg-[rgba(0,120,183,0.07)] p-6 transition-[border-color,box-shadow] duration-300 motion-reduce:transition-none sm:p-8 lg:min-h-[603px] lg:p-10 ${
+                      className={`relative flex flex-col border bg-[rgba(0,120,183,0.07)] p-6 transition-[border-color,box-shadow] duration-300 motion-reduce:transition-none sm:p-8 lg:min-h-[clamp(420px,68dvh,580px)] lg:p-[clamp(20px,3.2dvh,40px)] ${
                         isActive
                           ? "border-primary/25 shadow-[0_24px_60px_-28px_rgba(0,120,183,0.35)]"
                           : "border-[rgba(32,117,255,0.08)] shadow-[0_20px_50px_-28px_rgba(17,24,39,0.14)]"
@@ -149,19 +149,19 @@ export function ServiceSequence() {
                         </p>
                       </div>
 
-                      <h3 className="mt-5 text-[24px] sm:text-[28px] lg:text-[30px] font-bold leading-[1.12] tracking-[-0.7px] text-primary font-plus-jakarta-sans">
+                      <h3 className="mt-5 text-[24px] sm:text-[28px] lg:mt-[clamp(10px,1.8dvh,20px)] lg:text-[clamp(22px,3.2dvh,30px)] font-bold leading-[1.12] tracking-[-0.7px] text-primary font-plus-jakarta-sans">
                         {item.title}
                       </h3>
 
-                      <p className="mt-4 text-[15px] leading-[1.65] text-[#3B3B3B]">
+                      <p className="mt-4 text-[15px] leading-[1.65] text-[#3B3B3B] lg:mt-[clamp(8px,1.5dvh,16px)] lg:text-[clamp(14px,1.9dvh,15px)]">
                         {item.description}
                       </p>
 
-                      <div className="mt-7">
+                      <div className="mt-7 lg:mt-[clamp(14px,2.5dvh,28px)]">
                         <p className="font-jetbrains-mono text-[10px] font-medium leading-[1.32] uppercase tracking-0 text-primary">
                           Specification
                         </p>
-                        <dl className="mt-4 flex flex-col gap-4">
+                        <dl className="mt-4 flex flex-col gap-4 lg:mt-[clamp(8px,1.5dvh,16px)] lg:gap-[clamp(8px,1.4dvh,16px)]">
                           {item.specs.map((spec) => (
                             <div
                               key={spec.number}
@@ -178,7 +178,7 @@ export function ServiceSequence() {
                         </dl>
                       </div>
 
-                      <div className="mt-8 lg:mt-auto lg:pt-10">
+                      <div className="mt-8 lg:mt-auto lg:pt-[clamp(16px,3dvh,40px)]">
                         <Link
                           href={item.cta.href}
                           className="inline-flex w-fit items-center gap-1.5 rounded-sm text-[14px] font-medium leading-[1.5] text-primary underline decoration-1 underline-offset-[6px] transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"

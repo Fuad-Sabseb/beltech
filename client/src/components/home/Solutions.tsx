@@ -17,35 +17,37 @@ export function Solutions() {
   return (
     <section
       aria-labelledby="solutions-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 sm:py-20 lg:py-[clamp(24px,4.5dvh,64px)]"
     >
       <Container>
         <Reveal id="solutions-heading" className="max-w-4xl">
           <SectionHeading
             eyebrow={SOLUTIONS_CONTENT.eyebrow}
             title={SOLUTIONS_CONTENT.title}
+            className="lg:gap-[clamp(8px,1.4dvh,15px)]"
+            titleClassName="lg:text-[clamp(28px,4.4dvh,42px)]"
           />
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-8">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-[clamp(20px,4dvh,48px)] lg:grid-cols-4 lg:gap-[clamp(16px,2.5dvh,32px)]">
           {SOLUTIONS_CONTENT.items.map((item, index) => {
             const Icon = SOLUTION_ICONS[item.icon];
             return (
               <Reveal key={item.id} delay={index * 80} className="h-full">
                 <Card
-                  className="flex h-full flex-col justify-between gap-12 border-0 bg-transparent p-0"
+                  className="flex h-full flex-col justify-between gap-12 border-0 bg-transparent p-0 lg:gap-[clamp(16px,3dvh,36px)]"
                 >
-                  <div className="flex flex-col gap-6">
+                  <div className="flex flex-col gap-6 lg:gap-[clamp(12px,2dvh,24px)]">
                     <div className="flex h-10 w-10 items-center justify-center text-primary">
                       <Icon className="h-8 w-8 stroke-[1.75]" aria-hidden="true" />
                     </div>
-                    <h3 className="text-[20px] font-semibold leading-[1.36] tracking-0 text-black font-open-sans xl:text-[22px]">
+                    <h3 className="text-[20px] font-semibold leading-[1.36] tracking-0 text-black font-open-sans lg:text-[clamp(18px,2.4dvh,22px)]">
                       {item.title}
                     </h3>
                   </div>
 
-                  <div className="flex flex-col gap-5">
-                    <p className="text-[16px] leading-[1.7] text-text">
+                  <div className="flex flex-col gap-5 lg:gap-[clamp(12px,1.8dvh,20px)]">
+                    <p className="text-[16px] leading-[1.7] text-text lg:text-[clamp(14px,1.9dvh,16px)]">
                       {item.description}
                     </p>
                     <div className="flex justify-end">
