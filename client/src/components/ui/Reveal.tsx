@@ -14,11 +14,13 @@ type RevealState = "idle" | "pending" | "shown";
 export interface RevealProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   delay?: number;
+  variant?: "fade-up" | "zoom-in";
 }
 
 export function Reveal({
   children,
   delay = 0,
+  variant = "fade-up",
   className = "",
   style,
   ...rest
@@ -52,6 +54,7 @@ export function Reveal({
     <div
       ref={ref}
       data-state={state === "idle" ? undefined : state}
+      data-variant={variant}
       className={`reveal ${className}`.trim()}
       style={
         {
