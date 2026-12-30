@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { ServiceArt } from "@/components/services/ServiceArt";
 import { Container } from "@/components/ui/Container";
 import {
   SERVICES_ENGINES_INTRO,
@@ -17,35 +17,35 @@ function formatStep(position: number) {
 export function ServiceSequence() {
   const { eyebrow, title, description } = SERVICES_ENGINES_INTRO;
   const { total, items } = SERVICES_SEQUENCE;
-  const listRef = useRef<HTMLOListElement>(null);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [activePhase, setActivePhase] = useState<number>(1);
 
   useEffect(() => {
-    const list = listRef.current;
-    if (!list || typeof IntersectionObserver === "undefined") return;
+    const container = containerRef.current;
+    if (!container || typeof IntersectionObserver === "undefined") return;
 
-    const blocks = Array.from(
-      list.querySelectorAll<HTMLElement>("[data-service-id]")
+    const cards = Array.from(
+      container.querySelectorAll<HTMLElement>("[data-phase]")
     );
-    if (blocks.length === 0) return;
+    if (cards.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting);
-        if (visible.length === 0) return;
-
-        visible.sort(
-          (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
-        );
-        const id = (visible[0].target as HTMLElement).dataset.serviceId;
-        if (id) setActiveId(id);
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const phase = Number((entry.target as HTMLElement).dataset.phase);
+          if (!Number.isNaN(phase)) setActivePhase(phase);
+        }
       },
-      { rootMargin: "-30% 0px -50% 0px", threshold: 0 }
+      { rootMargin: "-38% 0px -42% 0px", threshold: 0 }
     );
 
-    blocks.forEach((block) => observer.observe(block));
+    cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
   }, []);
+
+  const currentItem =
+    items.find((item) => item.position === activePhase) ?? items[0];
 
   return (
     <section
@@ -66,111 +66,123 @@ export function ServiceSequence() {
           <p className="mt-4 max-w-[900px] text-[16px] leading-[1.65] text-[#52525B] lg:mt-5">
             {description}
           </p>
+        </div>
 
-          <ol
-            ref={listRef}
-            aria-label="Service delivery sequence"
-            className="mt-12 flex flex-col gap-16 sm:gap-20 lg:mt-16 lg:gap-0"
-          >
-            {items.map((item) => {
-              const isActive = activeId === item.id;
-              const stepLabel = `${formatStep(item.position)} / ${formatStep(total)} — ${item.captionTitle ?? item.title}`;
+        <div className="mt-12 lg:mt-14 lg:flex lg:items-start lg:gap-12 xl:gap-16">
+          {/* Left: Sticky Technical Line-Art Panel (Desktop) */}
+          <div className="hidden lg:block lg:w-[46%] lg:sticky lg:top-[92px] lg:h-[calc(100dvh-108px)]">
+            <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
+              <div className="arch-grid-bg pointer-events-none absolute inset-0" />
 
-              return (
-                <li key={item.id} data-service-id={item.id}>
-                  <article className="grid grid-cols-1 gap-8 lg:min-h-[calc(100svh+4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,584px)] lg:items-start lg:gap-8">
-                    <div className="lg:sticky lg:top-[88px] lg:self-start">
-                      <figure className="mx-auto w-full max-w-[536px] lg:max-w-[clamp(340px,54dvh,536px)]">
-                        <Image
-                          src={item.image.src}
-                          alt={item.image.alt}
-                          width={item.image.width}
-                          height={item.image.height}
-                          sizes="(min-width: 1024px) 536px, (min-width: 640px) 80vw, 100vw"
-                          className="h-auto w-full"
-                        />
-                        <figcaption className="mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2 border border-[#E5E5E2] bg-white px-3 py-2 sm:gap-x-4 sm:px-5">
-                          <span className="whitespace-nowrap font-jetbrains-mono text-[10px] font-medium leading-[1.32] tracking-[0] text-[#111827] sm:text-[11px]">
-                            {stepLabel}
-                          </span>
-                          <span
-                            className="flex items-center gap-1"
-                            aria-hidden="true"
-                          >
-                            {Array.from({ length: total }, (_, index) => {
-                              const dotPosition = index + 1;
-                              return (
-                                <span
-                                  key={dotPosition}
-                                  className={`h-1.5 rounded-full ${
-                                    dotPosition === item.position
-                                      ? "w-[18px] bg-primary"
-                                      : "w-1.5 bg-[#C8CDD4]"
-                                  }`}
-                                />
-                              );
-                            })}
-                          </span>
-                        </figcaption>
-                      </figure>
-                    </div>
+              <div className="relative h-[clamp(300px,54dvh,440px)] w-full max-w-[440px]">
+                {items.map((item) => (
+                  <div
+                    key={item.id}
+                    className={`art-layer ${
+                      activePhase === item.position ? "is-active" : ""
+                    }`}
+                  >
+                    <ServiceArt phase={item.position} />
+                  </div>
+                ))}
+              </div>
 
-                    <div
-                      className={`relative flex flex-col border bg-[rgba(0,120,183,0.07)] p-6 transition-[border-color,box-shadow] duration-300 motion-reduce:transition-none sm:p-8 lg:min-h-[clamp(420px,68dvh,580px)] lg:p-[clamp(20px,3.2dvh,40px)] ${
-                        isActive
-                          ? "border-primary/25 shadow-[0_24px_60px_-28px_rgba(0,120,183,0.35)]"
-                          : "border-[rgba(32,117,255,0.08)] shadow-[0_20px_50px_-28px_rgba(17,24,39,0.14)]"
-                      }`}
-                    >
-                      <span
-                        className="pointer-events-none absolute -left-[3px] -top-[3px] h-1.5 w-1.5 bg-primary"
-                        aria-hidden="true"
-                      />
-                      <span
-                        className="pointer-events-none absolute -right-[3px] -top-[3px] h-1.5 w-1.5 bg-primary"
-                        aria-hidden="true"
-                      />
-                      <span
-                        className="pointer-events-none absolute -bottom-[3px] -left-[3px] h-1.5 w-1.5 bg-primary"
-                        aria-hidden="true"
-                      />
-                      <span
-                        className="pointer-events-none absolute -bottom-[3px] -right-[3px] h-1.5 w-1.5 bg-primary"
-                        aria-hidden="true"
-                      />
-
-                      <div className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-2.5">
+              <div className="mt-4 flex items-center gap-3 border border-[#E5E5E2] bg-white/90 px-4 py-1.5 backdrop-blur-md">
+                <span className="font-jetbrains-mono text-[11px] font-medium tracking-wide text-[#111827]">
+                  {formatStep(currentItem.position)} / {formatStep(total)} —{" "}
+                  {currentItem.title}
+                </span>
+                <div className="flex items-center gap-0.5" aria-label="Jump to phase">
+                  {items.map((item) => {
+                    const isActive = activePhase === item.position;
+                    return (
+                      <a
+                        key={item.id}
+                        href={`#phase-${item.position}`}
+                        onClick={() => setActivePhase(item.position)}
+                        aria-label={`Phase ${item.position}: ${item.title}`}
+                        aria-current={isActive ? "step" : undefined}
+                        className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-sm px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
                         <span
-                          className="h-2 w-2 shrink-0 bg-primary"
+                          className={`phase-dot ${isActive ? "is-active" : ""}`}
                           aria-hidden="true"
                         />
-                        <p className="font-jetbrains-mono text-[11px] font-medium leading-[1.32] uppercase tracking-0 text-[#3B3B3B]">
-                          {item.serviceLabel}
-                        </p>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Vertical Stack of 6 Specification Cards */}
+          <div ref={containerRef} className="w-full lg:w-[54%] lg:py-[4dvh]">
+            <ol
+              aria-label="Service delivery specification"
+              className="space-y-12 sm:space-y-16 lg:space-y-[18dvh]"
+            >
+              {items.map((item) => {
+                const isActive = activePhase === item.position;
+                return (
+                  <li key={item.id}>
+                    <article
+                      id={`phase-${item.position}`}
+                      data-phase={item.position}
+                      className={`spec-card scroll-mt-24 p-6 sm:p-8 lg:p-[clamp(20px,3.2dvh,36px)] ${
+                        isActive ? "is-active" : ""
+                      }`}
+                    >
+                      <span className="corner-tick tick-tl" aria-hidden="true" />
+                      <span className="corner-tick tick-tr" aria-hidden="true" />
+                      <span className="corner-tick tick-bl" aria-hidden="true" />
+                      <span className="corner-tick tick-br" aria-hidden="true" />
+
+                      {/* Mobile-only inline line art */}
+                      <div className="relative mb-6 flex h-56 items-center justify-center overflow-hidden border border-[#E5E5E2] bg-white lg:hidden">
+                        <div className="arch-grid-bg pointer-events-none absolute inset-0" />
+                        <div className="relative h-52 w-52">
+                          <ServiceArt phase={item.position} />
+                        </div>
                       </div>
 
-                      <h3 className="mt-5 text-[24px] sm:text-[28px] lg:mt-[clamp(10px,1.8dvh,20px)] lg:text-[clamp(22px,3.2dvh,30px)] font-bold leading-[1.12] tracking-[-0.7px] text-primary font-plus-jakarta-sans">
+                      <div className="border-b border-[#E5E5E2] pb-3 font-jetbrains-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#52525B]">
+                        <span
+                          className="mr-2 inline-block h-1.5 w-1.5 bg-primary align-middle"
+                          aria-hidden="true"
+                        />
+                        {item.phaseLabel}
+                      </div>
+
+                      <h3 className="mt-5 font-plus-jakarta-sans text-2xl font-bold tracking-[-0.025em] text-[#111827] sm:text-[32px] sm:leading-[1.12] lg:mt-[clamp(14px,2.2dvh,24px)] lg:text-[clamp(24px,3.6dvh,34px)]">
                         {item.title}
                       </h3>
 
-                      <p className="mt-4 text-[15px] leading-[1.65] text-[#3B3B3B] lg:mt-[clamp(8px,1.5dvh,16px)] lg:text-[clamp(14px,1.9dvh,15px)]">
+                      <p className="mt-3 text-[14px] leading-relaxed text-[#52525B] sm:text-[15px] lg:mt-[clamp(8px,1.4dvh,12px)]">
                         {item.description}
                       </p>
 
-                      <div className="mt-7 lg:mt-[clamp(14px,2.5dvh,28px)]">
-                        <p className="font-jetbrains-mono text-[10px] font-medium leading-[1.32] uppercase tracking-0 text-primary">
+                      <div className="mt-5 flex items-center gap-2.5 text-[14px] font-medium text-[#111827] lg:mt-[clamp(12px,2dvh,20px)]">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                          <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+                        </span>
+                        <span>{item.poweredBy}</span>
+                      </div>
+
+                      <div className="mt-6 lg:mt-[clamp(16px,2.6dvh,28px)]">
+                        <div className="pb-2.5 font-jetbrains-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#71717A]">
                           Specification
-                        </p>
-                        <dl className="mt-4 flex flex-col gap-4 lg:mt-[clamp(8px,1.5dvh,16px)] lg:gap-[clamp(8px,1.4dvh,16px)]">
+                        </div>
+                        <dl className="border-t border-dashed border-[#E2E2DE]">
                           {item.specs.map((spec) => (
                             <div
                               key={spec.number}
-                              className="grid grid-cols-[28px_1fr] gap-x-3 sm:grid-cols-[32px_1fr] sm:gap-x-4"
+                              className="spec-row flex items-baseline gap-6 py-3 text-[14px] lg:py-[clamp(8px,1.4dvh,14px)]"
                             >
-                              <dt className="font-jetbrains-mono text-[12px] leading-[1.32] text-[#71717A]">
+                              <dt className="shrink-0 font-jetbrains-mono text-[12px] text-[#71717A]">
                                 {spec.number}
                               </dt>
-                              <dd className="text-[14px] font-medium leading-[1.45] text-black sm:text-[15px]">
+                              <dd className="font-medium text-[#111827]">
                                 {spec.text}
                               </dd>
                             </div>
@@ -178,24 +190,21 @@ export function ServiceSequence() {
                         </dl>
                       </div>
 
-                      <div className="mt-8 lg:mt-auto lg:pt-[clamp(16px,3dvh,40px)]">
+                      <div className="mt-6 lg:mt-[clamp(14px,2.4dvh,28px)]">
                         <Link
                           href={item.cta.href}
-                          className="inline-flex w-fit items-center gap-1.5 rounded-sm text-[14px] font-medium leading-[1.5] text-primary underline decoration-1 underline-offset-[6px] transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
+                          className="inline-flex items-center gap-1.5 border-b border-[#111827] pb-0.5 text-[14px] font-medium text-[#111827] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                         >
-                          {item.cta.label}
-                          <ArrowRight
-                            className="h-4 w-4"
-                            aria-hidden="true"
-                          />
+                          <span>{item.cta.label}</span>
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                       </div>
-                    </div>
-                  </article>
-                </li>
-              );
-            })}
-          </ol>
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
       </Container>
     </section>
