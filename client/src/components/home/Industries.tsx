@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
@@ -69,26 +68,27 @@ export function Industries() {
   return (
     <section
       aria-labelledby="industries-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-[clamp(20px,3.2dvh,48px)]"
+      className="w-full bg-white pt-0 pb-16 sm:pb-20 lg:pb-[clamp(96px,12.47vw,186px)]"
     >
-      <Container>
-        <Reveal id="industries-heading">
+      <div className="mx-auto w-full max-w-[1352px] px-5 sm:px-8 lg:px-10">
+        <Reveal id="industries-heading" className="max-w-[946px]">
           <SectionHeading
             eyebrow={INDUSTRIES_CONTENT.eyebrow}
             title={INDUSTRIES_CONTENT.title}
             subtitle={INDUSTRIES_CONTENT.subtitle}
-            className="lg:gap-[clamp(6px,1dvh,14px)]"
-            titleClassName="lg:text-[clamp(26px,4dvh,42px)]"
+            className="!gap-[8px]"
+            eyebrowClassName="!text-[16px] sm:!text-[20px] lg:!text-[clamp(22px,2.01vw,30px)] !font-bold !leading-[1.21] !tracking-[1.56px] !normal-case"
+            titleClassName="font-open-sans !text-[#0F172A] lg:!text-[clamp(30px,3.22vw,48px)] !font-bold !leading-[1.1]"
           />
         </Reveal>
 
-        <Reveal className="mt-10 grid grid-cols-1 items-start gap-6 lg:mt-[clamp(14px,2.2dvh,36px)] lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-[clamp(16px,2.5dvh,32px)]">
+        <Reveal className="mt-10 grid grid-cols-1 items-start gap-6 lg:mt-[clamp(48px,5.77vw,86px)] lg:grid-cols-[minmax(0,340fr)_minmax(0,908fr)] lg:gap-[24px]">
           {/* Left column: Tabs + separate More link */}
-          <div className="flex min-w-0 flex-col gap-3 lg:gap-[clamp(8px,1.2dvh,12px)]">
+          <div className="flex min-w-0 flex-col gap-[18px]">
             <div
               role="tablist"
               aria-label="Industries"
-              className="flex gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+              className="flex gap-3 overflow-x-auto pb-2 lg:flex-col lg:gap-[18px] lg:overflow-visible lg:pb-0"
             >
               {INDUSTRIES_ITEMS.map((item, index) => {
                 const Icon = INDUSTRY_ICONS[item.icon];
@@ -108,20 +108,20 @@ export function Industries() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveId(item.id)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`relative flex shrink-0 items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-[15px] font-bold leading-[1.33] transition-colors cursor-pointer font-open-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-full ${
+                    className={`relative flex shrink-0 items-center gap-4 rounded-[16px] border px-5 py-4 text-left text-[15px] font-bold leading-[1.33] transition-colors cursor-pointer font-open-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:min-h-[100px] lg:w-full lg:text-[17px] ${
                       isSelected
                         ? "border-primary bg-primary text-white shadow-sm lg:after:absolute lg:after:-right-1.5 lg:after:top-1/2 lg:after:h-3 lg:after:w-3 lg:after:-translate-y-1/2 lg:after:rotate-45 lg:after:rounded-[2px] lg:after:bg-primary"
-                        : "border-black/10 bg-white text-navy hover:border-primary/40 hover:bg-primary/[0.03]"
+                        : "border-[#E2E8F0] bg-white text-[#0F172A] hover:border-primary/40 hover:bg-primary/[0.03]"
                     }`}
                   >
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] lg:h-[48px] lg:w-[48px] ${
                         isSelected
                           ? "bg-white/15 text-white"
-                          : "bg-primary/10 text-primary"
+                          : "bg-[#EFF6FF] text-primary"
                       }`}
                     >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <Icon className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden="true" />
                     </span>
                     <span className="whitespace-nowrap lg:whitespace-normal">
                       {item.tabLabel}
@@ -133,17 +133,17 @@ export function Industries() {
 
             <Link
               href={INDUSTRIES_CONTENT.moreLink.href}
-              className="flex items-center gap-3.5 rounded-xl border border-black/10 bg-white px-4 py-3.5 text-[15px] font-bold leading-[1.33] text-navy transition-colors hover:border-primary/40 font-open-sans hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="flex items-center gap-4 rounded-[16px] border border-[#E2E8F0] bg-white px-5 py-4 text-[15px] font-bold leading-[1.33] text-[#0F172A] transition-colors hover:border-primary/40 font-open-sans hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:min-h-[100px] lg:text-[17px]"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Building2 className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#EFF6FF] text-primary lg:h-[48px] lg:w-[48px]">
+                <Building2 className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden="true" />
               </span>
               <span>{INDUSTRIES_CONTENT.moreLink.label}</span>
             </Link>
           </div>
 
           {/* Right column: All 5 tabpanels in DOM, inactive hidden */}
-          <div className="motion-card min-w-0 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
+          <div className="motion-card min-w-0 overflow-hidden rounded-[24px] border border-[#E2E8F0] bg-white shadow-sm lg:min-h-[816px]">
             {INDUSTRIES_ITEMS.map((item) => {
               const isSelected = item.id === activeId;
               return (
@@ -162,31 +162,31 @@ export function Industries() {
                       alt={item.image.alt}
                       width={item.image.width}
                       height={item.image.height}
-                      sizes="(min-width: 1024px) 820px, 100vw"
-                      className="block h-auto w-full object-cover lg:h-[clamp(150px,24dvh,280px)]"
+                      sizes="(min-width: 1024px) 908px, 100vw"
+                      className="block h-[220px] w-full object-cover sm:h-[280px] lg:h-[clamp(260px,26.7vw,398px)]"
                     />
                   </div>
 
-                  <div className="flex min-h-[240px] flex-col justify-between gap-6 p-5 sm:p-6 lg:min-h-0 lg:gap-[clamp(10px,1.8dvh,20px)] lg:p-[clamp(14px,2.2dvh,24px)]">
-                    <div className="flex flex-col gap-3 lg:gap-[clamp(6px,1dvh,12px)]">
+                  <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:min-h-[418px] lg:px-9 lg:py-8">
+                    <div className="flex flex-col gap-3">
                       <p className="text-[13px] font-semibold uppercase tracking-[1.56px] text-primary leading-[1.33] font-open-sans">
                         {item.eyebrow}
                       </p>
-                      <h3 className="text-[22px] font-semibold leading-[1.3] text-navy sm:text-[24px] lg:text-[clamp(18px,2.6dvh,24px)] font-open-sans">
+                      <h3 className="text-[22px] font-bold leading-[1.33] text-[#0F172A] sm:text-[26px] lg:text-[30px] font-open-sans">
                         {item.headline}
                       </h3>
-                      <p className="max-w-2xl text-[15px] leading-[1.65] text-muted font-open-sans sm:text-[16px] lg:text-[clamp(14px,1.8dvh,15px)]">
+                      <p className="max-w-[808px] text-[15px] leading-[1.65] text-[#475569] font-open-sans sm:text-[17px]">
                         {item.description}
                       </p>
 
-                      <ul className="mt-2 flex flex-col gap-2.5 lg:mt-1 lg:gap-[clamp(4px,0.8dvh,10px)]">
+                      <ul className="mt-2 flex flex-col gap-2.5">
                         {item.bullets.map((bullet) => (
                           <li
                             key={bullet}
-                            className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-text font-open-sans sm:text-[15px] lg:text-[14px]"
+                            className="flex items-start gap-3 text-[14px] leading-[1.4] text-[#0F172A] font-open-sans font-semibold sm:text-[16px]"
                           >
                             <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                              className="mt-0.5 h-5 w-5 shrink-0 text-primary"
                               aria-hidden="true"
                             />
                             <span>{bullet}</span>
@@ -198,7 +198,7 @@ export function Industries() {
                     <div>
                       <Button
                         href={item.ctaHref}
-                        className="h-[44px] rounded-xl px-5 text-[14px]"
+                        className="h-[54px] rounded-[10px] px-6 text-[16px] font-semibold font-open-sans"
                       >
                         <span>{item.ctaLabel}</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -210,7 +210,7 @@ export function Industries() {
             })}
           </div>
         </Reveal>
-      </Container>
+      </div>
     </section>
   );
 }
