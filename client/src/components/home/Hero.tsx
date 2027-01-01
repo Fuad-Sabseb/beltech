@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
 import { HERO_CONTENT } from "@/data/home";
 
 const GLASS_TILE_STYLE = {
@@ -16,7 +15,7 @@ export function Hero() {
       {/* Decorative translucent tiles (left) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute -left-14 bottom-10 lg:left-0 lg:bottom-12"
+        className="pointer-events-none hidden xl:block absolute -left-24 bottom-10 lg:bottom-12"
       >
         <div
           className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] -translate-x-8"
@@ -31,7 +30,7 @@ export function Hero() {
       {/* Decorative translucent tiles (right) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute -right-14 top-10 lg:right-0 lg:top-14"
+        className="pointer-events-none hidden xl:block absolute -right-24 top-10 lg:top-14"
       >
         <div
           className="animate-hero-float-delayed h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] translate-x-6"
@@ -43,20 +42,20 @@ export function Hero() {
         />
       </div>
 
-      <Container className="relative flex min-h-[460px] flex-col items-center justify-center py-20 text-center sm:min-h-[520px] lg:min-h-[clamp(420px,74dvh,560px)] lg:py-[clamp(28px,6dvh,96px)]">
+      <div className="relative mx-auto flex min-h-[460px] w-full max-w-[1283px] flex-col items-center justify-center px-5 py-20 text-center sm:min-h-[520px] sm:px-8 lg:min-h-[min(726px,calc(100dvh-75px))] lg:px-10 lg:py-16">
         <div className="animate-hero-drop flex flex-col items-center gap-[14px]">
           <h1
             id="hero-heading"
-            className="max-w-[1000px] text-[32px] font-medium leading-[1.15] tracking-[-0.8px] text-black sm:text-[42px] sm:tracking-[-1.2px] lg:text-[clamp(36px,6.2dvh,52px)] lg:tracking-[-1.6px] font-poppins"
+            className="max-w-[1203px] font-poppins text-[32px] font-medium leading-[1.15] tracking-[-0.8px] text-black sm:text-[42px] sm:tracking-[-1.2px] lg:text-[clamp(40px,4.5vw,60px)] lg:tracking-[-1.6px] min-[1440px]:text-[60px] min-[1440px]:tracking-[-2px]"
           >
             {HERO_CONTENT.title}
           </h1>
-          <p className="max-w-[700px] text-[16px] font-normal leading-[1.7] text-text sm:text-[17px] lg:text-[clamp(14px,2.2dvh,17px)]">
+          <p className="max-w-[777px] text-[16px] font-normal leading-[1.7] text-text sm:text-[17px] lg:text-[18px]">
             {HERO_CONTENT.subtitle}
           </p>
         </div>
 
-        <div className="animate-hero-drop-buttons mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4 lg:mt-[clamp(18px,3.5dvh,32px)]">
+        <div className="animate-hero-drop-buttons mt-8 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
           <Button
             href={HERO_CONTENT.primaryCta.href}
             className="w-full sm:w-auto"
@@ -66,12 +65,12 @@ export function Hero() {
           <Button
             href={HERO_CONTENT.secondaryCta.href}
             variant="secondary"
-            className="w-full sm:w-auto"
+            className="w-full sm:w-auto !border-[1.5px] !border-text"
           >
             {HERO_CONTENT.secondaryCta.label}
           </Button>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

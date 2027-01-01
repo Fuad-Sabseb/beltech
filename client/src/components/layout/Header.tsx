@@ -37,7 +37,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-black/5">
-      <Container className="flex h-[76px] items-center justify-between gap-4">
+      <div className="mx-auto flex w-full max-w-[1419px] items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
+        <div className="flex h-[51px] w-full items-center justify-between gap-4">
         <Link
           href="/"
           className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-md"
@@ -55,7 +56,7 @@ export function Header() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-4 xl:gap-[36px]"
+          className="hidden lg:flex items-center gap-5 xl:gap-[36px]"
         >
           {NAV_ITEMS.map((item) => {
             const isCurrent = isCurrentPath(pathname, item.href);
@@ -91,7 +92,8 @@ export function Header() {
         >
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
-      </Container>
+        </div>
+      </div>
 
       {menuOpen ? (
         <nav
