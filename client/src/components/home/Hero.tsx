@@ -15,7 +15,7 @@ export function Hero() {
       {/* Decorative translucent tiles (left) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute -left-24 bottom-10 lg:bottom-12"
+        className="animate-hero-left-tiles pointer-events-none hidden xl:block absolute -left-24 bottom-10 lg:bottom-12"
       >
         <div
           className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] -translate-x-8"
@@ -30,14 +30,14 @@ export function Hero() {
       {/* Decorative translucent tiles (right) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute -right-24 top-10 lg:top-14"
+        className="animate-hero-right-tiles pointer-events-none hidden xl:block absolute -right-24 top-10 lg:top-14"
       >
         <div
-          className="animate-hero-float-delayed h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] translate-x-6"
+          className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] translate-x-6"
           style={GLASS_TILE_STYLE}
         />
         <div
-          className="animate-hero-float h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] -translate-x-20 -mt-6 rotate-180"
+          className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] -translate-x-20 -mt-6 rotate-180"
           style={GLASS_TILE_STYLE}
         />
       </div>

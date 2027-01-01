@@ -63,7 +63,14 @@ export function Testimonials() {
         </Reveal>
       </Container>
 
-      <div className="relative mx-auto mt-10 w-full max-w-[1200px] overflow-hidden lg:mt-[clamp(18px,3.2dvh,44px)]">
+      <Reveal
+        x="var(--anim-200)"
+        y="0px"
+        duration={1350}
+        delay={0}
+        easing="linear"
+        className="relative mx-auto mt-10 w-full max-w-[1200px] overflow-hidden lg:mt-[clamp(18px,3.2dvh,44px)]"
+      >
         {/* Edge fades */}
         <div
           aria-hidden="true"
@@ -80,7 +87,7 @@ export function Testimonials() {
             <TestimonialTrack decorative />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

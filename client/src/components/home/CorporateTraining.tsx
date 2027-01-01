@@ -102,8 +102,15 @@ export function CorporateTraining() {
               />
             </Reveal>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {highlights.map((item, index) => (
-                <Reveal key={item.id} delay={index * 80} className="h-full">
+              {highlights.map((item) => (
+                <Reveal
+                  key={item.id}
+                  x="0px"
+                  y="var(--anim-180)"
+                  duration={1350}
+                  delay={0}
+                  className="h-full"
+                >
                   <HighlightCard item={item} className="h-full min-h-[140px]" />
                 </Reveal>
               ))}
@@ -123,7 +130,10 @@ export function CorporateTraining() {
             </Reveal>
 
             <Reveal
-              delay={80}
+              x="0px"
+              y="var(--anim-180)"
+              duration={1350}
+              delay={0}
               className="col-start-2 col-end-3 row-start-1 row-end-2 z-10 w-full"
             >
               <HighlightCard
@@ -133,7 +143,10 @@ export function CorporateTraining() {
             </Reveal>
 
             <Reveal
-              delay={160}
+              x="0px"
+              y="var(--anim-180)"
+              duration={1350}
+              delay={0}
               className="col-start-3 col-end-4 row-start-2 row-end-3 z-20 w-full"
             >
               <HighlightCard
@@ -143,7 +156,10 @@ export function CorporateTraining() {
             </Reveal>
 
             <Reveal
-              delay={240}
+              x="0px"
+              y="var(--anim-180)"
+              duration={1350}
+              delay={0}
               className="col-start-2 col-end-3 row-start-3 row-end-4 z-10 w-full"
             >
               <HighlightCard

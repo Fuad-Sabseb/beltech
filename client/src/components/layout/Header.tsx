@@ -65,7 +65,7 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`text-[16px] font-medium leading-[1.7] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm ${
+                className={`animate-nav-scale text-[16px] font-medium leading-[1.7] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm ${
                   isCurrent ? "text-primary" : "text-black hover:text-primary"
                 }`}
               >
