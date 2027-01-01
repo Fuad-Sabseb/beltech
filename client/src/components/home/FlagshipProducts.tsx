@@ -6,17 +6,24 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FLAGSHIP_PRODUCTS_CONTENT } from "@/data/home";
 
+const PRODUCT_REVEAL: Record<string, { x: string; duration: number }> = {
+  "ethiopian-hrms": { x: "calc(var(--anim-200) * -1)", duration: 1050 },
+  "yes-pos": { x: "var(--anim-200)", duration: 750 },
+  carecentral: { x: "calc(var(--anim-200) * -1)", duration: 1350 },
+  school360: { x: "var(--anim-200)", duration: 750 },
+};
+
 export function FlagshipProducts() {
   const { eyebrow, title, subtitle, cta, items } = FLAGSHIP_PRODUCTS_CONTENT;
 
   return (
     <section
       aria-labelledby="flagship-products-heading"
-      className="w-full bg-white pt-0 pb-16 sm:pb-20 lg:pb-[clamp(80px,8.92vw,133px)]"
+      className="w-full overflow-x-clip bg-white pt-0 pb-16 sm:pb-20 lg:pb-[clamp(80px,8.92vw,133px)]"
     >
       <div className="mx-auto grid w-full max-w-[1422px] grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,493fr)_minmax(0,800fr)] lg:gap-[clamp(24px,3.29vw,49px)] lg:px-10">
         {/* Left heading + CTA */}
-        <Reveal className="flex max-w-[493px] flex-col items-start lg:pt-[clamp(32px,4.43vw,66px)]">
+        <div className="flex max-w-[493px] flex-col items-start lg:pt-[clamp(32px,4.43vw,66px)]">
           <div id="flagship-products-heading" className="w-full">
             <SectionHeading
               eyebrow={eyebrow}
@@ -36,17 +43,29 @@ export function FlagshipProducts() {
             <span>{cta.label}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </Reveal>
+        </div>
 
         {/* Right 2x2 product grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-6">
-          {items.map((product, index) => (
-            <Reveal key={product.id} delay={index * 80} className="h-full">
-              <Card
-                className={`flex h-full flex-col justify-between gap-6 rounded-[24px] border-[#0078B7]/80 bg-white p-6 shadow-[0_8px_20px_rgba(0,0,0,0.05)] transition-colors hover:border-primary lg:p-[32px] ${
-                  index < 2 ? "lg:min-h-[336px]" : "lg:min-h-[359px]"
-                }`}
+          {items.map((product, index) => {
+            const motion = PRODUCT_REVEAL[product.id] ?? {
+              x: "0px",
+              duration: 550,
+            };
+            return (
+              <Reveal
+                key={product.id}
+                x={motion.x}
+                y="0px"
+                duration={motion.duration}
+                delay={0}
+                className="h-full"
               >
+                <Card
+                  className={`flex h-full flex-col justify-between gap-6 rounded-[24px] border-[#0078B7]/80 bg-white p-6 shadow-[0_8px_20px_rgba(0,0,0,0.05)] transition-colors hover:border-primary lg:p-[32px] ${
+                    index < 2 ? "lg:min-h-[336px]" : "lg:min-h-[359px]"
+                  }`}
+                >
                 <div className="flex flex-col gap-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.55px] text-primary leading-[1.5]">
                     {product.category}
@@ -85,9 +104,10 @@ export function FlagshipProducts() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
-              </Card>
-            </Reveal>
-          ))}
+                </Card>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -12,34 +12,58 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="hero-motion relative w-full overflow-x-clip bg-primary/5"
     >
-      {/* Decorative translucent tiles (left) */}
+      {/* Decorative translucent tiles (left: 4 tiles rising from below) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute -left-24 bottom-10 lg:bottom-12"
+        className="animate-hero-left-tiles pointer-events-none hidden xl:flex flex-col gap-0 absolute left-0 bottom-8 lg:bottom-10"
       >
-        <div
-          className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] -translate-x-8"
-          style={GLASS_TILE_STYLE}
-        />
-        <div
-          className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] translate-x-16 -mt-4 rotate-180"
-          style={GLASS_TILE_STYLE}
-        />
+        <div className="flex gap-8 -translate-x-6">
+          <div
+            className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px]"
+            style={GLASS_TILE_STYLE}
+          />
+          <div
+            className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px]"
+            style={GLASS_TILE_STYLE}
+          />
+        </div>
+        <div className="flex gap-10 translate-x-10">
+          <div
+            className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] rotate-180"
+            style={GLASS_TILE_STYLE}
+          />
+          <div
+            className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] rotate-180"
+            style={GLASS_TILE_STYLE}
+          />
+        </div>
       </div>
 
-      {/* Decorative translucent tiles (right) */}
+      {/* Decorative translucent tiles (right: 4 tiles dropping from above) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute -right-24 top-10 lg:top-14"
+        className="animate-hero-right-tiles pointer-events-none hidden xl:flex flex-col gap-0 absolute right-0 top-6 lg:top-8"
       >
-        <div
-          className="animate-hero-float-delayed h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] translate-x-6"
-          style={GLASS_TILE_STYLE}
-        />
-        <div
-          className="animate-hero-float h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] -translate-x-20 -mt-6 rotate-180"
-          style={GLASS_TILE_STYLE}
-        />
+        <div className="flex gap-8 translate-x-6">
+          <div
+            className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px]"
+            style={GLASS_TILE_STYLE}
+          />
+          <div
+            className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px]"
+            style={GLASS_TILE_STYLE}
+          />
+        </div>
+        <div className="flex gap-10 -translate-x-10">
+          <div
+            className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] rotate-180"
+            style={GLASS_TILE_STYLE}
+          />
+          <div
+            className="h-[110px] w-[106px] lg:h-[131px] lg:w-[127px] rounded-[23px] border-2 border-white backdrop-blur-[3px] rotate-180"
+            style={GLASS_TILE_STYLE}
+          />
+        </div>
       </div>
 
       <div className="relative mx-auto flex min-h-[460px] w-full max-w-[1283px] flex-col items-center justify-center px-5 py-20 text-center sm:min-h-[520px] sm:px-8 lg:min-h-[min(726px,calc(100dvh-75px))] lg:px-10 lg:py-16">

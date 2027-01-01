@@ -14,12 +14,22 @@ type RevealState = "idle" | "pending" | "shown";
 export interface RevealProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   delay?: number;
+  duration?: number;
+  x?: string;
+  y?: string;
+  easing?: string;
+  threshold?: number;
   variant?: "fade-up" | "zoom-in";
 }
 
 export function Reveal({
   children,
   delay = 0,
+  duration = 800,
+  x = "0px",
+  y = "16px",
+  easing = "cubic-bezier(0.22, 1, 0.36, 1)",
+  threshold = 0.2,
   variant = "fade-up",
   className = "",
   style,
@@ -43,12 +53,12 @@ export function Reveal({
         setState("shown");
         currentObserver.disconnect();
       },
-      { threshold: 0.1, rootMargin: "0px 0px -8% 0px" }
+      { threshold }
     );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <div
@@ -60,6 +70,10 @@ export function Reveal({
         {
           ...style,
           "--reveal-delay": `${delay}ms`,
+          "--reveal-duration": `${duration}ms`,
+          "--reveal-x": x,
+          "--reveal-y": y,
+          "--reveal-easing": easing,
         } as CSSProperties
       }
       {...rest}

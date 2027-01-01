@@ -10,7 +10,6 @@ import {
   Users,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   ENTERPRISE_PLATFORMS_CONTENT,
@@ -40,7 +39,7 @@ export function EnterprisePlatforms() {
       />
 
       <div className="relative mx-auto w-full max-w-[1427px] px-5 sm:px-8 lg:px-10">
-        <Reveal id="enterprise-platforms-heading">
+        <div id="enterprise-platforms-heading">
           <SectionHeading
             eyebrow={ENTERPRISE_PLATFORMS_CONTENT.eyebrow}
             title={ENTERPRISE_PLATFORMS_CONTENT.title}
@@ -49,11 +48,11 @@ export function EnterprisePlatforms() {
             eyebrowClassName="!text-[16px] sm:!text-[20px] lg:!text-[clamp(22px,2.01vw,30px)] !font-bold !leading-[1.21] !tracking-[1.56px]"
             titleClassName="font-open-sans !text-[#0F172A] lg:!text-[clamp(30px,3.02vw,45px)] !font-bold !leading-[1.15] !tracking-[-0.9px]"
           />
-        </Reveal>
+        </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 lg:mt-[clamp(48px,6.5vw,97px)] lg:grid-cols-[minmax(0,713fr)_minmax(0,616fr)] lg:items-stretch lg:gap-[18px]">
           {/* Left card: Core ERP & Finance */}
-          <Reveal className="h-full">
+          <div className="h-full">
             <Card
               variant="primary"
               className="flex h-full flex-col justify-between gap-8 rounded-[15px] border-primary/20 p-6 text-white sm:p-8 lg:min-h-[536px] lg:p-[32px]"
@@ -121,12 +120,12 @@ export function EnterprisePlatforms() {
                 </div>
               </div>
             </Card>
-          </Reveal>
+          </div>
 
           {/* Right stacked cards */}
           <div className="flex flex-col gap-[19px]">
             {/* Top right: ODOO Experts */}
-            <Reveal delay={80}>
+            <div>
               <Card className="grid grid-cols-1 items-center gap-6 rounded-[24px] border-primary/15 bg-gradient-to-br from-[#eef3f8] to-[#dce7f4] p-6 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,0.85fr)] sm:p-8 lg:min-h-[257px] lg:gap-8 lg:p-[32px]">
                 <div className="flex flex-col justify-center gap-3">
                   <Image
@@ -153,10 +152,10 @@ export function EnterprisePlatforms() {
                   />
                 </div>
               </Card>
-            </Reveal>
+            </div>
 
             {/* Bottom right: Custom Software */}
-            <Reveal delay={160}>
+            <div>
               <Card className="grid grid-cols-1 items-center gap-6 rounded-[24px] border-primary/15 bg-gradient-to-br from-white to-[#eef5fb] p-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] sm:p-8 lg:min-h-[264px] lg:gap-8 lg:p-[32px]">
                 <div className="flex flex-col items-start gap-3">
                   <div className="flex h-10 w-10 items-center justify-center text-primary">
@@ -194,7 +193,7 @@ export function EnterprisePlatforms() {
                   })}
                 </ul>
               </Card>
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>

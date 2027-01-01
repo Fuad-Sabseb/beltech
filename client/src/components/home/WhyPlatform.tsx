@@ -28,21 +28,26 @@ const TILE_ICONS: Record<WhyPlatformTile["icon"], typeof Globe> = {
 
 const ROUNDED_24_IDS = new Set(["all-in-one", "modular-architecture"]);
 
-function FeatureTile({
-  tile,
-  delay = 0,
-}: {
-  tile: WhyPlatformTile;
-  delay?: number;
-}) {
+const FROM_BELOW_TILE_IDS = new Set(["user-friendly", "free-open-source"]);
+
+function FeatureTile({ tile }: { tile: WhyPlatformTile }) {
   const Icon = TILE_ICONS[tile.icon];
   const isBlue = tile.tone === "blue";
   const radiusClass = ROUNDED_24_IDS.has(tile.id)
     ? "rounded-[24px]"
     : "rounded-[36px]";
+  const yOffset = FROM_BELOW_TILE_IDS.has(tile.id)
+    ? "var(--anim-100)"
+    : "calc(var(--anim-100) * -1)";
 
   return (
-    <Reveal delay={delay} className="w-full max-w-[170px]">
+    <Reveal
+      x="0px"
+      y={yOffset}
+      duration={1350}
+      delay={0}
+      className="w-full max-w-[170px]"
+    >
       <Card
         variant={isBlue ? "primary" : "default"}
         className={`flex aspect-square w-full max-w-[170px] flex-col items-center justify-center gap-3 p-4 text-center sm:p-5 lg:gap-4 lg:p-6 ${radiusClass} ${
@@ -87,8 +92,6 @@ export function WhyPlatform() {
   const col1 = tiles.filter((tile) => tile.column === 1);
   const col2 = tiles.filter((tile) => tile.column === 2);
   const col3 = tiles.filter((tile) => tile.column === 3);
-  const tileDelay = (tile: WhyPlatformTile) =>
-    tiles.findIndex((item) => item.id === tile.id) * 80;
 
   return (
     <section
@@ -121,8 +124,8 @@ export function WhyPlatform() {
 
         {/* Right tiles: 2-col stacked grid on small screens, staggered 3-col on sm+ */}
         <div className="grid grid-cols-2 justify-items-center gap-4 sm:hidden">
-          {tiles.map((tile, index) => (
-            <FeatureTile key={tile.id} tile={tile} delay={index * 80} />
+          {tiles.map((tile) => (
+            <FeatureTile key={tile.id} tile={tile} />
           ))}
         </div>
 
@@ -130,20 +133,20 @@ export function WhyPlatform() {
           <div className="flex flex-col items-center gap-5 lg:gap-[clamp(24px,3.5vw,52px)]">
             <GhostTile position="top" />
             {col1.map((tile) => (
-              <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
+              <FeatureTile key={tile.id} tile={tile} />
             ))}
           </div>
           <div className="mt-12 flex flex-col items-center gap-5 lg:mt-[clamp(64px,9vw,134px)] lg:gap-[clamp(24px,3.5vw,52px)]">
             <GhostTile position="top" />
             {col2.map((tile) => (
-              <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
+              <FeatureTile key={tile.id} tile={tile} />
             ))}
             <GhostTile position="bottom" />
           </div>
           <div className="flex flex-col items-center gap-5 lg:gap-[clamp(24px,3.5vw,52px)]">
             <GhostTile position="top" />
             {col3.map((tile) => (
-              <FeatureTile key={tile.id} tile={tile} delay={tileDelay(tile)} />
+              <FeatureTile key={tile.id} tile={tile} />
             ))}
           </div>
         </div>
