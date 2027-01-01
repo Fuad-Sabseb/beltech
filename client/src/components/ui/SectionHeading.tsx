@@ -4,6 +4,7 @@ export interface SectionHeadingProps {
   subtitle?: string;
   align?: "left" | "center";
   className?: string;
+  eyebrowClassName?: string;
   titleClassName?: string;
 }
 
@@ -13,6 +14,7 @@ export function SectionHeading({
   subtitle,
   align = "left",
   className = "",
+  eyebrowClassName = "",
   titleClassName = "",
 }: SectionHeadingProps) {
   const alignClasses = align === "center" ? "items-center text-center" : "items-start text-left";
@@ -20,7 +22,14 @@ export function SectionHeading({
   return (
     <div className={`flex flex-col gap-3 md:gap-[15px] ${alignClasses} ${className}`.trim()}>
       {eyebrow ? (
-        <p className="text-[14px] font-semibold uppercase tracking-[0.1em] text-primary leading-[1.4]">
+        <p
+          className={[
+            "text-[14px] font-semibold uppercase tracking-[0.1em] text-primary leading-[1.4]",
+            eyebrowClassName,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
           {eyebrow}
         </p>
       ) : null}
