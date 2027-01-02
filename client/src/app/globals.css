@@ -440,6 +440,53 @@ body {
   animation: beltech-zoom-in 600ms cubic-bezier(0.215, 0.61, 0.355, 1) both;
 }
 
+@keyframes delivery-split-left {
+  0% {
+    transform: translateX(-56px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes delivery-split-right {
+  0% {
+    transform: translateX(56px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes delivery-row-settle {
+  0% {
+    transform: translateY(28px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .animate-delivery-split-left {
+    animation: delivery-split-left 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s 1 both;
+  }
+
+  .animate-delivery-split-right {
+    animation: delivery-split-right 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s 1 both;
+  }
+
+  .animate-delivery-row-settle {
+    animation: delivery-row-settle 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s 1 both;
+  }
+
+  .reveal[data-state="pending"] .animate-delivery-split-left,
+  .reveal[data-state="pending"] .animate-delivery-split-right,
+  .reveal[data-state="pending"] .animate-delivery-row-settle {
+    animation: none;
+  }
+}
+
 main .motion-card {
   transition: border-color 200ms ease-out, filter 200ms ease-out;
 }
@@ -485,6 +532,9 @@ main .motion-button:focus-visible {
   .animate-blog-divider,
   .animate-blog-pill,
   .animate-blog-filter,
+  .animate-delivery-split-left,
+  .animate-delivery-split-right,
+  .animate-delivery-row-settle,
   .art-layer.is-active .anim-arrow {
     animation: none;
   }
