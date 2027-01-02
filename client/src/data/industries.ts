@@ -58,3 +58,124 @@ export const INDUSTRIES_HERO_CONTENT = {
     },
   ] satisfies IndustriesHeroDeckCard[],
 };
+
+export interface IndustrySectorCard {
+  id: string;
+  title: string;
+  image: string;
+  tone: "ice" | "sky" | "primary" | "ocean" | "white";
+  showArrow?: boolean;
+  category?: string;
+  popupDescription: string | null;
+  popupChecklist: string[];
+}
+
+export const INDUSTRIES_GRID_CONTENT = {
+  title: "Industries we serve",
+  subtitle:
+    "Every industry setup includes role-based training and support in English and Amharic.",
+  ctaLabel: "Request ERP Demo",
+  ctaHref: "#",
+  items: [
+    {
+      id: "retail-distribution",
+      title: "Retail and Distribution",
+      image: "/images/industries/sector-retail.jpg",
+      tone: "ice",
+      category: "Commerce & Retail",
+      popupDescription:
+        "Connect every storefront, cashier, and warehouse across Ethiopia with centralized pricing and instant stock visibility.",
+      popupChecklist: [
+        "Multi-branch POS",
+        "Barcode inventory + automated stock alerts",
+        "Real-time sales dashboards",
+      ],
+    },
+    {
+      id: "manufacturing-import-export",
+      title: "Manufacturing and import-export",
+      image: "/images/industries/sector-manufacturing.jpg",
+      tone: "sky",
+      // TODO: Add popup category, description, and 3 checklist items from design
+      popupDescription: null,
+      popupChecklist: [],
+    },
+    {
+      id: "healthcare",
+      title: "Healthcare",
+      image: "/images/industries/sector-healthcare.jpg",
+      tone: "primary",
+      // TODO: Add popup category, description, and 3 checklist items from design
+      popupDescription: null,
+      popupChecklist: [],
+    },
+    {
+      id: "education",
+      title: "Education",
+      image: "/images/industries/sector-education.jpg",
+      tone: "ocean",
+      // TODO: Add popup category, description, and 3 checklist items from design
+      popupDescription: null,
+      popupChecklist: [],
+    },
+    {
+      id: "logistics-transport",
+      title: "Logistics & Transport",
+      image: "/images/industries/sector-logistics.jpg",
+      tone: "white",
+      // TODO: Add popup category, description, and 3 checklist items from design
+      popupDescription: null,
+      popupChecklist: [],
+    },
+    {
+      id: "ngo",
+      title: "NGO",
+      image: "/images/industries/sector-ngo.jpg",
+      tone: "ice",
+      showArrow: true,
+      // TODO: Add popup category, description, and 3 checklist items from design
+      popupDescription: null,
+      popupChecklist: [],
+    },
+    {
+      id: "agriculture",
+      title: "Agriculture",
+      image: "/images/industries/sector-agriculture.jpg",
+      tone: "ocean",
+      showArrow: true,
+      // TODO: Add popup category, description, and 3 checklist items from design
+      popupDescription: null,
+      popupChecklist: [],
+    },
+    {
+      id: "food-beverage",
+      title: "Food and Beverage",
+      image: "/images/industries/sector-food-beverage.jpg",
+      tone: "primary",
+      showArrow: true,
+      // TODO: Add popup category, description, and 3 checklist items from design
+      popupDescription: null,
+      popupChecklist: [],
+    },
+    {
+      id: "hospitality",
+      title: "Hospitality",
+      image: "/images/industries/sector-hospitality.jpg",
+      tone: "ocean",
+      showArrow: true,
+      // TODO: Add popup category, description, and 3 checklist items from design
+      popupDescription: null,
+      popupChecklist: [],
+    },
+    {
+      id: "real-estate-property",
+      title: "Real Estate & Property",
+      image: "/images/industries/sector-real-estate.jpg",
+      tone: "ice",
+      showArrow: true,
+      // TODO: Add popup category, description, and 3 checklist items from design
+      popupDescription: null,
+      popupChecklist: [],
+    },
+  ] satisfies IndustrySectorCard[],
+};

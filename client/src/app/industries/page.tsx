@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IndustriesGrid } from "@/components/industries/IndustriesGrid";
 import { IndustriesHero } from "@/components/industries/IndustriesHero";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export default function IndustriesPage() {
   return (
     <>
       <IndustriesHero />
+      <IndustriesGrid />
     </>
   );
 }
