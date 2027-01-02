@@ -27,7 +27,7 @@ export function DeliveryValue() {
   return (
     <section
       aria-labelledby="delivery-value-heading"
-      className="w-full bg-white pb-16 sm:pb-20 lg:pb-[clamp(24px,4.5dvh,64px)]"
+      className="w-full overflow-x-clip bg-white pb-16 sm:pb-20 lg:pb-[clamp(24px,4.5dvh,64px)]"
     >
       <Container>
         <p className="text-[14px] font-semibold uppercase leading-tight tracking-[0.1em] text-primary">
@@ -44,16 +44,25 @@ export function DeliveryValue() {
           {items.map((item, index) => {
             const Icon = VALUE_ICONS[item.icon];
             const isWide = item.layout === "wide";
+            const motionClass =
+              index === 0
+                ? "animate-delivery-split-left"
+                : index === 1
+                  ? "animate-delivery-split-right"
+                  : "animate-delivery-row-settle";
 
             return (
               <Reveal
                 key={item.id}
+                variant="fade"
+                y="0px"
                 delay={index * 70}
-                duration={550}
+                duration={750}
                 className={`h-full md:col-span-1 ${
                   isWide ? "lg:col-span-3" : "lg:col-span-2"
                 }`}
               >
+                <div className={`h-full ${motionClass}`}>
                 <Card
                   className={`flex h-full flex-col rounded-2xl border-primary/40 bg-white transition-transform duration-200 hover:-translate-y-0.5 hover:border-primary ${
                     isWide
@@ -93,6 +102,7 @@ export function DeliveryValue() {
                   ) : null}
                 </div>
                 </Card>
+                </div>
               </Reveal>
             );
           })}
