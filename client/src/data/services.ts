@@ -4,22 +4,21 @@ export const SERVICES_META = {
     "ERPNext and Odoo services from BelTech Solutions. We implement, connect and teach the systems your operation runs on.",
 };
 
-export type ServicesHeroTileIcon =
-  | "chart"
-  | "grid"
-  | "zap"
-  | "graduation";
+export type ServicesHeroRowIcon =
+  | "erpnext"
+  | "hr"
+  | "automation"
+  | "training";
 
-export interface ServicesHeroTile {
+export interface ServicesHeroRow {
   id: string;
-  label: string;
-  icon: ServicesHeroTileIcon;
-  highlighted: boolean;
+  title: string;
+  subtitle: string;
+  icon: ServicesHeroRowIcon;
 }
 
 export const SERVICES_HERO_CONTENT = {
-  titleLead: "ERP services that fit",
-  titleAccent: "how you work.",
+  title: "ERPNext services that fit how you work.",
   subtitle:
     "ERPNext and Odoo services from BelTech Solutions. We implement, connect and teach the systems your operation runs on.",
   primaryCta: {
@@ -27,15 +26,35 @@ export const SERVICES_HERO_CONTENT = {
     href: "#",
   },
   secondaryCta: {
-    label: "Book a call",
+    label: "Get a demo",
     href: "#",
   },
-  tiles: [
-    { id: "erpnext", label: "ERPNext", icon: "chart", highlighted: false },
-    { id: "odoo", label: "Odoo", icon: "grid", highlighted: true },
-    { id: "automation", label: "Automation", icon: "zap", highlighted: false },
-    { id: "training", label: "Training", icon: "graduation", highlighted: false },
-  ] satisfies ServicesHeroTile[],
+  rows: [
+    {
+      id: "erpnext",
+      title: "ERPNext",
+      subtitle: "Accounting and inventory",
+      icon: "erpnext",
+    },
+    {
+      id: "hr-payroll",
+      title: "HR and payroll",
+      subtitle: "Staff records and salaries",
+      icon: "hr",
+    },
+    {
+      id: "automation",
+      title: "Automation",
+      subtitle: "Approvals and notifications",
+      icon: "automation",
+    },
+    {
+      id: "training",
+      title: "Training",
+      subtitle: "Coaching by role",
+      icon: "training",
+    },
+  ] satisfies ServicesHeroRow[],
 };
 
 export type ServiceIntroIcon = "compliance" | "operations" | "adoption";

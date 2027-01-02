@@ -1,96 +1,103 @@
-import {
-  ArrowRight,
-  ChartLine,
-  GraduationCap,
-  LayoutGrid,
-  Zap,
-} from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import {
   SERVICES_HERO_CONTENT,
-  type ServicesHeroTileIcon,
+  type ServicesHeroRowIcon,
 } from "@/data/services";
 
-const TILE_ICONS: Record<ServicesHeroTileIcon, typeof Zap> = {
-  chart: ChartLine,
-  grid: LayoutGrid,
-  zap: Zap,
-  graduation: GraduationCap,
-};
+function HeroRowIcon({ icon }: { icon: ServicesHeroRowIcon }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    className: "h-4 w-4 text-[#0B2233]",
+    fill: "currentColor",
+    "aria-hidden": true as const,
+  };
 
-const LIGHT_TILE_STYLE = {
-  backgroundImage: "linear-gradient(135deg, #f3f8fc 0%, #ffffff 100%)",
-};
-
-const BLUE_TILE_STYLE = {
-  backgroundImage: "linear-gradient(135deg, #3f86be 0%, #2c6f9f 100%)",
-};
+  switch (icon) {
+    case "erpnext":
+      return (
+        <svg {...common}>
+          <path d="M5 3l14 7.5-6.2 2.1L10.7 19 5 3z" />
+        </svg>
+      );
+    case "hr":
+      return (
+        <svg {...common}>
+          <path d="M9 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-6 1.8-6 4v1h12v-1c0-2.2-2.7-4-6-4zm8-2a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-.7 0-1.4.1-2 .3 1.2.8 2 2 2 3.7v1h4v-1c0-2-2.2-4-4-4z" />
+        </svg>
+      );
+    case "automation":
+      return (
+        <svg {...common}>
+          <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
+        </svg>
+      );
+    case "training":
+      return (
+        <svg {...common}>
+          <path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zm-7 9.2V16c0 2.2 3.1 4 7 4s7-1.8 7-4v-3.8l-7 3.8-7-3.8z" />
+        </svg>
+      );
+  }
+}
 
 export function ServicesHero() {
-  const {
-    titleLead,
-    titleAccent,
-    subtitle,
-    primaryCta,
-    secondaryCta,
-    tiles,
-  } = SERVICES_HERO_CONTENT;
+  const { title, subtitle, primaryCta, secondaryCta, rows } =
+    SERVICES_HERO_CONTENT;
 
   return (
-    <section aria-labelledby="services-hero-heading" className="w-full bg-white">
-      <Container className="grid grid-cols-1 items-center gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-12 lg:py-[clamp(24px,5dvh,80px)]">
-        <div className="max-w-[640px]">
+    <section
+      aria-labelledby="services-hero-heading"
+      className="w-full border-b border-black/[0.06] bg-gradient-to-b from-white to-[#F8FAFC]"
+    >
+      <Container className="grid grid-cols-1 items-center gap-12 py-14 sm:py-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-12 lg:py-[clamp(48px,6.5vw,92px)]">
+        <div className="max-w-[580px]">
           <h1
             id="services-hero-heading"
-            className="text-[30px] font-semibold leading-[1.12] tracking-[-0.6px] text-navy sm:text-[42px] sm:tracking-[-1.2px] lg:text-[clamp(36px,6.2dvh,62px)] lg:leading-[1.08] lg:tracking-[-2px] font-poppins"
+            className="font-poppins text-[32px] font-semibold leading-[1.12] tracking-[-0.8px] text-[#0B2233] sm:text-[42px] sm:tracking-[-1.2px] lg:text-[clamp(40px,3.6vw,54px)] lg:leading-[1.1] lg:tracking-[-1.6px]"
           >
-            {titleLead}
-            <br />
-            <span className="text-primary">{titleAccent}</span>
+            {title}
           </h1>
 
-          <p className="mt-6 max-w-[500px] text-[16px] leading-[1.7] text-muted sm:text-[17px] lg:mt-[clamp(14px,2.5dvh,24px)] lg:text-[clamp(14px,2.1dvh,17px)] font-poppins">
+          <p className="mt-5 max-w-[440px] font-poppins text-[15px] leading-[1.65] text-[#64748B] sm:text-[16px]">
             {subtitle}
           </p>
 
-          <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-4 lg:mt-[clamp(18px,3.5dvh,36px)]">
-            <Button href={primaryCta.href} className="w-full sm:w-auto">
-              <span>{primaryCta.label}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-3.5">
+            <Button
+              href={primaryCta.href}
+              className="h-[46px] w-full rounded-full px-6 text-[14px] font-medium sm:w-auto"
+            >
+              {primaryCta.label}
             </Button>
             <Button
               href={secondaryCta.href}
               variant="secondary"
-              className="w-full sm:w-auto"
+              className="h-[46px] w-full rounded-full border border-[#CBD5E1] bg-white px-6 text-[14px] font-medium text-[#0B2233] hover:border-primary/40 sm:w-auto"
             >
               {secondaryCta.label}
             </Button>
           </div>
         </div>
 
-        <div className="grid w-full max-w-[434px] grid-cols-2 justify-self-center gap-[18px] pb-7 lg:max-w-[clamp(290px,48dvh,434px)] lg:justify-self-end lg:gap-[clamp(10px,1.8dvh,18px)]">
-          {tiles.map((tile, index) => {
-            const Icon = TILE_ICONS[tile.icon];
-            return (
-              <Card
-                key={tile.id}
-                variant={tile.highlighted ? "primary" : "default"}
-                style={tile.highlighted ? BLUE_TILE_STYLE : LIGHT_TILE_STYLE}
-                className={`flex aspect-square flex-col items-start justify-between rounded-[28px] p-[25px] ${
-                  index % 2 === 1 ? "translate-y-7" : ""
-                } ${
-                  tile.highlighted
-                    ? "border-transparent text-white shadow-[0_16px_36px_-14px_rgba(0,120,183,0.45)]"
-                    : "border-primary/10 text-primary shadow-[0_16px_36px_-20px_rgba(16,31,56,0.2)]"
-                }`}
-              >
-                <Icon className="h-5 w-5" aria-hidden="true" />
-                <span className="text-[16px] font-semibold leading-[1.5] font-poppins">{tile.label}</span>
-              </Card>
-            );
-          })}
+        <div className="w-full max-w-[460px] justify-self-center rounded-[20px] border border-[#CBD5E1]/90 bg-white px-6 py-2 shadow-[0_12px_36px_-18px_rgba(11,34,51,0.12)] sm:px-7 lg:justify-self-end">
+          <ul className="divide-y divide-black/[0.06]">
+            {rows.map((row) => (
+              <li key={row.id} className="flex items-center gap-4 py-4">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F9]">
+                  <HeroRowIcon icon={row.icon} />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-poppins text-[14px] font-semibold leading-[1.35] text-[#0B2233]">
+                    {row.title}
+                  </p>
+                  <p className="font-poppins text-[12.5px] leading-[1.45] text-[#64748B]">
+                    {row.subtitle}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

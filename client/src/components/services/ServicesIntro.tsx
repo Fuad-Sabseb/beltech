@@ -1,4 +1,3 @@
-import { Lightbulb, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,11 +7,36 @@ import {
   type ServiceIntroIcon,
 } from "@/data/services";
 
-const INTRO_ICONS: Record<ServiceIntroIcon, typeof ShieldCheck> = {
-  compliance: SlidersHorizontal,
-  operations: ShieldCheck,
-  adoption: Lightbulb,
-};
+function IntroIcon({ icon }: { icon: ServiceIntroIcon }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    className: "h-7 w-7 shrink-0 text-primary",
+    "aria-hidden": true as const,
+  };
+
+  switch (icon) {
+    case "compliance":
+      return (
+        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M3 8h18M3 16h18" />
+          <circle cx="8" cy="8" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="15" cy="16" r="2.5" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "operations":
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2zm-1.1 13.2l-3.2-3.2 1.4-1.4 1.8 1.8 4.4-4.4 1.4 1.4-5.8 5.8z" />
+        </svg>
+      );
+    case "adoption":
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M12 2a7 7 0 0 0-7 7c0 2.4 1.2 4.5 3 5.8V18a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-3.2c1.8-1.3 3-3.4 3-5.8a7 7 0 0 0-7-7zm.4 11.5L11 10.2H8.8l3.6-5.2-1.1 3.3h2.2l-1.1 5.2z" />
+        </svg>
+      );
+  }
+}
 
 export function ServicesIntro() {
   const { eyebrow, title, items } = SERVICES_INTRO_CONTENT;
@@ -20,7 +44,7 @@ export function ServicesIntro() {
   return (
     <section
       aria-labelledby="services-intro-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-[clamp(24px,4.2dvh,64px)]"
+      className="w-full bg-white py-14 sm:py-16 lg:py-[clamp(48px,5.5vw,84px)]"
     >
       <Container>
         <Reveal id="services-intro-heading" className="max-w-5xl">
@@ -32,28 +56,25 @@ export function ServicesIntro() {
           />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-[clamp(18px,3.2dvh,48px)] lg:gap-[clamp(16px,2.5dvh,32px)]">
-          {items.map((item, index) => {
-            const Icon = INTRO_ICONS[item.icon];
-            return (
-              <Reveal key={item.id} delay={index * 80} className="h-full">
-                <Card className="flex h-full min-h-[260px] flex-col rounded-[15px] border-primary/30 bg-white p-7 sm:min-h-[332px] sm:p-8 lg:min-h-[clamp(210px,32dvh,320px)] lg:p-[clamp(16px,2.5dvh,32px)]">
-                  <Icon className="h-9 w-9 shrink-0 text-primary lg:h-[clamp(26px,3.5dvh,36px)] lg:w-[clamp(26px,3.5dvh,36px)]" aria-hidden="true" />
-                  <div className="mt-10 flex flex-col gap-2 sm:mt-12 lg:mt-[clamp(16px,3dvh,44px)]">
-                    <p className="text-[14px] font-semibold uppercase tracking-[0.1em] text-primary">
-                      {item.eyebrow}
-                    </p>
-                    <h3 className="text-[22px] font-semibold leading-[1.3] text-black font-open-sans sm:text-[24px] lg:text-[clamp(19px,2.6dvh,24px)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-[15px] leading-[1.6] text-text font-roboto sm:text-[16px] lg:text-[clamp(14px,1.9dvh,16px)]">
-                      {item.description}
-                    </p>
-                  </div>
-                </Card>
-              </Reveal>
-            );
-          })}
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 md:grid-cols-3 lg:mt-[clamp(28px,3.2vw,44px)] lg:gap-7">
+          {items.map((item, index) => (
+            <Reveal key={item.id} delay={index * 80} className="h-full">
+              <Card className="flex h-full flex-col rounded-[14px] border-[#CBD5E1]/90 bg-white p-6 sm:p-7">
+                <IntroIcon icon={item.icon} />
+                <div className="mt-5 flex flex-col gap-1.5">
+                  <p className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-primary">
+                    {item.eyebrow}
+                  </p>
+                  <h3 className="font-open-sans text-[20px] font-semibold leading-[1.3] text-black sm:text-[21px]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 font-roboto text-[14px] leading-[1.6] text-text sm:text-[15px]">
+                    {item.description}
+                  </p>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
         </div>
       </Container>
     </section>
