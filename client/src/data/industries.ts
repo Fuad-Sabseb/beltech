@@ -179,3 +179,67 @@ export const INDUSTRIES_GRID_CONTENT = {
     },
   ] satisfies IndustrySectorCard[],
 };
+
+export interface BusinessOperationItem {
+  id: string;
+  title: string;
+  description: string;
+  icon:
+    | "finance"
+    | "sales"
+    | "procurement"
+    | "people"
+    | "inventory"
+    | "project";
+}
+
+export const BUSINESS_OPERATIONS_CONTENT = {
+  eyebrow: "Cross-Industry Foundation",
+  title: "Business Operations We Transform",
+  subtitle:
+    "Regardless of sector, our Odoo and ERPNext implementations unify the six core operational pillars every growing business depends on.",
+  items: [
+    {
+      id: "finance-decision-making",
+      title: "Finance & Decision Making",
+      description:
+        "Real-time ledgers, VAT & withholding compliance, cash-flow tracking, and executive financial reports.",
+      icon: "finance",
+    },
+    {
+      id: "sales-customer-handling",
+      title: "Sales & Customer Handling",
+      description:
+        "CRM pipelines, quotations, invoicing, follow-ups, and multi-channel customer records in one place.",
+      icon: "sales",
+    },
+    {
+      id: "procurement-supplier",
+      title: "Procurement & Supplier Management",
+      description:
+        "Purchase requests, vendor comparisons, approval chains, and automated supplier billing controls.",
+      icon: "procurement",
+    },
+    {
+      id: "people-workforce",
+      title: "People & Workforce Management",
+      description:
+        "Ethiopian HRMS payroll, 7%/11% pension rules, leave tracking, and ZKTeco biometric attendance sync.",
+      icon: "people",
+    },
+    {
+      id: "inventory-operational",
+      title: "Inventory & Operational Control",
+      description:
+        "Multi-warehouse stock accuracy, barcode scanning, batch/expiry tracking, and low-stock reorder alerts.",
+      icon: "inventory",
+    },
+    {
+      id: "project-service-delivery",
+      title: "Project & Service Delivery",
+      description:
+        "Task boards, job costing, resource planning, milestones, and SLA tracking across field and office teams.",
+      icon: "project",
+    },
+  ] satisfies BusinessOperationItem[],
+};
