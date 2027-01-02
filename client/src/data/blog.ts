@@ -114,3 +114,11 @@ export const BLOG_POSTS_CONTENT = {
     },
   ] satisfies BlogPostItem[],
 };
+
+export const BLOG_CTA_CONTENT = {
+  title: "Have a question we haven’t covered?",
+  description:
+    "Join business leaders and finance teams across Addis Ababa receiving practical Odoo, ERPNext, and Ethiopian payroll insights straight to their inbox.",
+  ctaLabel: "Contact Our Team",
+  ctaHref: "#",
+};

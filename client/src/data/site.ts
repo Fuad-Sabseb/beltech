@@ -10,8 +10,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Our Works", href: "/our-works" },
   { label: "Industries", href: "/industries" },
   { label: "Blog", href: "/blog" },
-  { label: "Learn", href: "#" },
   { label: "Contact", href: "#" },
+  { label: "Learn", href: "#" },
 ];
 
 export interface SocialLink {
