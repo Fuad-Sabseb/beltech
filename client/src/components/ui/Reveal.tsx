@@ -11,6 +11,14 @@ import {
 
 type RevealState = "idle" | "pending" | "shown";
 
+export type RevealVariant =
+  | "fade-up"
+  | "zoom-in"
+  | "fade"
+  | "curtain"
+  | "card-scale"
+  | "blur-fade";
+
 export interface RevealProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   delay?: number;
@@ -19,7 +27,7 @@ export interface RevealProps extends HTMLAttributes<HTMLDivElement> {
   y?: string;
   easing?: string;
   threshold?: number;
-  variant?: "fade-up" | "zoom-in";
+  variant?: RevealVariant;
 }
 
 export function Reveal({
