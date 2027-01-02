@@ -26,3 +26,19 @@ export const BLOG_HERO_CONTENT = {
     href: "#recent-post",
   },
 };
+
+export const BLOG_FEATURED_POST = {
+  sectionTitle: "Recent Post",
+  tag: "Choosing a platform",
+  title: "Odoo or ERPNext: which suits your company?",
+  description:
+    "Odoo suits organisations that want a wide app catalogue and a fast rollout. ERPNext suits manufacturers and distributors that need deep inventory and production at a lower licence cost.",
+  ctaLabel: "Read the guides",
+  ctaHref: "#",
+  image: {
+    src: "/images/blog/featured-erpnext-vs-odoo.webp",
+    alt: "ERPNext vs Odoo comparison guide",
+    width: 1280,
+    height: 720,
+  },
+};
