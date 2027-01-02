@@ -5,7 +5,9 @@ import {
   LayoutGrid,
   Zap,
 } from "lucide-react";
+import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import {
   SERVICES_VALUE_CONTENT,
   type ServiceValueIcon,
@@ -39,19 +41,26 @@ export function DeliveryValue() {
         </h2>
 
         <div className="mx-auto mt-10 grid max-w-[1088px] grid-cols-1 gap-4 md:grid-cols-2 lg:mt-[clamp(16px,2.8dvh,44px)] lg:grid-cols-6 lg:gap-[clamp(10px,1.6dvh,16px)]">
-          {items.map((item) => {
+          {items.map((item, index) => {
             const Icon = VALUE_ICONS[item.icon];
             const isWide = item.layout === "wide";
 
             return (
-              <div
+              <Reveal
                 key={item.id}
-                className={`flex flex-col rounded-2xl border border-primary/40 bg-white ${
-                  isWide
-                    ? "px-6 pb-6 pt-4 md:col-span-1 lg:col-span-3 lg:min-h-[clamp(140px,21dvh,209px)] lg:px-5 lg:pb-[clamp(12px,2dvh,24px)] lg:pt-[clamp(10px,1.6dvh,16px)]"
-                    : "min-h-[186px] justify-between p-6 md:col-span-1 lg:col-span-2 lg:min-h-[clamp(125px,19dvh,186px)] lg:p-[clamp(12px,2dvh,24px)]"
+                delay={index * 70}
+                duration={550}
+                className={`h-full md:col-span-1 ${
+                  isWide ? "lg:col-span-3" : "lg:col-span-2"
                 }`}
               >
+                <Card
+                  className={`flex h-full flex-col rounded-2xl border-primary/40 bg-white transition-transform duration-200 hover:-translate-y-0.5 hover:border-primary ${
+                    isWide
+                      ? "px-6 pb-6 pt-4 lg:min-h-[clamp(140px,21dvh,209px)] lg:px-5 lg:pb-[clamp(12px,2dvh,24px)] lg:pt-[clamp(10px,1.6dvh,16px)]"
+                      : "min-h-[186px] justify-between p-6 lg:min-h-[clamp(125px,19dvh,186px)] lg:p-[clamp(12px,2dvh,24px)]"
+                  }`}
+                >
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/5 bg-[linear-gradient(135deg,#ffffff_0%,#f3f8fc_100%)] shadow-[0_8px_18px_-12px_rgba(16,31,56,0.25)]">
                   <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
                 </span>
@@ -83,7 +92,8 @@ export function DeliveryValue() {
                     </ul>
                   ) : null}
                 </div>
-              </div>
+                </Card>
+              </Reveal>
             );
           })}
         </div>
