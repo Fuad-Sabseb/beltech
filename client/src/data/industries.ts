@@ -243,3 +243,18 @@ export const BUSINESS_OPERATIONS_CONTENT = {
     },
   ] satisfies BusinessOperationItem[],
 };
+
+export const INDUSTRIES_CTA_CONTENT = {
+  title: "Don’t see your industry?",
+  description:
+    "Every business buys, sells and reports in its own way. Tell us how yours works and we will show you where ERP fits.",
+  button: {
+    label: "Contact the team",
+    href: "#",
+  },
+  links: [
+    { label: "Tell us about your business", href: "#" },
+    { label: "See how we implement ERP", href: "/services" },
+    { label: "View our work", href: "/our-works" },
+  ],
+};

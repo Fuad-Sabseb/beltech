@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BusinessOperations } from "@/components/industries/BusinessOperations";
+import { IndustriesCta } from "@/components/industries/IndustriesCta";
 import { IndustriesGrid } from "@/components/industries/IndustriesGrid";
 import { IndustriesHero } from "@/components/industries/IndustriesHero";
 
@@ -15,6 +16,7 @@ export default function IndustriesPage() {
       <IndustriesHero />
       <IndustriesGrid />
       <BusinessOperations />
+      <IndustriesCta />
     </>
   );
 }
